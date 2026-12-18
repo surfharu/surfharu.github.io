@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Age Calculator - Exact Age in Years, Months, Days</title>
+<meta name="description" content="Calculate your exact age in years, months and days, plus total days lived and days until your next birthday. Free online age calculator.">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7494909557646229" crossorigin="anonymous"></script>
+<style>
+body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:640px;margin:0 auto;padding:24px 16px;line-height:1.6;color:#222}
+h1{font-size:24px}label{display:block;margin:14px 0 6px;font-weight:600}
+input{width:100%;padding:12px;font-size:16px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
+#result{font-size:20px;font-weight:700;color:#2563eb;margin:20px 0}
+table{width:100%;border-collapse:collapse}td{padding:8px;border-bottom:1px solid #eee}
+</style>
+</head>
+<body>
+<h1>Age Calculator</h1>
+<label>Date of birth</label>
+<input id="dob" type="date" onchange="calc()">
+<label>Age at date</label>
+<input id="at" type="date" onchange="calc()">
+<div id="result"></div>
+<table id="detail"></table>
+<script>
+document.getElementById('at').value=new Date().toISOString().slice(0,10);
+function calc(){
+  var dob=new Date(document.getElementById('dob').value);
+  var at=new Date(document.getElementById('at').value);
+  if(isNaN(dob)||isNaN(at)||at<dob){document.getElementById('result').textContent='';document.getElementById('detail').innerHTML='';return;}
+  var y=at.getFullYear()-dob.getFullYear(), m=at.getMonth()-dob.getMonth(), d=at.getDate()-dob.getDate();
+  if(d<0){m--; d+=new Date(at.getFullYear(),at.getMonth(),0).getDate();}
+  if(m<0){y--; m+=12;}
+  var totalDays=Math.floor((at-dob)/86400000);
+  var next=new Date(at.getFullYear(),dob.getMonth(),dob.getDate());
+  if(next<=at)next=new Date(at.getFullYear()+1,dob.getMonth(),dob.getDate());
+  var until=Math.ceil((next-at)/86400000);
+  document.getElementById('result').textContent=y+' years, '+m+' months, '+d+' days old';
+  document.getElementById('detail').innerHTML=
+   '<tr><td>Total days lived</td><td>'+totalDays.toLocaleString()+'</td></tr>'+
+   '<tr><td>Total weeks</td><td>'+Math.floor(totalDays/7).toLocaleString()+'</td></tr>'+
+   '<tr><td>Next birthday in</td><td>'+until+' days</td></tr>'+
+   '<tr><td>Day of week born</td><td>'+dob.toLocaleDateString('en-US',{weekday:'long'})+'</td></tr>';
+}
+</script>
+</body>
+</html>

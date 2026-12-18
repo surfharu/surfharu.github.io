@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR Code Generator - Free, No Sign-Up, Download PNG</title>
+<meta name="description" content="Create a QR code for any link, Wi-Fi network or text for free. Download as PNG. No sign-up, no watermark, generated in your browser.">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7494909557646229" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+<style>
+body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:640px;margin:0 auto;padding:24px 16px;line-height:1.6;color:#222}
+h1{font-size:24px}label{display:block;margin:14px 0 6px;font-weight:600}
+input,textarea{width:100%;padding:12px;font-size:16px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
+button{padding:12px 20px;font-size:16px;background:#2563eb;color:#fff;border:0;border-radius:8px;cursor:pointer;margin:16px 8px 0 0}
+#qr{margin:20px 0}
+</style>
+</head>
+<body>
+<h1>QR Code Generator</h1>
+<p>Type a link or text and download your QR code as a PNG. Free, no watermark.</p>
+<label>Link or text</label>
+<textarea id="text" rows="3" placeholder="https://example.com" oninput="gen()">https://surfharu.github.io</textarea>
+<div id="qr"></div>
+<button onclick="download()">Download PNG</button>
+<h2>Wi-Fi QR code</h2>
+<p>To share Wi-Fi, enter this format above: <code>WIFI:T:WPA;S:NetworkName;P:Password;;</code> — phones connect automatically when scanned.</p>
+<script>
+function gen(){
+  var t=document.getElementById('text').value||' ';
+  QRCode.toCanvas(document.createElement('canvas'),t,{width:320,margin:2},function(err,canvas){
+    if(err)return; canvas.id='qrCanvas';
+    var box=document.getElementById('qr'); box.innerHTML=''; box.appendChild(canvas);
+  });
+}
+function download(){
+  var c=document.getElementById('qrCanvas'); if(!c)return;
+  var a=document.createElement('a'); a.download='qr-code.png'; a.href=c.toDataURL('image/png'); a.click();
+}
+gen();
+</script>
+</body>
+</html>
