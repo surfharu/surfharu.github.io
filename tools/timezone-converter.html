@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time Zone Converter - Convert Meeting Times Worldwide</title>
+<meta name="description" content="Convert a date and time between any two time zones instantly. Perfect for scheduling international meetings across New York, London, Seoul, Tokyo and more.">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7494909557646229" crossorigin="anonymous"></script>
+<style>
+body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:640px;margin:0 auto;padding:24px 16px;line-height:1.6;color:#222}
+h1{font-size:24px}label{display:block;margin:14px 0 6px;font-weight:600}
+input,select{width:100%;padding:12px;font-size:16px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
+#result{font-size:20px;font-weight:700;color:#2563eb;margin:20px 0}
+table{width:100%;border-collapse:collapse}td{padding:8px;border-bottom:1px solid #eee}
+</style>
+</head>
+<body>
+<h1>Time Zone Converter</h1>
+<p>Pick a date, time and two cities to convert instantly.</p>
+<label>Date & time</label>
+<input id="dt" type="datetime-local" onchange="convert()">
+<label>From time zone</label>
+<select id="from" onchange="convert()"></select>
+<label>To time zone</label>
+<select id="to" onchange="convert()"></select>
+<div id="result"></div>
+<h2>World clock (right now)</h2>
+<table id="clock"></table>
+<script>
+var zones=['America/New_York','America/Chicago','America/Denver','America/Los_Angeles','Europe/London','Europe/Paris','Asia/Dubai','Asia/Kolkata','Asia/Singapore','Asia/Shanghai','Asia/Tokyo','Asia/Seoul','Australia/Sydney','Pacific/Auckland','UTC'];
+function fill(id,def){
+  var sel=document.getElementById(id);
+  zones.forEach(function(z){var o=document.createElement('option');o.value=z;o.textContent=z.replace('_',' ');sel.appendChild(o);});
+  sel.value=def;
+}
+fill('from','America/New_York'); fill('to','Asia/Seoul');
+var now=new Date(); now.setMinutes(now.getMinutes()-now.getTimezoneOffset());
+document.getElementById('dt').value=now.toISOString().slice(0,16);
+function convert(){
+  var val=document.getElementById('dt').value; if(!val)return;
+  var from=document.getElementById('from').value, to=document.getElementById('to').value;
+  // Interpret input as wall time in "from" zone, then format in "to" zone
+  var asUTC=new Date(val+':00Z');
+  var fromParts=new Intl.DateTimeFormat('en-US',{timeZone:from,hour12:false,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'}).formatToParts(asUTC);
+  var p={}; fromParts.forEach(function(x){p[x.type]=x.value;});
+  var fromAsUTC=Date.UTC(p.year,p.month-1,p.day,p.hour%24,p.minute,p.second);
+  var instant=new Date(asUTC.getTime()+(asUTC.getTime()-fromAsUTC));
+  var out=new Intl.DateTimeFormat('en-US',{timeZone:to,weekday:'short',year:'numeric',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'}).format(instant);
+  document.getElementById('result').textContent=out+' ('+to.replace('_',' ')+')';
+}
+function clock(){
+  var html='';
+  zones.slice(0,12).forEach(function(z){
+    var t=new Intl.DateTimeFormat('en-US',{timeZone:z,hour:'numeric',minute:'2-digit',weekday:'short'}).format(new Date());
+    html+='<tr><td>'+z.replace('_',' ')+'</td><td>'+t+'</td></tr>';
+  });
+  document.getElementById('clock').innerHTML=html;
+}
+convert(); clock(); setInterval(clock,30000);
+</script>
+</body>
+</html>
