@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mortgage Extra Payment Calculator — How Much Interest Will You Save?</title>
+<meta name="description" content="Use this free mortgage extra payment calculator to see how much interest you save and how many years sooner you pay off your mortgage by paying extra principal each month.">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7494909557646229" crossorigin="anonymous"></script>
+<link rel="canonical" href="https://surfharu.github.io/tools/mortgage-extra-payment-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mortgage Extra Payment Calculator — How Much Interest Will You Save?">
+<meta property="og:description" content="See how much interest an extra monthly principal payment saves, and how much sooner your mortgage is paid off.">
+<meta property="og:url" content="https://surfharu.github.io/tools/mortgage-extra-payment-calculator.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Mortgage Extra Payment Calculator","description":"Calculate how much interest you save and how much sooner you pay off a mortgage with extra monthly principal payments.","url":"https://surfharu.github.io/tools/mortgage-extra-payment-calculator.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much interest does an extra $300 a month save on a mortgage?","acceptedAnswer":{"@type":"Answer","text":"It depends on your balance, rate and remaining term. On a $300,000 balance at 6.5% with 30 years left, an extra $300 a month saves roughly $135,000 in interest and pays the loan off about 9 years sooner. Enter your own numbers above for your exact estimate."}},{"@type":"Question","name":"Is it better to pay extra principal or invest the money?","acceptedAnswer":{"@type":"Answer","text":"Extra principal earns a guaranteed return equal to your mortgage rate, while investing can earn more or less and carries risk. This calculator only shows the mortgage side so you can compare it with your own expected investment return."}},{"@type":"Question","name":"Does one extra mortgage payment a year help?","acceptedAnswer":{"@type":"Answer","text":"Yes. One extra payment a year is roughly the same as paying 1/12 of a payment extra every month. Divide your monthly payment by 12 and enter that as the extra monthly amount to see the effect."}},{"@type":"Question","name":"Should I tell my lender the extra payment is for principal?","acceptedAnswer":{"@type":"Answer","text":"Yes. Ask your servicer to apply extra amounts to principal only, not to next month's payment, and check your statement after the first extra payment to confirm it was applied that way."}}]}</script>
+<style>
+body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:680px;margin:0 auto;padding:24px 16px;line-height:1.6;color:#222}
+h1{font-size:25px;line-height:1.3}h2{margin-top:32px}label{display:block;margin:14px 0 6px;font-weight:600}
+input{width:100%;padding:12px;font-size:16px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}@media(max-width:520px){.grid{grid-template-columns:1fr}}
+button{width:100%;padding:14px;margin-top:20px;font-size:17px;background:#2563eb;color:#fff;border:0;border-radius:8px;cursor:pointer}
+table{width:100%;border-collapse:collapse;margin-top:16px}th,td{padding:10px 8px;border-bottom:1px solid #eee;text-align:right}
+th:first-child,td:first-child{text-align:left}.big{font-size:21px;font-weight:700;color:#2563eb}
+.note{font-size:13px;color:#666;margin-top:16px}.answer{background:#eff6ff;border-radius:12px;padding:14px 16px}
+</style>
+</head>
+<body>
+<h1>Mortgage Extra Payment Calculator</h1>
+<p class="answer"><b>Short answer:</b> extra principal payments cut both your interest bill and your payoff date, because every extra dollar lowers the balance that next month's interest is charged on. On a $300,000 mortgage at 6.5% with 30 years remaining, paying an extra <b>$300 a month</b> saves roughly <b>$135,000 in interest</b> and pays the loan off about <b>9 years sooner</b>. Enter your own balance, rate and extra amount below for your numbers.</p>
+
+<div class="grid">
+<div><label for="balance">Current loan balance ($)</label><input id="balance" type="number" value="300000" min="1" inputmode="decimal"></div>
+<div><label for="rate">Annual interest rate (%)</label><input id="rate" type="number" value="6.5" min="0" step="0.01" inputmode="decimal"></div>
+<div><label for="years">Years remaining</label><input id="years" type="number" value="30" min="0" step="1" inputmode="numeric"></div>
+<div><label for="months">Plus extra months remaining</label><input id="months" type="number" value="0" min="0" max="11" step="1" inputmode="numeric"></div>
+<div><label for="extra">Extra principal per month ($)</label><input id="extra" type="number" value="300" min="0" inputmode="decimal"></div>
+<div><label for="lump">One-time extra payment now ($, optional)</label><input id="lump" type="number" value="0" min="0" inputmode="decimal"></div>
+</div>
+<button onclick="calc()">Calculate interest saved</button>
+<div id="result"></div>
+
+<h2>How the extra payment math works</h2>
+<p>Your required monthly payment is fixed by your balance, rate and remaining term. Each month, interest is charged on the balance left, and the rest of the payment reduces principal. An extra principal payment shrinks that balance immediately, so every following month charges interest on a smaller amount — that compounding effect is why a modest monthly extra removes years from the loan.</p>
+<p>The calculator compares two schedules side by side: paying only the required amount, and paying the required amount plus your extra principal (and optional one-time payment). The difference in total interest is your saving, and the difference in payoff dates is the time you get back.</p>
+
+<h2>Extra payment vs. investing: the quick comparison</h2>
+<p>Paying extra principal earns a guaranteed, risk-free return equal to your mortgage rate — at 6.5%, that is like a 6.5% guaranteed return, and it is not taxed the way investment gains can be. Investing the same money might earn more over decades, but it can also fall in value. Many people split the difference: keep an emergency fund and any employer retirement match first, then decide between extra principal and investing with the numbers in front of them.</p>
+
+<h2>Before you pay extra: three checks</h2>
+<p><b>Prepayment penalty.</b> Most modern mortgages have none, but check your loan documents before sending large extra amounts.</p>
+<p><b>Principal-only instruction.</b> Tell your servicer to apply the extra to principal, not to advance your next due date, and verify it on the following statement.</p>
+<p><b>Cash buffer.</b> Extra principal is hard to get back without refinancing or selling, so keep your emergency savings separate first.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>How much interest does an extra $300 a month save on a mortgage?</h3>
+<p>It depends on your balance, rate and remaining term. On a $300,000 balance at 6.5% with 30 years left, an extra $300 a month saves roughly $135,000 in interest and pays the loan off about 9 years sooner. Use the calculator above with your own numbers for a closer estimate.</p>
+<h3>Is it better to pay extra principal or invest the money?</h3>
+<p>Extra principal earns a guaranteed return equal to your mortgage rate, while investing can earn more or less and carries risk. This calculator shows the mortgage side so you can compare it against your own expected investment return.</p>
+<h3>Does one extra mortgage payment a year help?</h3>
+<p>Yes. One extra payment a year is roughly the same as paying 1/12 of a payment extra every month. Divide your monthly payment by 12 and enter that as the extra monthly amount to see the effect.</p>
+<h3>Should I tell my lender the extra payment is for principal?</h3>
+<p>Yes. Ask your servicer to apply extra amounts to principal only, not to next month's payment, and check your statement after the first extra payment to confirm it was applied that way.</p>
+<h3>How much extra do I need to pay off my mortgage in 15 years?</h3>
+<p>Set the remaining term to your current loan, then raise the extra monthly amount until the payoff time shown is close to 15 years. The required extra is the gap between a 15-year payment and your current payment.</p>
+
+<p class="note">Assumptions: fixed interest rate, monthly payments, extra amounts applied to principal every month starting now, and no taxes, insurance, PMI, fees or prepayment penalties. Results are estimates for general information only, not personal financial advice — confirm figures with your loan servicer.</p>
+
+<nav><h2>Related money tools</h2><p><a href="salary-calculator.html">연봉 실수령액 계산기 (Korean salary take-home calculator)</a> · <a href="index.html">All free tools</a></p>
+<h2>More free tools</h2><p><a href="unit-converter.html">Unit Converter</a> · <a href="password-generator.html">Password Generator</a> · <a href="timezone-converter.html">Time Zone Converter</a> · <a href="qr-code-generator.html">QR Code Generator</a> · <a href="json-formatter.html">JSON Formatter</a> · <a href="age-calculator.html">Age Calculator</a></p></nav>
+
+<script>
+function money(n){return '$'+Math.round(n).toLocaleString('en-US');}
+function schedule(balance, monthlyRate, payment, extra, lump){
+  var bal=Math.max(0,balance-lump), totalInterest=0, month=0;
+  while(bal>0.005 && month<1200){
+    var interest=bal*monthlyRate;
+    var principal=Math.min(bal, payment+extra-interest);
+    if(principal<=0) return null;
+    bal-=principal; totalInterest+=interest; month++;
+  }
+  return {months:month, interest:totalInterest};
+}
+function payoffDate(months){
+  var d=new Date(); d.setMonth(d.getMonth()+months);
+  return d.toLocaleDateString('en-US',{month:'long',year:'numeric'});
+}
+function termText(months){
+  var y=Math.floor(months/12), m=months%12;
+  return y+' yr'+(m?' '+m+' mo':'');
+}
+function calc(){
+  var balance=parseFloat(document.getElementById('balance').value);
+  var annual=parseFloat(document.getElementById('rate').value);
+  var term=(parseInt(document.getElementById('years').value)||0)*12+(parseInt(document.getElementById('months').value)||0);
+  var extra=parseFloat(document.getElementById('extra').value)||0;
+  var lump=parseFloat(document.getElementById('lump').value)||0;
+  var out=document.getElementById('result');
+  if(!(balance>0)||!(annual>=0)||term<=0){out.innerHTML='<p>Please enter a balance, rate and remaining term.</p>';return;}
+  var r=annual/100/12;
+  var payment=r===0?balance/term:balance*r/(1-Math.pow(1+r,-term));
+  var base=schedule(balance,r,payment,0,0);
+  var fast=schedule(balance,r,payment,extra,lump);
+  if(!base||!fast){out.innerHTML='<p>The payment does not cover the monthly interest at these numbers.</p>';return;}
+  var saved=base.interest-fast.interest;
+  var sooner=base.months-fast.months;
+  out.innerHTML=
+   '<p class="big">You save '+money(saved)+' in interest and pay off '+termText(sooner)+' sooner.</p>'+
+   '<table><tr><th></th><th>Required payment only</th><th>With extra payments</th></tr>'+
+   '<tr><td>Monthly payment</td><td>'+money(payment)+'</td><td>'+money(payment+extra)+'</td></tr>'+
+   '<tr><td>Payoff time</td><td>'+termText(base.months)+'</td><td>'+termText(fast.months)+'</td></tr>'+
+   '<tr><td>Payoff date</td><td>'+payoffDate(base.months)+'</td><td>'+payoffDate(fast.months)+'</td></tr>'+
+   '<tr><td>Total interest</td><td>'+money(base.interest)+'</td><td>'+money(fast.interest)+'</td></tr>'+
+   '<tr><td>Interest saved</td><td colspan="2"><b>'+money(saved)+'</b></td></tr></table>';
+}
+calc();
+</script>
+</body>
+</html>
