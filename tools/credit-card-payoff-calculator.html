@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Credit Card Payoff Calculator — How Long to Pay Off Your Balance?</title>
+<meta name="description" content="Use this free credit card payoff calculator to see how long it takes to pay off your balance, how much interest you will pay, and the monthly payment needed to be debt-free by a target date.">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7494909557646229" crossorigin="anonymous"></script>
+<link rel="canonical" href="https://surfharu.github.io/tools/credit-card-payoff-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Credit Card Payoff Calculator — How Long to Pay Off Your Balance?">
+<meta property="og:description" content="See your payoff date, total interest, and how much faster a fixed monthly payment beats minimum payments.">
+<meta property="og:url" content="https://surfharu.github.io/tools/credit-card-payoff-calculator.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Credit Card Payoff Calculator","description":"Calculate how long it takes to pay off a credit card balance, the total interest you will pay, and the monthly payment needed to pay it off within a target number of months.","url":"https://surfharu.github.io/tools/credit-card-payoff-calculator.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How long does it take to pay off $8,000 of credit card debt?","acceptedAnswer":{"@type":"Answer","text":"At 24.99% APR, paying a fixed $300 a month clears an $8,000 balance in about 3 years 4 months with roughly $3,800 of interest. Paying only the minimum stretches it past 23 years and costs over $15,500 in interest. Enter your own balance, APR and payment above for your numbers."}},{"@type":"Question","name":"How much should I pay each month to pay off my card in 12 months?","acceptedAnswer":{"@type":"Answer","text":"Divide roughly by the months left, then add interest. For $8,000 at 24.99% APR, clearing the balance in 12 months takes about $760 a month. Use the target-months field in the calculator to get the exact payment for your balance."}},{"@type":"Question","name":"Why does paying only the minimum take so long?","acceptedAnswer":{"@type":"Answer","text":"The minimum payment is usually a small percentage of your balance plus interest, so it shrinks as the balance falls. That keeps the balance alive for years, and interest keeps being charged on it the whole time. A fixed payment that does not shrink pays the balance off far sooner."}},{"@type":"Question","name":"Should I pay off my credit card or save first?","acceptedAnswer":{"@type":"Answer","text":"Credit card APRs are usually far higher than savings account rates, so paying the card down typically saves more than the same money would earn in savings. Many people keep a small emergency buffer first, then direct extra cash at the highest-APR balance. This page is general information, not personal financial advice."}}]}</script>
+<style>
+body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:680px;margin:0 auto;padding:24px 16px;line-height:1.6;color:#222}
+h1{font-size:25px;line-height:1.3}h2{margin-top:32px}label{display:block;margin:14px 0 6px;font-weight:600}
+input{width:100%;padding:12px;font-size:16px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}@media(max-width:520px){.grid{grid-template-columns:1fr}}
+button{width:100%;padding:14px;margin-top:20px;font-size:17px;background:#2563eb;color:#fff;border:0;border-radius:8px;cursor:pointer}
+table{width:100%;border-collapse:collapse;margin-top:16px}th,td{padding:10px 8px;border-bottom:1px solid #eee;text-align:right}
+th:first-child,td:first-child{text-align:left}.big{font-size:21px;font-weight:700;color:#2563eb}
+.note{font-size:13px;color:#666;margin-top:16px}.answer{background:#eff6ff;border-radius:12px;padding:14px 16px}
+.warn{color:#b91c1c;font-weight:600}
+</style>
+</head>
+<body>
+<h1>Credit Card Payoff Calculator</h1>
+<p class="answer"><b>Short answer:</b> a fixed monthly payment beats the minimum by years, because the minimum shrinks as your balance falls while interest does not. On an <b>$8,000 balance at 24.99% APR</b>, paying a fixed <b>$300 a month</b> clears the card in about <b>3 years 4 months</b> with roughly <b>$3,800 of interest</b> — paying only the minimum takes over <b>23 years</b> and costs more than <b>$15,500 in interest</b>. Enter your own balance, APR and payment below.</p>
+
+<div class="grid">
+<div><label for="balance">Card balance ($)</label><input id="balance" type="number" value="8000" min="1" inputmode="decimal"></div>
+<div><label for="apr">APR (%)</label><input id="apr" type="number" value="24.99" min="0" step="0.01" inputmode="decimal"></div>
+<div><label for="payment">Fixed monthly payment ($)</label><input id="payment" type="number" value="300" min="1" inputmode="decimal"></div>
+<div><label for="target">Or: pay off within (months)</label><input id="target" type="number" value="12" min="1" step="1" inputmode="numeric"></div>
+</div>
+<button onclick="calc()">Calculate payoff date</button>
+<div id="result"></div>
+
+<h2>Why the minimum payment keeps you in debt</h2>
+<p>Most issuers set the minimum at roughly 1% of your balance plus that month's interest, with a floor around $25. As the balance drops, so does the minimum — which feels easier month to month, but it stretches the debt over decades. Interest is charged on whatever balance remains, so a balance that lingers for 20-plus years can cost more in interest than the original amount you borrowed.</p>
+<p>Keeping your payment fixed at the level you can afford today flips that math. Every month, a growing share of the same payment goes to principal instead of interest, and the payoff date moves years closer.</p>
+
+<h2>Paying extra: what each $100 does</h2>
+<p>On the $8,000 example above, raising the fixed payment from $300 to $400 a month cuts the payoff time from about 40 months to 27 and saves roughly $1,340 in interest. Going to $500 a month finishes in about 20 months. If a raise, bonus or tax refund lands, a one-time extra payment works the same way: it removes principal that would otherwise keep generating interest.</p>
+
+<h2>Before you accelerate payments: three checks</h2>
+<p><b>Stop new charges on the card.</b> New spending adds principal back and, on many cards, loses the grace period, so interest starts accruing immediately.</p>
+<p><b>Highest APR first.</b> If you carry balances on several cards, extra money usually saves the most on the highest-APR card, while you keep minimums current on the rest.</p>
+<p><b>Small cash buffer.</b> A modest emergency fund keeps an unexpected bill from going straight back onto the card you just paid down.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>How long does it take to pay off $8,000 of credit card debt?</h3>
+<p>At 24.99% APR, a fixed $300 a month clears it in about 3 years 4 months with roughly $3,800 of interest. Minimum-only payments stretch past 23 years and cost over $15,500 in interest. Use the calculator above with your own numbers.</p>
+<h3>How much should I pay each month to pay off my card in 12 months?</h3>
+<p>For $8,000 at 24.99% APR, about $760 a month. Enter your balance, APR and target months above and the calculator shows the exact required payment.</p>
+<h3>Why does paying only the minimum take so long?</h3>
+<p>The minimum is usually a small percentage of the balance plus interest, so it shrinks as the balance falls. The balance survives for years, and interest keeps being charged on it. A fixed payment that never shrinks pays it off far sooner.</p>
+<h3>Should I pay off my credit card or save first?</h3>
+<p>Card APRs are usually far higher than savings rates, so paying the card down typically saves more than the same money earns in savings. Many people keep a small emergency buffer first, then aim extra cash at the highest-APR balance.</p>
+<h3>Does paying twice a month help?</h3>
+<p>Paying half your monthly amount every two weeks adds up to one extra monthly payment a year, and each earlier payment slightly reduces the balance interest is charged on. The bigger win is the extra payment per year.</p>
+
+<p class="note">Assumptions: fixed APR, no new charges, fees or penalty rates, interest estimated monthly (your issuer's daily-balance method will differ slightly), and the minimum-payment comparison assumes a minimum of 1% of balance plus interest with a $25 floor. Results are estimates for general information only, not personal financial advice.</p>
+
+<nav><h2>Related money tools</h2><p><a href="mortgage-extra-payment-calculator.html">Mortgage Extra Payment Calculator — how much interest will you save?</a> · <a href="salary-calculator.html">연봉 실수령액 계산기 (Korean salary take-home calculator)</a> · <a href="index.html">All free tools</a></p>
+<h2>More free tools</h2><p><a href="unit-converter.html">Unit Converter</a> · <a href="password-generator.html">Password Generator</a> · <a href="timezone-converter.html">Time Zone Converter</a> · <a href="qr-code-generator.html">QR Code Generator</a> · <a href="json-formatter.html">JSON Formatter</a> · <a href="age-calculator.html">Age Calculator</a></p></nav>
+
+<script>
+function money(n){return '$'+Math.round(n).toLocaleString('en-US');}
+function termText(months){
+  var y=Math.floor(months/12), m=months%12;
+  if(y===0) return m+' mo';
+  return y+' yr'+(m?' '+m+' mo':'');
+}
+function payoffDate(months){
+  var d=new Date(); d.setMonth(d.getMonth()+months);
+  return d.toLocaleDateString('en-US',{month:'long',year:'numeric'});
+}
+function simulate(balance, monthlyRate, paymentFn){
+  var bal=balance, totalInterest=0, month=0;
+  while(bal>0.005 && month<1200){
+    var interest=bal*monthlyRate;
+    var principal=Math.min(bal, paymentFn(bal,interest)-interest);
+    if(principal<=0) return null;
+    bal-=principal; totalInterest+=interest; month++;
+  }
+  return {months:month, interest:totalInterest};
+}
+function calc(){
+  var balance=parseFloat(document.getElementById('balance').value);
+  var apr=parseFloat(document.getElementById('apr').value);
+  var payment=parseFloat(document.getElementById('payment').value);
+  var target=parseInt(document.getElementById('target').value)||0;
+  var out=document.getElementById('result');
+  if(!(balance>0)||!(apr>=0)||!(payment>0)){out.innerHTML='<p>Please enter a balance, APR and monthly payment.</p>';return;}
+  var r=apr/100/12;
+  var firstInterest=balance*r;
+  if(payment<=firstInterest){
+    out.innerHTML='<p class="warn">That payment does not cover the first month\'s interest ('+money(firstInterest)+'), so the balance would never fall. Try at least '+money(firstInterest+25)+' a month.</p>';
+    return;
+  }
+  var fixed=simulate(balance,r,function(){return payment;});
+  var minimum=simulate(balance,r,function(bal,interest){return Math.max(25,bal*0.01+interest);});
+  var required=target>0?(r===0?balance/target:balance*r/(1-Math.pow(1+r,-target))):0;
+  var html='<p class="big">Debt-free in '+termText(fixed.months)+' ('+payoffDate(fixed.months)+'), paying '+money(fixed.interest)+' in interest.</p>';
+  html+='<table><tr><th></th><th>Fixed '+money(payment)+'/mo</th><th>Minimum only</th></tr>'+
+   '<tr><td>Payoff time</td><td>'+termText(fixed.months)+'</td><td>'+(minimum?termText(minimum.months):'—')+'</td></tr>'+
+   '<tr><td>Payoff date</td><td>'+payoffDate(fixed.months)+'</td><td>'+(minimum?payoffDate(minimum.months):'—')+'</td></tr>'+
+   '<tr><td>Total interest</td><td>'+money(fixed.interest)+'</td><td>'+(minimum?money(minimum.interest):'—')+'</td></tr>'+
+   '<tr><td>Total paid</td><td>'+money(balance+fixed.interest)+'</td><td>'+(minimum?money(balance+minimum.interest):'—')+'</td></tr></table>';
+  if(minimum&&minimum.interest>fixed.interest){
+    html+='<p>Paying a fixed '+money(payment)+' a month instead of the minimum saves <b>'+money(minimum.interest-fixed.interest)+'</b> in interest and finishes <b>'+termText(minimum.months-fixed.months)+' sooner</b>.</p>';
+  }
+  if(target>0){
+    html+='<p>To clear this balance within <b>'+target+' months</b>, pay <b>'+money(required)+' a month</b>.</p>';
+  }
+  out.innerHTML=html;
+}
+calc();
+</script>
+</body>
+</html>
