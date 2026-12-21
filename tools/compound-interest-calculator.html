@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compound Interest Calculator — How Much Will Your Money Grow?</title>
+<meta name="description" content="Use this free compound interest calculator to see how your savings grow with monthly contributions, what interest you earn over 10, 20 or 30 years, and the monthly amount needed to reach $1 million.">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7494909557646229" crossorigin="anonymous"></script>
+<link rel="canonical" href="https://surfharu.github.io/tools/compound-interest-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Compound Interest Calculator — How Much Will Your Money Grow?">
+<meta property="og:description" content="See how compound interest and monthly contributions grow your savings over 10, 20 and 30 years.">
+<meta property="og:url" content="https://surfharu.github.io/tools/compound-interest-calculator.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Compound Interest Calculator","description":"Calculate how savings grow with compound interest and monthly contributions, and the monthly amount needed to reach a savings goal.","url":"https://surfharu.github.io/tools/compound-interest-calculator.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much will $10,000 grow in 20 years at 7%?","acceptedAnswer":{"@type":"Answer","text":"With monthly compounding and no extra contributions, $10,000 at a 7% annual return grows to about $40,400 in 20 years. Adding $500 a month takes the same starting amount to roughly $300,900, of which $130,000 is money you put in and about $170,900 is growth."}},{"@type":"Question","name":"How much do I need to save monthly to reach $1 million?","acceptedAnswer":{"@type":"Answer","text":"At a 7% annual return, reaching $1 million takes about $820 a month over 30 years, or about $1,920 a month over 20 years, starting from zero. Use the goal field in the calculator for your own target and timeframe."}},{"@type":"Question","name":"What is the rule of 72?","acceptedAnswer":{"@type":"Answer","text":"Divide 72 by your annual return to estimate how many years your money takes to double. At 7% that is about 10.3 years; at 4% about 18 years; at 10% about 7.2 years."}},{"@type":"Question","name":"Is compound interest calculated monthly or yearly better?","acceptedAnswer":{"@type":"Answer","text":"More frequent compounding earns slightly more at the same stated rate, because interest starts earning interest sooner. The difference between monthly and annual compounding is small compared with the return rate, how much you contribute, and how long you leave the money invested."}}]}</script>
+<style>
+body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:680px;margin:0 auto;padding:24px 16px;line-height:1.6;color:#222}
+h1{font-size:25px;line-height:1.3}h2{margin-top:32px}label{display:block;margin:14px 0 6px;font-weight:600}
+input,select{width:100%;padding:12px;font-size:16px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box;background:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}@media(max-width:520px){.grid{grid-template-columns:1fr}}
+button{width:100%;padding:14px;margin-top:20px;font-size:17px;background:#2563eb;color:#fff;border:0;border-radius:8px;cursor:pointer}
+table{width:100%;border-collapse:collapse;margin-top:16px}th,td{padding:10px 8px;border-bottom:1px solid #eee;text-align:right}
+th:first-child,td:first-child{text-align:left}.big{font-size:21px;font-weight:700;color:#2563eb}
+.note{font-size:13px;color:#666;margin-top:16px}.answer{background:#eff6ff;border-radius:12px;padding:14px 16px}
+.bar{height:14px;border-radius:7px;background:#dbeafe;overflow:hidden;margin:8px 0 4px}.bar i{display:block;height:100%;background:#2563eb}
+</style>
+</head>
+<body>
+<h1>Compound Interest Calculator</h1>
+<p class="answer"><b>Short answer:</b> time does most of the work. Starting with <b>$10,000</b>, adding <b>$500 a month</b> at a <b>7% annual return</b> (compounded monthly) grows to about <b>$106,600 in 10 years</b>, <b>$300,900 in 20 years</b> and <b>$691,200 in 30 years</b> — even though you only put in $190,000 over those 30 years. Enter your own starting amount, monthly contribution and return below.</p>
+
+<div class="grid">
+<div><label for="principal">Starting amount ($)</label><input id="principal" type="number" value="10000" min="0" inputmode="decimal"></div>
+<div><label for="monthly">Monthly contribution ($)</label><input id="monthly" type="number" value="500" min="0" inputmode="decimal"></div>
+<div><label for="rate">Annual return (%)</label><input id="rate" type="number" value="7" min="0" step="0.1" inputmode="decimal"></div>
+<div><label for="years">Years to grow</label><input id="years" type="number" value="20" min="1" max="60" step="1" inputmode="numeric"></div>
+<div><label for="goal">Savings goal ($) — optional</label><input id="goal" type="number" value="1000000" min="0" inputmode="decimal"></div>
+<div><label for="freq">Compounding</label><select id="freq"><option value="12" selected>Monthly</option><option value="4">Quarterly</option><option value="1">Annually</option><option value="365">Daily</option></select></div>
+</div>
+<button onclick="calc()">Calculate growth</button>
+<div id="result"></div>
+
+<h2>How compound interest actually works</h2>
+<p>Simple interest pays you only on the money you put in. Compound interest pays you on your contributions <em>plus</em> all the interest already earned, so growth accelerates the longer the money stays invested. That is why the last decade of a 30-year plan adds far more than the first: in the example above, the balance gains roughly $390,000 between year 20 and year 30, on only $60,000 of new contributions.</p>
+<p>The formula behind this calculator is <b>A = P(1 + r/n)<sup>nt</sup> + PMT × [((1 + r/n)<sup>nt</sup> − 1) / (r/n)]</b>, where P is your starting amount, PMT your contribution each period, r the annual return, n how often interest compounds per year, and t the number of years.</p>
+
+<h2>Starting earlier beats saving more</h2>
+<p>Saving $500 a month at 7% from age 25 to 65 builds roughly <b>$1.31 million</b> on $240,000 of contributions. Waiting until 35 to start the same habit reaches about <b>$610,000</b> — less than half — even though you only skipped $60,000 of contributions. The missing ingredient is not money, it is the extra decade of compounding on every early dollar.</p>
+
+<h2>What return should you assume?</h2>
+<p>For a savings account or certificate of deposit, use the stated APY. For a diversified stock portfolio, long-run historical averages have often been quoted around 7–10% a year before inflation, but any single decade can be well above or below that, and returns are never guaranteed. Running the calculator at a cautious rate (say 4–5%) alongside an optimistic one shows how sensitive your goal is to the assumption.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>How much will $10,000 grow in 20 years at 7%?</h3>
+<p>On its own, about $40,400 with monthly compounding. Adding $500 a month takes it to roughly $300,900, of which $130,000 is money you put in and about $170,900 is growth.</p>
+<h3>How much do I need to save monthly to reach $1 million?</h3>
+<p>At 7%, about $820 a month over 30 years or $1,920 a month over 20 years, starting from zero. Enter your goal above and the calculator works out the monthly amount for your timeframe.</p>
+<h3>What is the rule of 72?</h3>
+<p>Divide 72 by the annual return to estimate the years needed for money to double: about 10.3 years at 7%, 18 years at 4%, 7.2 years at 10%.</p>
+<h3>Monthly vs annual compounding — how much difference?</h3>
+<p>At the same stated rate, monthly compounding earns slightly more because interest starts earning interest sooner, but the gap is small next to the return rate, your contribution, and how long you stay invested.</p>
+<h3>Does this calculator account for taxes and inflation?</h3>
+<p>No. Results are before tax and in nominal dollars. To see growth in today's purchasing power, subtract expected inflation from the return — for example, use 4% instead of 7% if you expect 3% inflation.</p>
+
+<p class="note">Assumptions: a constant annual return compounded at the selected frequency, contributions made at the end of each month, and no taxes, fees or inflation. Real investment returns vary year to year and are not guaranteed. Results are estimates for general information only, not personal financial advice.</p>
+
+<nav><h2>Related money tools</h2><p><a href="credit-card-payoff-calculator.html">Credit Card Payoff Calculator — how long to pay off your balance?</a> · <a href="mortgage-extra-payment-calculator.html">Mortgage Extra Payment Calculator — how much interest will you save?</a> · <a href="salary-calculator.html">연봉 실수령액 계산기 (Korean salary take-home calculator)</a> · <a href="index.html">All free tools</a></p>
+<h2>More free tools</h2><p><a href="unit-converter.html">Unit Converter</a> · <a href="password-generator.html">Password Generator</a> · <a href="timezone-converter.html">Time Zone Converter</a> · <a href="qr-code-generator.html">QR Code Generator</a> · <a href="json-formatter.html">JSON Formatter</a> · <a href="age-calculator.html">Age Calculator</a></p></nav>
+
+<script>
+function money(n){return '$'+Math.round(n).toLocaleString('en-US');}
+function futureValue(p,pmtMonthly,rate,years,freq){
+  var i=rate/100/freq, n=Math.round(years*freq);
+  var pmtPerPeriod=pmtMonthly*12/freq;
+  var growth=Math.pow(1+i,n);
+  if(i===0) return p+pmtPerPeriod*n;
+  return p*growth+pmtPerPeriod*((growth-1)/i);
+}
+function calc(){
+  var p=parseFloat(document.getElementById('principal').value)||0;
+  var monthly=parseFloat(document.getElementById('monthly').value)||0;
+  var rate=parseFloat(document.getElementById('rate').value);
+  var years=parseInt(document.getElementById('years').value)||0;
+  var goal=parseFloat(document.getElementById('goal').value)||0;
+  var freq=parseInt(document.getElementById('freq').value)||12;
+  var out=document.getElementById('result');
+  if(p<0||monthly<0||!(rate>=0)||years<1||(p===0&&monthly===0)){
+    out.innerHTML='<p>Please enter a starting amount or monthly contribution, a return, and at least 1 year.</p>';return;
+  }
+  var fv=futureValue(p,monthly,rate,years,freq);
+  var contributed=p+monthly*12*years;
+  var growth=fv-contributed;
+  var pct=fv>0?Math.max(0,Math.min(100,growth/fv*100)):0;
+  var html='<p class="big">In '+years+' years: '+money(fv)+'</p>';
+  html+='<div class="bar"><i style="width:'+pct.toFixed(1)+'%"></i></div>';
+  html+='<p>You put in <b>'+money(contributed)+'</b>; compound growth adds <b>'+money(growth)+'</b> ('+pct.toFixed(0)+'% of the final balance).</p>';
+  html+='<table><tr><th>After</th><th>Balance</th><th>You put in</th><th>Growth</th></tr>';
+  [5,10,15,20,25,30].forEach(function(y){
+    if(y>years&&y!==years) return;
+    var v=futureValue(p,monthly,rate,y,freq), c=p+monthly*12*y;
+    html+='<tr><td>'+y+' years</td><td>'+money(v)+'</td><td>'+money(c)+'</td><td>'+money(v-c)+'</td></tr>';
+  });
+  if([5,10,15,20,25,30].indexOf(years)===-1){
+    html+='<tr><td>'+years+' years</td><td>'+money(fv)+'</td><td>'+money(contributed)+'</td><td>'+money(growth)+'</td></tr>';
+  }
+  html+='</table>';
+  if(goal>0){
+    var i=rate/100/freq, n=Math.round(years*freq), g=Math.pow(1+i,n);
+    var need;
+    if(i===0){ need=Math.max(0,(goal-p)/n)*freq/12; }
+    else{ need=Math.max(0,(goal-p*g)*i/(g-1))*freq/12; }
+    if(p*g>=goal){
+      html+='<p>Your starting amount alone is projected to pass <b>'+money(goal)+'</b> within '+years+' years at this return — no monthly contribution needed in this estimate.</p>';
+    }else{
+      html+='<p>To reach <b>'+money(goal)+'</b> in '+years+' years at '+rate+'%, contribute about <b>'+money(need)+' a month</b>.</p>';
+    }
+  }
+  if(rate>0){
+    html+='<p class="note">Rule of 72: at '+rate+'%, money roughly doubles every '+(72/rate).toFixed(1)+' years.</p>';
+  }
+  out.innerHTML=html;
+}
+calc();
+</script>
+</body>
+</html>
