@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Debt Payoff Calculator — Snowball vs Avalanche, Which Saves More?</title>
+<meta name="description" content="Free debt payoff calculator comparing the snowball and avalanche methods: enter your credit cards and loans, add an extra monthly payment, and see your debt-free date and total interest for each strategy.">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7494909557646229" crossorigin="anonymous"></script>
+<link rel="canonical" href="https://surfharu.github.io/tools/debt-payoff-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Debt Payoff Calculator — Snowball vs Avalanche, Which Saves More?">
+<meta property="og:description" content="Enter your debts and an extra monthly payment to compare snowball vs avalanche: debt-free date, total interest, and payoff order.">
+<meta property="og:url" content="https://surfharu.github.io/tools/debt-payoff-calculator.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Debt Payoff Calculator","description":"Compare the debt snowball and debt avalanche payoff methods across multiple credit cards and loans, with an extra monthly payment, debt-free date and total interest.","url":"https://surfharu.github.io/tools/debt-payoff-calculator.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is the snowball or avalanche method better for paying off debt?","acceptedAnswer":{"@type":"Answer","text":"The avalanche method (highest interest rate first) always costs the same or less total interest. The snowball method (smallest balance first) clears individual debts sooner, which some people find easier to stick with. On $17,500 of debt paid at $720 a month, avalanche saves about $223 versus snowball in the example on this page."}},{"@type":"Question","name":"How long does it take to pay off $20,000 of credit card debt?","acceptedAnswer":{"@type":"Answer","text":"At a 22% APR, paying $500 a month takes about 73 months (just over 6 years) and roughly $16,400 in interest. Raising the payment to $700 a month cuts that to about 41 months and roughly $8,600 in interest."}},{"@type":"Question","name":"How much extra should I pay toward debt each month?","acceptedAnswer":{"@type":"Answer","text":"Any extra amount above your minimums goes straight to principal on the target debt and shortens the payoff. In the example here, adding $300 a month on top of $420 of minimums cuts the payoff from about 66 months to 30 months and saves roughly $6,400 in interest."}},{"@type":"Question","name":"Should I pay off debt or save first?","acceptedAnswer":{"@type":"Answer","text":"A common general approach is to keep a small emergency buffer first, then attack high-interest debt, because paying off a 24% APR card is equivalent to a guaranteed 24% return. The right order depends on your rates, income stability and employer retirement match; this page is general information, not personal financial advice."}}]}</script>
+<style>
+body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:680px;margin:0 auto;padding:24px 16px;line-height:1.6;color:#222}
+h1{font-size:25px;line-height:1.3}h2{margin-top:32px}label{display:block;margin:14px 0 6px;font-weight:600}
+input,select{width:100%;padding:12px;font-size:16px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box;background:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}@media(max-width:520px){.grid{grid-template-columns:1fr}}
+.debt{border:1px solid #e5e7eb;border-radius:12px;padding:4px 14px 14px;margin-top:14px}
+.debt h3{margin:10px 0 0;font-size:16px}
+button{width:100%;padding:14px;margin-top:20px;font-size:17px;background:#2563eb;color:#fff;border:0;border-radius:8px;cursor:pointer}
+table{width:100%;border-collapse:collapse;margin-top:16px}th,td{padding:10px 8px;border-bottom:1px solid #eee;text-align:right}
+th:first-child,td:first-child{text-align:left}.big{font-size:21px;font-weight:700;color:#2563eb}
+.note{font-size:13px;color:#666;margin-top:16px}.answer{background:#eff6ff;border-radius:12px;padding:14px 16px}
+</style>
+</head>
+<body>
+<h1>Debt Payoff Calculator: Snowball vs Avalanche</h1>
+<p class="answer"><b>Short answer:</b> the <b>avalanche</b> method (highest APR first) always costs the same or less interest; the <b>snowball</b> method (smallest balance first) clears debts sooner for motivation. Example: <b>$17,500</b> across two cards and a loan, paying <b>$720 a month</b> ($420 of minimums + $300 extra), you are debt-free in <b>30 months</b> either way — but avalanche costs about <b>$3,569</b> in interest versus <b>$3,792</b> for snowball. Paying only the minimums stretches it to roughly 66 months and about $10,014 in interest. Enter your own debts below.</p>
+
+<div id="debts"></div>
+<label for="extra">Extra payment each month, on top of all minimums ($)</label>
+<input id="extra" type="number" value="300" min="0" inputmode="decimal">
+<button onclick="calc()">Compare snowball vs avalanche</button>
+<div id="result"></div>
+
+<h2>How the two methods work</h2>
+<p>Both methods start the same way: pay the minimum on every debt, then throw every spare dollar at one target debt. When that debt is gone, its whole payment rolls into the next target, so the amount attacking each remaining balance keeps growing — that rollover is where most of the speed comes from.</p>
+<p>The only difference is the order. <b>Avalanche</b> targets the highest interest rate first, which mathematically minimizes total interest. <b>Snowball</b> targets the smallest balance first, so you get a paid-off account sooner; if that early win keeps you going, it can be worth the slightly higher interest. The calculator above shows both side by side so you can see exactly what the motivation costs in your case.</p>
+
+<h2>Why the extra payment matters more than the method</h2>
+<p>People argue about snowball versus avalanche, but the gap between them is usually small — $223 in the example above. The gap between paying minimums only and adding $300 a month is about <b>$6,400</b> and three years. Pick the order you will actually stick to, then focus on finding the extra payment: a subscription you cancel, a side income, or the payment freed when the first debt disappears.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Is the snowball or avalanche method better?</h3>
+<p>Avalanche costs the same or less interest, every time. Snowball clears individual debts faster, which helps some people stay consistent. If the interest difference for your debts is small, choose the one you will stick with; if it is large, avalanche is hard to argue against.</p>
+<h3>How long does it take to pay off $20,000 of credit card debt?</h3>
+<p>At 22% APR, $500 a month takes about 73 months and roughly $16,400 in interest. At $700 a month it drops to about 41 months and roughly $8,600 in interest. Try your own balance in the <a href="credit-card-payoff-calculator.html">credit card payoff calculator</a>.</p>
+<h3>How much extra should I pay each month?</h3>
+<p>Whatever you can sustain. Even $100 extra goes entirely to principal on the target debt. In the example, $300 extra on top of $420 of minimums cuts the payoff from about 66 months to 30.</p>
+<h3>Should I pay off debt or save first?</h3>
+<p>A common general approach: keep a small emergency buffer, then attack high-interest debt — clearing a 24% APR card is like a guaranteed 24% return, far above what savings earn. Employer retirement matching and income stability can change the order. Once the expensive debt is gone, the <a href="compound-interest-calculator.html">compound interest calculator</a> shows what redirecting the same payment into savings can build.</p>
+<h3>Does this calculator include fees or changing minimums?</h3>
+<p>No. It assumes fixed minimum payments, fixed APRs, no new charges and no fees, with interest charged monthly. Real card minimums usually shrink as the balance falls, which makes minimum-only payoff even slower than shown here.</p>
+
+<p class="note">Assumptions: fixed APRs and fixed minimum payments, interest charged monthly on the remaining balance, extra money applied to the target debt after all minimums, and no new charges, fees or taxes. Results are estimates for general information only, not personal financial advice.</p>
+
+<nav><h2>Related money tools</h2><p><a href="credit-card-payoff-calculator.html">Credit Card Payoff Calculator — how long to pay off your balance?</a> · <a href="mortgage-extra-payment-calculator.html">Mortgage Extra Payment Calculator — how much interest will you save?</a> · <a href="compound-interest-calculator.html">Compound Interest Calculator — how much will your money grow?</a> · <a href="salary-calculator.html">연봉 실수령액 계산기 (Korean salary take-home calculator)</a> · <a href="index.html">All free tools</a></p>
+<h2>More free tools</h2><p><a href="unit-converter.html">Unit Converter</a> · <a href="password-generator.html">Password Generator</a> · <a href="timezone-converter.html">Time Zone Converter</a> · <a href="qr-code-generator.html">QR Code Generator</a> · <a href="json-formatter.html">JSON Formatter</a> · <a href="age-calculator.html">Age Calculator</a></p></nav>
+
+<script>
+var defaults=[
+ {name:'Credit card A',balance:6000,apr:24,min:150},
+ {name:'Credit card B',balance:3500,apr:19,min:90},
+ {name:'Personal loan',balance:8000,apr:11,min:180},
+ {name:'',balance:'',apr:'',min:''}
+];
+function buildRows(){
+  var html='';
+  defaults.forEach(function(d,i){
+    html+='<div class="debt"><h3>Debt '+(i+1)+(i===3?' (optional)':'')+'</h3><div class="grid">'
+      +'<div><label for="name'+i+'">Name</label><input id="name'+i+'" type="text" value="'+d.name+'"></div>'
+      +'<div><label for="bal'+i+'">Balance ($)</label><input id="bal'+i+'" type="number" value="'+d.balance+'" min="0" inputmode="decimal"></div>'
+      +'<div><label for="apr'+i+'">APR (%)</label><input id="apr'+i+'" type="number" value="'+d.apr+'" min="0" step="0.1" inputmode="decimal"></div>'
+      +'<div><label for="min'+i+'">Minimum payment ($/month)</label><input id="min'+i+'" type="number" value="'+d.min+'" min="0" inputmode="decimal"></div>'
+      +'</div></div>';
+  });
+  document.getElementById('debts').innerHTML=html;
+}
+function money(n){return '$'+Math.round(n).toLocaleString('en-US');}
+function simulate(debts,extra,strategy){
+  var ds=debts.map(function(d){return {name:d.name,balance:d.balance,apr:d.apr,min:d.min,doneMonth:0};});
+  var month=0,totalInterest=0,order=[];
+  var budgetBase=ds.reduce(function(s,d){return s+d.min;},0)+extra;
+  while(ds.some(function(d){return d.balance>0.005;})&&month<600){
+    month++;
+    ds.forEach(function(d){
+      if(d.balance>0){var i=d.balance*d.apr/100/12;d.balance+=i;totalInterest+=i;}
+    });
+    var budget=budgetBase;
+    ds.forEach(function(d){
+      if(d.balance>0&&budget>0){
+        var pay=Math.min(d.min,d.balance,budget);
+        d.balance-=pay;budget-=pay;
+        if(d.balance<=0.005&&!d.doneMonth){d.doneMonth=month;order.push(d.name+' (month '+month+')');}
+      }
+    });
+    while(budget>0.005){
+      var active=ds.filter(function(d){return d.balance>0.005;});
+      if(!active.length)break;
+      active.sort(function(a,b){return strategy==='avalanche'?b.apr-a.apr:a.balance-b.balance;});
+      var t=active[0],pay2=Math.min(budget,t.balance);
+      t.balance-=pay2;budget-=pay2;
+      if(t.balance<=0.005&&!t.doneMonth){t.doneMonth=month;order.push(t.name+' (month '+month+')');}
+    }
+  }
+  return {months:month,interest:totalInterest,order:order,finished:month<600};
+}
+function debtFreeDate(months){
+  var d=new Date();d.setMonth(d.getMonth()+months);
+  return d.toLocaleDateString('en-US',{month:'long',year:'numeric'});
+}
+function calc(){
+  var debts=[];
+  for(var i=0;i<4;i++){
+    var bal=parseFloat(document.getElementById('bal'+i).value)||0;
+    if(bal<=0)continue;
+    debts.push({
+      name:document.getElementById('name'+i).value.trim()||('Debt '+(i+1)),
+      balance:bal,
+      apr:parseFloat(document.getElementById('apr'+i).value)||0,
+      min:parseFloat(document.getElementById('min'+i).value)||0
+    });
+  }
+  var extra=parseFloat(document.getElementById('extra').value)||0;
+  var out=document.getElementById('result');
+  if(!debts.length){out.innerHTML='<p>Please enter at least one debt balance.</p>';return;}
+  var total=debts.reduce(function(s,d){return s+d.balance;},0);
+  var mins=debts.reduce(function(s,d){return s+d.min;},0);
+  var av=simulate(debts,extra,'avalanche');
+  var sn=simulate(debts,extra,'snowball');
+  var base=simulate(debts,0,'avalanche');
+  if(!av.finished||!sn.finished){
+    out.innerHTML='<p>At this payment level the balances do not clear within 50 years — the minimums plus extra payment may not cover the monthly interest. Try a larger extra payment.</p>';return;
+  }
+  var html='<p class="big">Debt-free in '+av.months+' months ('+debtFreeDate(av.months)+') with avalanche</p>';
+  html+='<p>Total debt <b>'+money(total)+'</b>, minimums <b>'+money(mins)+'/month</b> plus <b>'+money(extra)+'</b> extra = <b>'+money(mins+extra)+'/month</b>.</p>';
+  html+='<table><tr><th>Strategy</th><th>Debt-free</th><th>Months</th><th>Total interest</th></tr>';
+  html+='<tr><td>Avalanche (highest APR first)</td><td>'+debtFreeDate(av.months)+'</td><td>'+av.months+'</td><td>'+money(av.interest)+'</td></tr>';
+  html+='<tr><td>Snowball (smallest balance first)</td><td>'+debtFreeDate(sn.months)+'</td><td>'+sn.months+'</td><td>'+money(sn.interest)+'</td></tr>';
+  if(base.finished){
+    html+='<tr><td>Minimums only (payments roll over)</td><td>'+debtFreeDate(base.months)+'</td><td>'+base.months+'</td><td>'+money(base.interest)+'</td></tr>';
+  }
+  html+='</table>';
+  var diff=sn.interest-av.interest;
+  if(diff>1){
+    html+='<p>Avalanche saves <b>'+money(diff)+'</b> versus snowball here. Snowball payoff order: '+sn.order.join(' → ')+'.</p>';
+  }else{
+    html+='<p>Both methods cost about the same for these debts, so pick the order you will stick with.</p>';
+  }
+  html+='<p>Avalanche payoff order: '+av.order.join(' → ')+'.</p>';
+  if(extra>0&&base.finished){
+    html+='<p>Adding '+money(extra)+' a month saves about <b>'+money(base.interest-av.interest)+'</b> in interest and gets you debt-free <b>'+(base.months-av.months)+' months sooner</b> than minimums only.</p>';
+  }
+  out.innerHTML=html;
+}
+buildRows();
+calc();
+</script>
+</body>
+</html>
