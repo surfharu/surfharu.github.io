@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>골프 퍼팅 게임 - 9홀 퍼팅 챌린지 무료 플레이</title>
+<meta name="description" content="골프 퍼팅 게임: 거리와 바람을 보고 방향과 강도를 조절해 9홀 퍼팅에 도전하세요. 설치 없이 브라우저에서 바로, 모바일 터치 지원.">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7494909557646229" crossorigin="anonymous"></script>
+<link rel="canonical" href="https://surfharu.github.io/tools/golf-putting-game.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="골프 퍼팅 게임 - 9홀 퍼팅 챌린지">
+<meta property="og:description" content="거리와 바람을 읽고 퍼팅하세요. 9홀 스코어에 도전하는 무료 웹 게임.">
+<meta property="og:url" content="https://surfharu.github.io/tools/golf-putting-game.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"골프 퍼팅 게임","description":"거리와 바람을 보고 방향과 강도를 조절해 9홀 퍼팅 스코어에 도전하는 무료 웹 게임.","url":"https://surfharu.github.io/tools/golf-putting-game.html","applicationCategory":"GameApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"골프 퍼팅 게임은 어떻게 하나요?","acceptedAnswer":{"@type":"Answer","text":"공을 뒤로 드래그하거나 방향·강도 슬라이더를 조절한 뒤 퍼팅 버튼을 누르면 됩니다. 홀까지 거리와 바람 방향을 보고 강도를 맞추는 게 핵심입니다."}},{"@type":"Question","name":"몇 홀까지 플레이하나요?","acceptedAnswer":{"@type":"Answer","text":"총 9홀입니다. 홀마다 거리와 바람이 랜덤으로 바뀌고, 최종 타수와 파 대비 스코어가 표시됩니다."}},{"@type":"Question","name":"모바일에서도 되나요?","acceptedAnswer":{"@type":"Answer","text":"네, 터치 드래그로 조준하고 버튼으로 퍼팅할 수 있어 스마트폰에서도 바로 플레이됩니다."}}]}</script>
+<style>
+body{font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;max-width:680px;margin:0 auto;padding:24px 16px;line-height:1.6;color:#222}
+h1{font-size:25px;line-height:1.3}h2{margin-top:32px}
+canvas{width:100%;border-radius:14px;display:block;touch-action:none;background:#3a9d4e}
+.hud{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:12px 0;font-weight:700}
+label{display:block;margin:12px 0 4px;font-weight:600}
+input[type=range]{width:100%}
+button{width:100%;padding:15px;margin-top:14px;font-size:18px;font-weight:700;background:#15803d;color:#fff;border:0;border-radius:10px;cursor:pointer}
+button.sub{background:#e5e7eb;color:#111}
+#msg{text-align:center;font-size:19px;font-weight:800;min-height:30px;margin:10px 0}
+table{width:100%;border-collapse:collapse;margin:14px 0}th,td{border:1px solid #ddd;padding:8px;text-align:center}
+.links a{margin-right:14px}
+</style>
+</head>
+<body>
+<h1>골프 퍼팅 게임 - 9홀 퍼팅 챌린지</h1>
+<p>홀까지 거리와 바람을 읽고 퍼팅하세요. 공을 <b>뒤로 드래그</b>하면 조준선이 보이고, 놓으면 퍼팅됩니다. 슬라이더로 미세 조절도 돼요.</p>
+<div class="hud"><span id="holeInfo">1홀</span><span id="distInfo"></span><span id="windInfo"></span><span id="scoreInfo">타수 0</span></div>
+<canvas id="cv" width="640" height="420"></canvas>
+<div id="msg"></div>
+<label>방향 <span id="angVal">0°</span></label>
+<input type="range" id="ang" min="-40" max="40" value="0">
+<label>강도 <span id="powVal">50</span></label>
+<input type="range" id="pow" min="5" max="100" value="50">
+<button id="puttBtn">퍼팅!</button>
+<button id="shareBtn" class="sub" style="display:none">결과 공유 문구 복사</button>
+<button id="restartBtn" class="sub" style="display:none">다시 하기</button>
+<div id="scorecard"></div>
+
+<h2>플레이 방법</h2>
+<p>홀마다 거리(3~15m)와 바람이 랜덤으로 정해져요. 바람이 강하면 공이 옆으로 밀리니 반대 방향으로 조준하세요. 홀 근처에서 너무 빠르면 지나쳐 버립니다. 9홀 합계 타수가 적을수록 좋은 스코어예요.</p>
+<h2>자주 묻는 질문</h2>
+<p><b>Q. 골프 퍼팅 게임은 어떻게 하나요?</b><br>공을 뒤로 드래그하거나 슬라이더로 방향·강도를 정한 뒤 퍼팅 버튼을 누르면 됩니다.</p>
+<p><b>Q. 몇 홀까지 하나요?</b><br>9홀입니다. 끝나면 스코어카드와 공유 문구가 나와요.</p>
+<p><b>Q. 모바일에서도 되나요?</b><br>네, 터치 드래그를 지원합니다.</p>
+<p class="links"><a href="stock-timing-game.html">주식 타이밍 게임</a><a href="index.html">도구 모음</a></p>
+
+<script>
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+let hole=1,strokes=0,total=0,scores=[],ball,holePos,wind,distM,moving=false,drag=null,finished=false;
+const $=id=>document.getElementById(id);
+function newHole(){
+  distM=3+Math.random()*12;
+  wind=Math.round((Math.random()*2-1)*5);
+  ball={x:80,y:210,vx:0,vy:0};
+  holePos={x:80+distM*34,y:70+Math.random()*280};
+  if(holePos.x>600)holePos.x=600;
+  strokes=0;moving=false;
+  $('holeInfo').textContent=hole+'홀 / 9홀';
+  $('distInfo').textContent='거리 '+distM.toFixed(1)+'m';
+  $('windInfo').textContent='바람 '+(wind===0?'없음':(wind>0?'↓ '+wind:'↑ '+(-wind))+' m/s');
+  $('msg').textContent='';
+  draw();
+}
+function aimAngle(){const base=Math.atan2(holePos.y-ball.y,holePos.x-ball.x);return base+(+$('ang').value)*Math.PI/180;}
+function draw(){
+  ctx.clearRect(0,0,640,420);
+  // green stripes
+  for(let i=0;i<8;i++){ctx.fillStyle=i%2?'#359548':'#3a9d4e';ctx.fillRect(i*80,0,80,420);}
+  // hole + flag
+  ctx.fillStyle='#111';ctx.beginPath();ctx.arc(holePos.x,holePos.y,11,0,7);ctx.fill();
+  ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(holePos.x,holePos.y);ctx.lineTo(holePos.x,holePos.y-52);ctx.stroke();
+  ctx.fillStyle='#dc2626';ctx.beginPath();ctx.moveTo(holePos.x,holePos.y-52);ctx.lineTo(holePos.x+30,holePos.y-42);ctx.lineTo(holePos.x,holePos.y-32);ctx.fill();
+  // aim line
+  if(!moving&&!finished){
+    const a=aimAngle(),len=+$('pow').value*1.6;
+    ctx.strokeStyle='rgba(255,255,255,.85)';ctx.lineWidth=3;ctx.setLineDash([8,7]);
+    ctx.beginPath();ctx.moveTo(ball.x,ball.y);ctx.lineTo(ball.x+Math.cos(a)*len,ball.y+Math.sin(a)*len);ctx.stroke();ctx.setLineDash([]);
+  }
+  // ball
+  ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(ball.x,ball.y,9,0,7);ctx.fill();
+  ctx.strokeStyle='#bbb';ctx.lineWidth=1;ctx.stroke();
+  $('scoreInfo').textContent='이번 홀 '+strokes+'타 · 합계 '+(total+strokes)+'타';
+}
+function putt(power,angle){
+  if(moving||finished)return;
+  strokes++;moving=true;
+  const sp=power*0.14;
+  ball.vx=Math.cos(angle)*sp;ball.vy=Math.sin(angle)*sp;
+  requestAnimationFrame(step);
+}
+function step(){
+  ball.x+=ball.vx;ball.y+=ball.vy;
+  ball.vy+=wind*0.004;
+  ball.vx*=0.985;ball.vy*=0.985;
+  if(ball.x<12||ball.x>628)ball.vx*=-0.6,ball.x=Math.max(12,Math.min(628,ball.x));
+  if(ball.y<12||ball.y>408)ball.vy*=-0.6,ball.y=Math.max(12,Math.min(408,ball.y));
+  const d=Math.hypot(ball.x-holePos.x,ball.y-holePos.y);
+  const speed=Math.hypot(ball.vx,ball.vy);
+  draw();
+  if(d<11&&speed<4.2){holed();return;}
+  if(speed<0.12){moving=false;draw();return;}
+  requestAnimationFrame(step);
+}
+function holed(){
+  moving=false;total+=strokes;scores.push(strokes);
+  $('msg').textContent=strokes===1?'홀인원! 🎉':strokes+'타로 홀인!';
+  draw();
+  setTimeout(()=>{
+    if(hole>=9){finish();}else{hole++;newHole();}
+  },1100);
+}
+function finish(){
+  finished=true;
+  const par=18,diff=total-par;
+  $('msg').textContent='최종 '+total+'타 ('+(diff===0?'이븐파':diff>0?'+'+diff:diff)+')';
+  let html='<table><tr><th>홀</th>'+scores.map((_,i)=>'<th>'+(i+1)+'</th>').join('')+'<th>합계</th></tr><tr><td>타수</td>'+scores.map(s=>'<td>'+s+'</td>').join('')+'<td><b>'+total+'</b></td></tr></table>';
+  $('scorecard').innerHTML=html;
+  $('shareBtn').style.display='block';$('restartBtn').style.display='block';$('puttBtn').style.display='none';
+  draw();
+}
+$('puttBtn').onclick=()=>putt(+$('pow').value,aimAngle());
+$('ang').oninput=e=>{$('angVal').textContent=e.target.value+'°';draw();};
+$('pow').oninput=e=>{$('powVal').textContent=e.target.value;draw();};
+function pos(e){const r=cv.getBoundingClientRect();const t=e.touches?e.touches[0]:e;return{x:(t.clientX-r.left)*640/r.width,y:(t.clientY-r.top)*420/r.height};}
+cv.addEventListener('pointerdown',e=>{if(!moving)drag=pos(e);});
+cv.addEventListener('pointermove',e=>{
+  if(!drag)return;const p=pos(e);
+  const dx=drag.x-p.x,dy=drag.y-p.y;
+  const power=Math.min(100,Math.hypot(dx,dy)/2.2);
+  $('pow').value=Math.max(5,power);$('powVal').textContent=Math.round(power);
+  const base=Math.atan2(holePos.y-ball.y,holePos.x-ball.x);
+  let deg=(Math.atan2(dy,dx)-base)*180/Math.PI;
+  deg=Math.max(-40,Math.min(40,deg));
+  $('ang').value=deg;$('angVal').textContent=Math.round(deg)+'°';
+  draw();
+});
+cv.addEventListener('pointerup',()=>{if(drag){drag=null;putt(+$('pow').value,aimAngle());}});
+$('shareBtn').onclick=async()=>{
+  const diff=total-18;
+  const text='골프 퍼팅 게임 9홀 '+total+'타 ('+(diff===0?'이븐파':diff>0?'+'+diff:diff)+') 기록! 도전해보세요 https://surfharu.github.io/tools/golf-putting-game.html';
+  try{await navigator.clipboard.writeText(text);$('msg').textContent='공유 문구가 복사됐어요!';}
+  catch(e){$('msg').textContent=text;}
+};
+$('restartBtn').onclick=()=>{hole=1;total=0;scores=[];finished=false;$('scorecard').innerHTML='';$('shareBtn').style.display='none';$('restartBtn').style.display='none';$('puttBtn').style.display='block';newHole();};
+newHole();
+</script>
+</body>
+</html>
