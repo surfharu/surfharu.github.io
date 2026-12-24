@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Much House Can I Afford Calculator — By Salary &amp; Down Payment</title>
+<meta name="description" content="How much house can I afford? Free calculator by salary, monthly debts, down payment and mortgage rate, using the 28/36 rule. See the home price, loan amount and monthly payment you can afford on $60k, $80k, $100k or $150k a year.">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7494909557646229" crossorigin="anonymous"></script>
+<link rel="canonical" href="https://surfharu.github.io/tools/how-much-house-can-i-afford-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="How Much House Can I Afford Calculator — By Salary &amp; Down Payment">
+<meta property="og:description" content="Enter your salary, debts, down payment and rate to see the home price and monthly payment that fit the 28/36 affordability rule.">
+<meta property="og:url" content="https://surfharu.github.io/tools/how-much-house-can-i-afford-calculator.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"How Much House Can I Afford Calculator","description":"Calculate how much house you can afford from your salary, monthly debts, down payment, mortgage rate and loan term using the 28/36 rule.","url":"https://surfharu.github.io/tools/how-much-house-can-i-afford-calculator.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much house can I afford on a $100k salary?","acceptedAnswer":{"@type":"Answer","text":"On $100,000 a year, the 28% rule caps housing at about $2,333 a month. With $60,000 down, a 30-year mortgage at 6.5% and property tax plus insurance estimated at 1.25% of the price per year, that supports a home price of about $368,000. With 20% down instead, the same salary supports about $383,000. Lenders may approve more or less depending on debts, credit and loan type."}},{"@type":"Question","name":"How much house can I afford on $60,000 a year?","acceptedAnswer":{"@type":"Answer","text":"At $60,000 a year, 28% of gross monthly income is $1,400. With 20% down, a 30-year loan at 6.5% and tax plus insurance at 1.25% of the price per year, that is roughly a $230,000 home. Existing monthly debts above about $400 start reducing that figure under the 36% total-debt rule."}},{"@type":"Question","name":"What is the 28/36 rule for buying a house?","acceptedAnswer":{"@type":"Answer","text":"The 28/36 rule is a lender guideline: spend no more than 28% of gross monthly income on housing (mortgage, tax, insurance and HOA) and no more than 36% on all monthly debts combined, including the mortgage, car loans, student loans and minimum card payments. This calculator uses whichever limit is lower."}},{"@type":"Question","name":"How do monthly debts affect how much house I can afford?","acceptedAnswer":{"@type":"Answer","text":"Debts only start shrinking your house budget once they push total debts past 36% of gross income. On $100,000 a year that threshold is about $667 a month of other debts; at $800 a month of debts, the affordable price in the example here falls from about $368,000 to about $350,000. Paying off a car or card payment before buying can therefore raise the price you qualify for."}}]}</script>
+<style>
+body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:680px;margin:0 auto;padding:24px 16px;line-height:1.6;color:#222}
+h1{font-size:25px;line-height:1.3}h2{margin-top:32px}label{display:block;margin:14px 0 6px;font-weight:600}
+input,select{width:100%;padding:12px;font-size:16px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box;background:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}@media(max-width:520px){.grid{grid-template-columns:1fr}}
+button{width:100%;padding:14px;margin-top:20px;font-size:17px;background:#2563eb;color:#fff;border:0;border-radius:8px;cursor:pointer}
+table{width:100%;border-collapse:collapse;margin-top:16px}th,td{padding:10px 8px;border-bottom:1px solid #eee;text-align:right}
+th:first-child,td:first-child{text-align:left}.big{font-size:21px;font-weight:700;color:#2563eb}
+.note{font-size:13px;color:#666;margin-top:16px}.answer{background:#eff6ff;border-radius:12px;padding:14px 16px}
+</style>
+</head>
+<body>
+<h1>How Much House Can I Afford Calculator</h1>
+<p class="answer"><b>Short answer:</b> on a <b>$100,000 salary</b> with <b>$60,000 down</b>, a <b>30-year mortgage at 6.5%</b> and tax plus insurance estimated at 1.25% of the price a year, the 28/36 rule puts your ceiling at about a <b>$368,000 home</b> — a $308,000 loan and roughly <b>$2,333 a month</b> all-in for housing. Enter your own salary, debts and down payment below.</p>
+
+<div class="grid">
+<div><label for="income">Gross annual income ($)</label><input id="income" type="number" value="100000" min="0" inputmode="decimal"></div>
+<div><label for="debts">Other monthly debts ($)</label><input id="debts" type="number" value="500" min="0" inputmode="decimal"></div>
+<div><label for="down">Down payment ($)</label><input id="down" type="number" value="60000" min="0" inputmode="decimal"></div>
+<div><label for="rate">Mortgage interest rate (%)</label><input id="rate" type="number" value="6.5" min="0" max="25" step="0.05" inputmode="decimal"></div>
+<div><label for="term">Loan term (years)</label><select id="term"><option value="30" selected>30 years</option><option value="20">20 years</option><option value="15">15 years</option></select></div>
+<div><label for="taxins">Property tax + insurance (% of price / year)</label><input id="taxins" type="number" value="1.25" min="0" max="6" step="0.05" inputmode="decimal"></div>
+<div><label for="hoa">HOA dues ($ / month)</label><input id="hoa" type="number" value="0" min="0" inputmode="decimal"></div>
+</div>
+<button onclick="calc()">Calculate how much house I can afford</button>
+<div id="result"></div>
+
+<h2>How the 28/36 rule sets your ceiling</h2>
+<p>Lenders commonly check two ratios. Housing — mortgage principal and interest, property tax, insurance and HOA dues — should stay under <b>28% of gross monthly income</b>. All debts together, housing included, should stay under <b>36%</b>. Whichever limit bites first sets your maximum monthly housing payment, and the calculator works backwards from that payment to a home price.</p>
+<p>That is why existing debts sometimes seem to make no difference. On $100,000 a year, 28% is $2,333 a month and 36% is $3,000, so other debts up to about $667 a month do not lower your ceiling. At $800 a month of car, student-loan and card payments, the 36% limit takes over, housing drops to $2,200 a month, and the affordable price in the example falls from about $368,000 to about $350,000. Clearing a monthly payment before you buy can be worth more than the same money added to your down payment — run your balances through the <a href="debt-payoff-calculator.html">debt payoff calculator</a> to see what you could eliminate first.</p>
+
+<h2>How much house can you afford by salary?</h2>
+<p>Assuming 20% down, a 30-year mortgage at 6.5%, tax plus insurance at 1.25% of the price per year, no HOA and no other debts:</p>
+<table>
+<tr><th>Annual salary</th><th>Max housing / month (28%)</th><th>Home price you can afford</th><th>20% down payment</th></tr>
+<tr><td>$50,000</td><td>$1,167</td><td>about $191,000</td><td>$38,263</td></tr>
+<tr><td>$60,000</td><td>$1,400</td><td>about $230,000</td><td>$45,915</td></tr>
+<tr><td>$80,000</td><td>$1,867</td><td>about $306,000</td><td>$61,220</td></tr>
+<tr><td>$100,000</td><td>$2,333</td><td>about $383,000</td><td>$76,525</td></tr>
+<tr><td>$120,000</td><td>$2,800</td><td>about $459,000</td><td>$91,830</td></tr>
+<tr><td>$150,000</td><td>$3,500</td><td>about $574,000</td><td>$114,788</td></tr>
+</table>
+<p>A rough shortcut falls out of this table: at 6.5% over 30 years with 20% down, you can afford a home priced at roughly <b>3.8 times your annual salary</b>. Rates move that multiple a lot — in the $100,000 example with $60,000 down, a 5.5% rate lifts the ceiling to about $398,000 while 7.5% cuts it to about $343,000, with no change in salary at all.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>How much house can I afford on a $100k salary?</h3>
+<p>About $368,000 with $60,000 down at 6.5% over 30 years on the assumptions above, or about $383,000 with a full 20% down. That is a lender-style ceiling, not a recommendation: many buyers deliberately stay well under 28% to leave room for saving, repairs and rate or tax increases.</p>
+<h3>Should I use gross or take-home pay?</h3>
+<p>Lenders use gross (before-tax) income, so this calculator does too. For your own budget, sanity-check the result against take-home pay: a $2,333 housing payment is 28% of gross on $100,000, but closer to a third or more of what actually lands in your account.</p>
+<h3>Does a bigger down payment always raise what I can afford?</h3>
+<p>It raises the price ceiling, because a smaller loan means a smaller payment for the same house — and 20% down usually avoids private mortgage insurance (PMI), which this calculator does not include. But money locked in a down payment is no longer available for closing costs, moving, or an emergency fund, so keeping a cash cushion matters too.</p>
+<h3>What if I buy below my ceiling and pay extra principal?</h3>
+<p>That is often where the real saving is. Buying at $320,000 instead of $368,000 and sending the payment difference to principal each month can cut years off the loan. See exactly how much interest that saves with the <a href="mortgage-extra-payment-calculator.html">mortgage extra payment calculator</a>, and compare keeping the cash invested instead in the <a href="compound-interest-calculator.html">compound interest calculator</a>.</p>
+<h3>Why might a lender approve a different amount?</h3>
+<p>Credit score, employment history, loan type (conventional, FHA, VA), actual tax and insurance quotes, PMI and reserve requirements all move the real number, and some programs allow debt ratios above 36%. Treat this result as a planning estimate before you talk to a lender, not a pre-approval.</p>
+
+<p class="note">Assumptions: 28/36 affordability rule on gross income, fixed-rate fully amortizing mortgage, property tax and insurance estimated as a percentage of the home price, no PMI, closing costs, maintenance or utilities. Results are estimates for general information only, not personal financial advice or a loan offer.</p>
+
+<nav><h2>Related money tools</h2><p><a href="mortgage-extra-payment-calculator.html">Mortgage Extra Payment Calculator — how much interest will you save?</a> · <a href="debt-payoff-calculator.html">Debt Payoff Calculator — snowball vs avalanche</a> · <a href="compound-interest-calculator.html">Compound Interest Calculator — how much will your money grow?</a> · <a href="credit-card-payoff-calculator.html">Credit Card Payoff Calculator — how long to pay off your balance?</a> · <a href="retirement-savings-calculator.html">Retirement Calculator — how much to save per month?</a> · <a href="index.html">All free tools</a></p>
+<h2>More free tools</h2><p><a href="unit-converter.html">Unit Converter</a> · <a href="password-generator.html">Password Generator</a> · <a href="timezone-converter.html">Time Zone Converter</a> · <a href="qr-code-generator.html">QR Code Generator</a> · <a href="json-formatter.html">JSON Formatter</a> · <a href="age-calculator.html">Age Calculator</a> · <a href="salary-calculator.html">연봉 실수령액 계산기</a></p></nav>
+
+<script>
+function money(n){return '$'+Math.round(n).toLocaleString('en-US');}
+function calc(){
+  var income=parseFloat(document.getElementById('income').value)||0;
+  var debts=parseFloat(document.getElementById('debts').value)||0;
+  var down=parseFloat(document.getElementById('down').value)||0;
+  var rate=(parseFloat(document.getElementById('rate').value)||0)/100;
+  var years=parseFloat(document.getElementById('term').value)||30;
+  var taxins=(parseFloat(document.getElementById('taxins').value)||0)/100;
+  var hoa=parseFloat(document.getElementById('hoa').value)||0;
+  var out=document.getElementById('result');
+  var gross=income/12;
+  if(gross<=0){out.innerHTML='<p>Enter your gross annual income to see how much house you can afford.</p>';return;}
+  var cap28=0.28*gross;
+  var cap36=0.36*gross-debts;
+  var housing=Math.min(cap28,cap36);
+  var binding=cap28<=cap36?'the 28% housing limit':'the 36% total-debt limit';
+  if(housing<=hoa){out.innerHTML='<p>Your monthly debts and HOA dues already use up the 36% debt limit on this income, leaving no room for a mortgage payment. Reducing monthly debts would change the answer.</p>';return;}
+  var r=rate/12,n=Math.round(years*12);
+  var f=r===0?1/n:r/(1-Math.pow(1+r,-n));
+  var t=taxins/12;
+  var budget=housing-hoa;
+  var price=(budget+down*f)/(f+t);
+  var loan=Math.max(price-down,0);
+  var pi=loan*f;
+  var taxMonthly=price*t;
+  var total=pi+taxMonthly+hoa;
+  var dti=(total+debts)/gross*100;
+  var downPct=price>0?down/price*100:0;
+  var html='<p class="big">You can afford a home up to about '+money(price)+'</p>';
+  html+='<p>On <b>'+money(income)+'</b> a year with <b>'+money(down)+' down</b> ('+downPct.toFixed(1)+'% of the price), your ceiling is set by <b>'+binding+'</b>: at most <b>'+money(housing)+' a month</b> for housing.</p>';
+  html+='<table><tr><th>Monthly breakdown</th><th>Amount</th></tr>';
+  html+='<tr><td>Mortgage principal &amp; interest ('+money(loan)+' loan)</td><td>'+money(pi)+'</td></tr>';
+  html+='<tr><td>Property tax + insurance (estimated)</td><td>'+money(taxMonthly)+'</td></tr>';
+  if(hoa>0)html+='<tr><td>HOA dues</td><td>'+money(hoa)+'</td></tr>';
+  html+='<tr><td><b>Total housing payment</b></td><td><b>'+money(total)+'</b></td></tr>';
+  html+='</table>';
+  html+='<p>That is <b>'+(total/gross*100).toFixed(1)+'%</b> of gross monthly income for housing and <b>'+dti.toFixed(1)+'%</b> including your other debts. The price is about <b>'+(price/income).toFixed(1)+'×</b> your annual income.</p>';
+  if(downPct<20)html+='<p>Your down payment is under 20%, so a real loan would likely add private mortgage insurance (PMI) on top of this payment — budget extra, or check what a larger down payment does to the ceiling.</p>';
+  out.innerHTML=html;
+}
+calc();
+</script>
+</body>
+</html>
