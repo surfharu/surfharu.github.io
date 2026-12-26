@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>401(k) Calculator — How Much Will My 401(k) Be Worth at Retirement?</title>
+<meta name="description" content="Free 401(k) calculator: how much will your 401(k) be worth at retirement? Enter salary, contribution %, employer match, current balance, age and return to project your balance and see what the match adds.">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7494909557646229" crossorigin="anonymous"></script>
+<link rel="canonical" href="https://surfharu.github.io/tools/401k-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="401(k) Calculator — How Much Will My 401(k) Be Worth at Retirement?">
+<meta property="og:description" content="Project your 401(k) balance from salary, contribution percentage and employer match — and see how much the match alone adds by retirement.">
+<meta property="og:url" content="https://surfharu.github.io/tools/401k-calculator.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"401(k) Calculator","description":"Calculate how much your 401(k) will be worth at retirement from your salary, contribution percentage, employer match, current balance, age and expected return.","url":"https://surfharu.github.io/tools/401k-calculator.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much will my 401(k) be worth at retirement?","acceptedAnswer":{"@type":"Answer","text":"Example: age 35, $80,000 salary, $50,000 already in the 401(k), contributing 10% of pay with an employer match of 50% of the first 6%, retiring at 65 at a 7% average annual return, the balance projects to about $1,463,133. Without the employer match it would be about $1,219,139, so the match adds roughly $243,994. Use the calculator above with your own numbers."}},{"@type":"Question","name":"How much should I contribute to my 401(k)?","acceptedAnswer":{"@type":"Answer","text":"At minimum, contribute enough to get the full employer match, since that is an immediate 50% or 100% return on those dollars. In the example above, raising contributions from 3% to 6% of an $80,000 salary lifts the projected balance at 65 from about $771,816 to about $1,137,807; 10% reaches about $1,463,133 and 15% about $1,869,790, all at a 7% return from age 35 with $50,000 saved. Many savers aim for 10-15% of pay including the match, adjusted for debts and other goals."}},{"@type":"Question","name":"How does an employer 401(k) match work?","acceptedAnswer":{"@type":"Answer","text":"A common formula is 50% of the first 6% of pay you contribute. On an $80,000 salary, contributing 6% ($4,800 a year) earns a $2,400 employer contribution, for $7,200 a year total. Contribute only 3% and the employer adds $1,200, leaving $1,200 of match unclaimed that year. Vesting schedules can also delay when employer money is fully yours if you leave the job."}},{"@type":"Question","name":"Is $500,000 in a 401(k) enough to retire?","acceptedAnswer":{"@type":"Answer","text":"At a rough 4% first-year withdrawal, $500,000 corresponds to about $20,000 a year before taxes, plus any Social Security, pension or other savings. Whether that is enough depends on spending, housing costs, health care and how long retirement lasts. The calculator shows the 4% figure for your projected balance."}}]}</script>
+<style>
+body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:680px;margin:0 auto;padding:24px 16px;line-height:1.6;color:#222}
+h1{font-size:25px;line-height:1.3}h2{margin-top:32px}label{display:block;margin:14px 0 6px;font-weight:600}
+input,select{width:100%;padding:12px;font-size:16px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box;background:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}@media(max-width:520px){.grid{grid-template-columns:1fr}}
+button{width:100%;padding:14px;margin-top:20px;font-size:17px;background:#2563eb;color:#fff;border:0;border-radius:8px;cursor:pointer}
+table{width:100%;border-collapse:collapse;margin-top:16px}th,td{padding:10px 8px;border-bottom:1px solid #eee;text-align:right}
+th:first-child,td:first-child{text-align:left}.big{font-size:21px;font-weight:700;color:#2563eb}
+.note{font-size:13px;color:#666;margin-top:16px}.answer{background:#eff6ff;border-radius:12px;padding:14px 16px}
+</style>
+</head>
+<body>
+<h1>401(k) Calculator: How Much Will It Be Worth?</h1>
+<p class="answer"><b>Short answer:</b> at <b>35</b> on an <b>$80,000</b> salary with <b>$50,000</b> already saved, contributing <b>10%</b> of pay plus a typical match (<b>50% of the first 6%</b>), retiring at <b>65</b> at a <b>7%</b> average return, your 401(k) projects to about <b>$1,463,133</b>. Skip the match and it drops to about <b>$1,219,139</b> — the match alone is worth roughly <b>$243,994</b> in that example. Enter your own salary, contribution and match below.</p>
+
+<div class="grid">
+<div><label for="age">Your current age</label><input id="age" type="number" value="35" min="16" max="90"></div>
+<div><label for="retire">Retirement age</label><input id="retire" type="number" value="65" min="30" max="100"></div>
+<div><label for="salary">Annual salary ($)</label><input id="salary" type="number" value="80000" min="0" inputmode="decimal"></div>
+<div><label for="balance">Current 401(k) balance ($)</label><input id="balance" type="number" value="50000" min="0" inputmode="decimal"></div>
+<div><label for="contrib">Your contribution (% of salary)</label><input id="contrib" type="number" value="10" min="0" max="100" step="0.5" inputmode="decimal"></div>
+<div><label for="ret">Expected average annual return (%)</label><input id="ret" type="number" value="7" min="0" max="20" step="0.1" inputmode="decimal"></div>
+<div><label for="matchpct">Employer match (% of your contribution)</label><input id="matchpct" type="number" value="50" min="0" max="200" step="5" inputmode="decimal"></div>
+<div><label for="matchcap">Match applies to first (% of salary)</label><input id="matchcap" type="number" value="6" min="0" max="100" step="0.5" inputmode="decimal"></div>
+</div>
+<button onclick="calc()">Calculate my 401(k)</button>
+<div id="result"></div>
+
+<h2>The match is the first dollars to claim</h2>
+<p>An employer match is an immediate return no market can promise: contribute $4,800 (6% of $80,000) and a 50% match adds $2,400 the same year. Contribute only 3% and you leave $1,200 of that year's match unclaimed — and every unclaimed year also loses decades of compounding on it. That is why "contribute at least enough for the full match" comes before almost every other savings decision, with high-interest debt the usual competing priority.</p>
+<p>Past the match, each extra percent still matters more than it looks. On the example salary, going from 10% to 15% of pay costs $4,000 a year in contributions but lifts the projected balance by about $406,657 over 30 years at 7%.</p>
+
+<h2>What your contribution % gets you (age 35, $80,000 salary, $50,000 saved, 7% return)</h2>
+<table>
+<tr><th>You contribute</th><th>Employer adds / year</th><th>Projected at 65</th></tr>
+<tr><td>3% ($2,400/yr)</td><td>$1,200</td><td>$771,816</td></tr>
+<tr><td>6% ($4,800/yr)</td><td>$2,400</td><td>$1,137,807</td></tr>
+<tr><td>10% ($8,000/yr)</td><td>$2,400</td><td>$1,463,133</td></tr>
+<tr><td>15% ($12,000/yr)</td><td>$2,400</td><td>$1,869,790</td></tr>
+</table>
+<p>Notice the jump from 3% to 6%: your extra $2,400 a year pulls in another $1,200 of match, so $3,600 a year of new money is compounding, not $2,400. Salary raises, which this table ignores, would push every row higher because both your contribution and the match scale with pay.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>How much should I contribute to my 401(k)?</h3>
+<p>Enough for the full match first, then as much as your budget and debts allow. A common target is 10–15% of pay including the employer match, starting as early as you can. If 15% is impossible today, raise your contribution by 1% at each pay rise — most people barely notice, and the calculator shows what a few points are worth over 30 years. For a goal-based view across all accounts, see the <a href="retirement-savings-calculator.html">retirement savings calculator</a>.</p>
+<h3>What return should I assume?</h3>
+<p>Try 5% as a cautious case and 7% as an optimistic one; long-run diversified portfolios have averaged in that range after inflation in some markets, but returns arrive unevenly and are never guaranteed. Your actual result depends on your fund choices, fees and market timing. For pure growth maths, see the <a href="compound-interest-calculator.html">compound interest calculator</a>.</p>
+<h3>Should I pay off debt or contribute to my 401(k)?</h3>
+<p>Usually: contribute enough for the full match, then attack high-interest debt, then raise contributions again. A 24% APR card balance grows faster than a 7% expected market return, but walking away from a 50–100% instant match is hard to justify. Compare payoff orders in the <a href="debt-payoff-calculator.html">debt payoff calculator</a> and card costs in the <a href="credit-card-payoff-calculator.html">credit card payoff calculator</a>.</p>
+<h3>What about contribution limits, taxes and vesting?</h3>
+<p>This projection does not apply IRS contribution limits, taxes on withdrawal, plan fees, salary growth or vesting schedules — check your plan documents and current IRS limits before changing contributions, especially if a high percentage of a large salary would exceed the annual cap. Traditional 401(k) withdrawals are taxed as income; Roth 401(k) contributions are taxed up front instead.</p>
+<h3>Is $500,000 in a 401(k) enough to retire?</h3>
+<p>At a rough 4% first-year withdrawal that is about $20,000 a year before taxes, on top of Social Security or other income. Enough for some households, not others — spending, housing and health costs decide it. The result above shows the same 4% figure for your projected balance.</p>
+
+<p class="note">Assumptions: salary and contribution percentage stay constant, contributions at the end of each month, a constant average annual return compounded monthly, full vesting, and no taxes, fees, loans or withdrawals. Actual returns vary year to year. Results are estimates for general information only, not personal financial advice.</p>
+
+<nav><h2>Related money tools</h2><p><a href="retirement-savings-calculator.html">Retirement Calculator — how much to save per month?</a> · <a href="compound-interest-calculator.html">Compound Interest Calculator — how much will your money grow?</a> · <a href="debt-payoff-calculator.html">Debt Payoff Calculator — snowball vs avalanche</a> · <a href="credit-card-payoff-calculator.html">Credit Card Payoff Calculator — how long to pay off your balance?</a> · <a href="how-much-house-can-i-afford-calculator.html">How Much House Can I Afford Calculator</a> · <a href="index.html">All free tools</a></p>
+<h2>More free tools</h2><p><a href="mortgage-extra-payment-calculator.html">Mortgage Extra Payment Calculator</a> · <a href="unit-converter.html">Unit Converter</a> · <a href="password-generator.html">Password Generator</a> · <a href="timezone-converter.html">Time Zone Converter</a> · <a href="qr-code-generator.html">QR Code Generator</a> · <a href="json-formatter.html">JSON Formatter</a> · <a href="age-calculator.html">Age Calculator</a> · <a href="salary-calculator.html">연봉 실수령액 계산기</a></p></nav>
+
+<script>
+function money(n){return '$'+Math.round(n).toLocaleString('en-US');}
+function fv(pv,pmt,annual,years){
+  var r=annual/12,n=Math.round(years*12);
+  if(n<=0)return pv;
+  if(r===0)return pv+pmt*n;
+  var f=Math.pow(1+r,n);
+  return pv*f+pmt*((f-1)/r);
+}
+function calc(){
+  function v(id){return parseFloat(document.getElementById(id).value)||0;}
+  var age=v('age'),retire=v('retire'),salary=v('salary'),balance=v('balance');
+  var contrib=v('contrib'),annual=v('ret')/100,matchpct=v('matchpct'),matchcap=v('matchcap');
+  var out=document.getElementById('result');
+  var years=retire-age;
+  if(years<=0){out.innerHTML='<p>Retirement age needs to be higher than your current age.</p>';return;}
+  var youYear=salary*contrib/100;
+  var matchYear=salary*Math.min(contrib,matchcap)/100*matchpct/100;
+  var projected=fv(balance,(youYear+matchYear)/12,annual,years);
+  var noMatch=fv(balance,youYear/12,annual,years);
+  var fullMatchYear=salary*matchcap/100*matchpct/100;
+  var html='<p class="big">Projected 401(k) at '+retire+': '+money(projected)+'</p>';
+  html+='<p>You contribute <b>'+money(youYear)+' a year</b> ('+contrib+'% of '+money(salary)+') and your employer adds <b>'+money(matchYear)+' a year</b>, on top of <b>'+money(balance)+'</b> today, for <b>'+years+' years</b> at a <b>'+(annual*100).toFixed(1)+'%</b> average return.</p>';
+  html+='<table><tr><th>Scenario</th><th>At retirement</th></tr>';
+  html+='<tr><td>Your plan, with employer match</td><td>'+money(projected)+'</td></tr>';
+  html+='<tr><td>Same contributions, no match</td><td>'+money(noMatch)+'</td></tr>';
+  html+='<tr><td>What the match adds</td><td>'+money(projected-noMatch)+'</td></tr>';
+  html+='<tr><td>Current balance only, no new contributions</td><td>'+money(fv(balance,0,annual,years))+'</td></tr>';
+  html+='</table>';
+  if(contrib<matchcap&&matchpct>0){
+    html+='<p>You are leaving match unclaimed: raising your contribution to <b>'+matchcap+'%</b> would lift the employer contribution from '+money(matchYear)+' to '+money(fullMatchYear)+' a year.</p>';
+  }else if(matchpct>0){
+    html+='<p>You are capturing the full employer match on these inputs ('+money(matchYear)+' a year).</p>';
+  }
+  html+='<p>At a rough 4% first-year withdrawal, '+money(projected)+' corresponds to about <b>'+money(projected*0.04)+' a year</b> ('+money(projected*0.04/12)+' a month) before taxes — a rule of thumb, not a guarantee.</p>';
+  out.innerHTML=html;
+}
+calc();
+</script>
+</body>
+</html>
