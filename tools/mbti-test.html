@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MBTI 측정 테스트 - 16문항 성격유형 검사 | Tools</title>
+<meta name="description" content="16문항 선택지로 나의 MBTI 성격유형을 측정하는 무료 한국어 테스트입니다. 결과 유형과 설명을 확인하고 공유 텍스트를 복사해 친구와 나눠보세요.">
+<link rel="canonical" href="https://surfharu.github.io/tools/mbti-test.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="MBTI 측정 테스트 - 16문항 성격유형 검사">
+<meta property="og:description" content="16문항으로 알아보는 나의 MBTI 성격유형. 결과 설명과 공유 텍스트 복사를 제공합니다.">
+<meta property="og:url" content="https://surfharu.github.io/tools/mbti-test.html">
+<meta name="twitter:card" content="summary">
+<meta name="google-adsense-account" content="ca-pub-7494909557646229">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7494909557646229" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"MBTI 측정 테스트","url":"https://surfharu.github.io/tools/mbti-test.html","applicationCategory":"EntertainmentApplication","operatingSystem":"Any","inLanguage":"ko-KR","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"description":"16문항 선택지로 MBTI 성격유형을 측정하는 무료 한국어 테스트"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"MBTI 테스트는 몇 문항인가요?","acceptedAnswer":{"@type":"Answer","text":"총 16문항이며 각 문항에서 더 가까운 선택지를 고르면 됩니다."}},{"@type":"Question","name":"결과는 정확한 성격 진단인가요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 이 테스트는 자기 이해와 재미를 위한 간이 측정이며 공식 MBTI 검사나 심리 진단을 대신하지 않습니다."}},{"@type":"Question","name":"결과를 친구에게 공유할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"결과 화면의 공유 텍스트 복사 버튼을 누르면 유형과 설명, 페이지 주소가 복사됩니다."}}]}]}
+</script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR",sans-serif;background:#f6f7fb;color:#111;line-height:1.6}
+main{max-width:760px;margin:0 auto;padding:24px 16px 48px}h1{font-size:clamp(28px,6vw,40px);line-height:1.2;margin:8px 0}.lead{color:#444}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:20px;margin:16px 0;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.progress{height:10px;background:#e5e7eb;border-radius:99px;overflow:hidden}.bar{height:100%;width:0;background:#4f46e5;transition:width .3s}
+.qnum{color:#4f46e5;font-weight:700}.question{font-size:20px;font-weight:700;margin:8px 0 16px}
+.choice{display:block;width:100%;text-align:left;padding:16px;margin:10px 0;border:2px solid #e5e7eb;border-radius:12px;background:#fff;font-size:16px;cursor:pointer;min-height:56px}
+.choice:hover,.choice:focus{border-color:#4f46e5;background:#eef2ff;outline:none}
+.btn{display:inline-block;padding:13px 20px;border:0;border-radius:12px;background:#4f46e5;color:#fff;font-size:16px;font-weight:700;cursor:pointer;margin:6px 6px 6px 0;min-height:48px}
+.btn.secondary{background:#fff;color:#4f46e5;border:2px solid #4f46e5}.type{font-size:52px;font-weight:900;letter-spacing:2px;color:#4f46e5;margin:0}
+.bars div{margin:10px 0}.track{height:12px;background:#e5e7eb;border-radius:99px;overflow:hidden}.fill{height:100%;background:#4f46e5}
+textarea{width:100%;min-height:96px;padding:12px;border:1px solid #d1d5db;border-radius:12px;font:inherit}details{margin:10px 0}summary{font-weight:700;cursor:pointer;padding:8px 0}
+.hidden{display:none}a{color:#4f46e5}footer{color:#666;font-size:14px;text-align:center}
+@media(max-width:560px){main{padding:16px 12px 40px}.card{padding:16px}.btn{width:100%;margin:6px 0}}
+</style>
+</head>
+<body>
+<main>
+<p><a href="./">← 도구 목록으로</a></p>
+<h1>MBTI 측정 테스트</h1>
+<p class="lead">16문항에서 평소 모습과 더 가까운 선택지를 골라보세요. 약 2분이면 나의 성격유형과 설명을 확인할 수 있습니다.</p>
+<section class="card" id="quiz" aria-live="polite">
+<div class="progress" aria-hidden="true"><div class="bar" id="bar"></div></div>
+<p class="qnum" id="qnum"></p>
+<p class="question" id="question"></p>
+<button class="choice" id="choiceA" type="button"></button>
+<button class="choice" id="choiceB" type="button"></button>
+<button class="btn secondary hidden" id="back" type="button">이전 문항</button>
+</section>
+<section class="card hidden" id="result" aria-live="polite">
+<p>나의 MBTI 성격유형은</p>
+<p class="type" id="type"></p>
+<h2 id="typeName"></h2>
+<p id="typeDesc"></p>
+<div class="bars" id="bars"></div>
+<label for="shareText"><strong>공유 텍스트</strong></label>
+<textarea id="shareText" readonly></textarea>
+<button class="btn" id="copy" type="button">공유 텍스트 복사</button>
+<button class="btn secondary" id="retry" type="button">다시 테스트하기</button>
+<p id="copyMsg" role="status"></p>
+</section>
+<section class="card">
+<h2>MBTI 네 가지 지표</h2>
+<p><strong>E/I</strong> 에너지 방향, <strong>S/N</strong> 정보 수집, <strong>T/F</strong> 판단 방식, <strong>J/P</strong> 생활 양식의 선호를 조합해 16가지 유형으로 표현합니다. 유형은 고정된 정체성이 아니라 경향을 이해하는 참고 자료입니다.</p>
+<h2>자주 묻는 질문</h2>
+<details><summary>MBTI 테스트는 몇 문항인가요?</summary><p>총 16문항이며 각 문항에서 더 가까운 선택지를 고르면 됩니다.</p></details>
+<details><summary>결과는 정확한 성격 진단인가요?</summary><p>아니요. 이 테스트는 자기 이해와 재미를 위한 간이 측정이며 공식 MBTI 검사나 심리 진단을 대신하지 않습니다.</p></details>
+<details><summary>결과를 친구에게 공유할 수 있나요?</summary><p>결과 화면의 공유 텍스트 복사 버튼을 누르면 유형과 설명, 페이지 주소가 복사됩니다.</p></details>
+</section>
+<footer><p>MBTI 측정 테스트 · <a href="./">다른 도구 보기</a></p></footer>
+</main>
+<script>
+const Q=[
+["EI","주말에 에너지를 충전하는 방법은?","친구들과 만나 이야기하며 활력을 얻는다","혼자 조용히 쉬며 재충전한다"],
+["EI","새로운 모임에서는 주로?","먼저 말을 걸고 분위기를 이끈다","관찰하다가 편해지면 대화에 참여한다"],
+["EI","생각을 정리할 때는?","말로 이야기하면서 정리된다","혼자 깊이 생각한 뒤 말한다"],
+["EI","연락 스타일은?","자주 연락하고 여럿과 어울리는 편이다","소수의 사람과 깊게 연락하는 편이다"],
+["SN","새로운 정보를 접하면?","구체적인 사실과 경험을 먼저 본다","전체 흐름과 숨은 의미를 먼저 본다"],
+["SN","설명할 때 더 편한 방식은?","단계별 예시와 실제 사례","비유와 큰 그림, 가능성"],
+["SN","일을 할 때 중시하는 것은?","검증된 방법과 현실적인 실행","새로운 아이디어와 미래의 가능성"],
+["SN","기억에 잘 남는 것은?","세부 사항과 실제로 일어난 일","인상과 패턴, 앞으로의 의미"],
+["TF","결정을 내릴 때 기준은?","논리와 객관적인 근거","사람들의 감정과 관계에 미치는 영향"],
+["TF","친구가 고민을 말하면 먼저?","원인을 분석하고 해결책을 제안한다","공감하고 마음을 들어준다"],
+["TF","피드백을 줄 때는?","솔직하고 명확하게 말한다","상대 기분을 고려해 부드럽게 말한다"],
+["TF","갈등 상황에서는?","원칙과 공정함을 우선한다","조화와 서로의 입장을 우선한다"],
+["JP","여행을 준비할 때는?","일정과 예약을 미리 정해둔다","큰 방향만 정하고 현장에서 정한다"],
+["JP","업무 스타일은?","계획을 세우고 순서대로 마무리한다","상황에 맞춰 유연하게 진행한다"],
+["JP","마감이 다가오면?","미리 끝내두고 여유를 둔다","마감 직전에 집중력이 오른다"],
+["JP","생활 공간과 일정은?","정리된 상태와 예측 가능한 흐름이 좋다","필요할 때 바꾸는 자유로운 흐름이 좋다"]];
+const TYPES={
+INTJ:["전략가","장기적인 비전과 논리적인 계획으로 목표를 설계하는 독립적인 유형입니다."],
+INTP:["논리술사","호기심이 많고 원리를 파고들며 새로운 가능성을 탐구하는 유형입니다."],
+ENTJ:["통솔자","목표를 분명히 정하고 사람과 자원을 조직해 추진하는 리더형입니다."],
+ENTP:["변론가","아이디어가 풍부하고 토론과 도전을 즐기며 변화를 만드는 유형입니다."],
+INFJ:["옹호자","깊은 통찰과 신념으로 사람과 세상에 의미 있는 변화를 추구합니다."],
+INFP:["중재자","가치와 진정성을 중시하며 따뜻한 상상력으로 사람을 이해합니다."],
+ENFJ:["선도자","사람의 성장을 돕고 공동체를 이끄는 데 강점을 보이는 유형입니다."],
+ENFP:["활동가","열정과 호기심으로 새로운 사람과 가능성을 연결하는 유형입니다."],
+ISTJ:["현실주의자","책임감이 강하고 체계적으로 약속과 일을 완수하는 유형입니다."],
+ISFJ:["수호자","세심하게 사람을 챙기고 안정적인 환경을 만드는 헌신적인 유형입니다."],
+ESTJ:["경영자","명확한 기준과 실행력으로 조직과 일을 효율적으로 관리합니다."],
+ESFJ:["집정관","따뜻한 관심으로 주변을 돌보고 조화로운 관계를 만드는 유형입니다."],
+ISTP:["장인","차분하게 문제를 분석하고 직접 다루며 해결하는 실용적인 유형입니다."],
+ISFP:["모험가","감각과 취향이 섬세하고 현재의 경험을 소중히 여기는 유형입니다."],
+ESTP:["사업가","행동력이 뛰어나고 현장에서 기회를 빠르게 포착하는 유형입니다."],
+ESFP:["연예인","밝은 에너지로 분위기를 살리고 사람들과 즐거움을 나눕니다."]};
+let idx=0;const answers=[];
+const $=id=>document.getElementById(id);
+function render(){const q=Q[idx];$("qnum").textContent=(idx+1)+" / "+Q.length+" 문항";$("question").textContent=q[1];$("choiceA").textContent=q[2];$("choiceB").textContent=q[3];$("bar").style.width=(idx/Q.length*100)+"%";$("back").classList.toggle("hidden",idx===0);}
+function choose(v){answers[idx]=v;idx++;if(idx<Q.length)render();else showResult();}
+function showResult(){$("quiz").classList.add("hidden");$("result").classList.remove("hidden");const pairs=[["E","I"],["S","N"],["T","F"],["J","P"]];let type="",html="";pairs.forEach((p,i)=>{let c=0;Q.forEach((q,j)=>{if(q[0]===p.join("")&&answers[j]===0)c++;});const first=c>=2;type+=first?p[0]:p[1];const pct=Math.round((first?c:4-c)/4*100);html+="<div><strong>"+(first?p[0]:p[1])+" "+pct+"%</strong> ("+p[0]+" "+c+" · "+p[1]+" "+(4-c)+")<div class='track'><div class='fill' style='width:"+pct+"%'></div></div></div>";});const info=TYPES[type];$("type").textContent=type;$("typeName").textContent=info[0];$("typeDesc").textContent=info[1];$("bars").innerHTML=html;$("shareText").value="내 MBTI 성격유형은 "+type+" ("+info[0]+")! "+info[1]+" 너도 테스트해봐: https://surfharu.github.io/tools/mbti-test.html";$("result").scrollIntoView({behavior:"smooth"});}
+$("choiceA").onclick=()=>choose(0);$("choiceB").onclick=()=>choose(1);
+$("back").onclick=()=>{if(idx>0){idx--;render();}};
+$("retry").onclick=()=>{idx=0;answers.length=0;$("result").classList.add("hidden");$("quiz").classList.remove("hidden");$("copyMsg").textContent="";render();window.scrollTo({top:0,behavior:"smooth"});};
+$("copy").onclick=async()=>{const t=$("shareText");try{await navigator.clipboard.writeText(t.value);$("copyMsg").textContent="공유 텍스트가 복사되었습니다.";}catch(e){t.select();document.execCommand("copy");$("copyMsg").textContent="공유 텍스트가 복사되었습니다.";}};
+render();
+</script>
+</body>
+</html>
