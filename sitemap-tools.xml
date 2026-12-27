@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://surfharu.github.io/tools/</loc></url>
+  <url><loc>https://surfharu.github.io/tools/tarot.html</loc></url>
+  <url><loc>https://surfharu.github.io/tools/mbti-test.html</loc></url>
   <url><loc>https://surfharu.github.io/tools/unit-converter.html</loc></url>
   <url><loc>https://surfharu.github.io/tools/password-generator.html</loc></url>
   <url><loc>https://surfharu.github.io/tools/timezone-converter.html</loc></url>
@@ -19,4 +21,4 @@
   <url><loc>https://surfharu.github.io/tools/sports-schedule.html</loc></url>
   <url><loc>https://surfharu.github.io/tools/year-end-tax-refund-calculator.html</loc></url>
   <url><loc>https://surfharu.github.io/tools/401k-calculator.html</loc></url>
-<url><loc>https://surfharu.github.io/tools/mbti-test.html</loc></url></urlset>
+</urlset>
