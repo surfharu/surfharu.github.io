@@ -3,55 +3,54 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>동물상 테스트 | 내 얼굴은 강아지상·고양이상? 무료 얼굴 특징 테스트</title>
-<meta name="description" content="사진을 보며 눈·코·입·얼굴형·인상을 선택하면 강아지상, 고양이상, 토끼상, 여우상, 곰상, 사슴상 등 나의 동물상을 알려주는 무료 테스트. 사진은 서버로 전송되지 않고 내 기기에서만 미리보기 됩니다.">
-<meta name="keywords" content="동물상 테스트, 얼굴상 테스트, 강아지상, 고양이상, 토끼상, 여우상, 곰상, 사슴상, 닮은 동물 테스트">
+<title>동물상 테스트 | 사진 한 장으로 AI 얼굴 분석, 강아지상·고양이상 찾기</title>
+<meta name="description" content="사진을 올리면 브라우저 안에서 얼굴 랜드마크를 분석해 눈 크기·간격, 얼굴형, 코·입 비율로 강아지상, 고양이상, 토끼상, 여우상, 곰상, 사슴상 등 나의 동물상을 알려주는 무료 테스트. 사진은 서버로 전송되지 않습니다.">
+<meta name="keywords" content="동물상 테스트, 사진 동물상, 얼굴 분석 테스트, 강아지상, 고양이상, 토끼상, 여우상, 곰상, 사슴상">
 <link rel="canonical" href="https://surfharu.github.io/tools/animal-face-test.html">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="SurfHaru Tools">
-<meta property="og:title" content="동물상 테스트 | 나는 어떤 동물상일까?">
-<meta property="og:description" content="눈·코·입·얼굴형·인상 10문항으로 알아보는 나의 동물상. 사진은 서버 전송 없이 기기에서만 미리보기!">
+<meta property="og:title" content="동물상 테스트 | 사진 한 장으로 나는 어떤 동물상?">
+<meta property="og:description" content="사진 업로드만으로 얼굴 랜드마크를 분석해 동물상을 찾아줘요. 사진은 서버 전송 없이 내 기기에서만 분석!">
 <meta property="og:url" content="https://surfharu.github.io/tools/animal-face-test.html">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="동물상 테스트 | 나는 어떤 동물상일까?">
-<meta name="twitter:description" content="강아지·고양이·토끼·여우·곰·사슴상 중 나는? 1분 무료 테스트">
+<meta name="twitter:title" content="동물상 테스트 | 사진 한 장으로 나는 어떤 동물상?">
+<meta name="twitter:description" content="강아지·고양이·토끼·여우·곰·사슴상 중 나는? 사진만 올리면 끝">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐾</text></svg>">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7494909557646229" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.15/dist/face-api.js"></script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"동물상 테스트","url":"https://surfharu.github.io/tools/animal-face-test.html","applicationCategory":"EntertainmentApplication","operatingSystem":"Web","inLanguage":"ko-KR","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"description":"눈·코·입·얼굴형·인상 선택으로 강아지상·고양이상·토끼상·여우상·곰상·사슴상 등 동물상을 알아보는 무료 테스트"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"동물상 테스트 사진은 서버로 전송되나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 업로드한 사진은 브라우저 안에서만 미리보기로 표시되며 서버로 전송·저장되지 않습니다. 페이지를 닫으면 사라집니다."}},{"@type":"Question","name":"동물상 테스트는 어떻게 진행되나요?","acceptedAnswer":{"@type":"Answer","text":"사진을 보며 눈, 코, 입, 얼굴형, 인상에 관한 10개 문항에서 자신과 가장 가까운 특징을 고르면 동물별 점수를 합산해 결과를 보여줍니다."}},{"@type":"Question","name":"동물상 결과는 정확한가요?","acceptedAnswer":{"@type":"Answer","text":"이 테스트는 얼굴 특징 선택을 바탕으로 한 재미용 콘텐츠입니다. AI 얼굴 인식이나 과학적 분석이 아니며 결과는 참고용으로 즐겨 주세요."}},{"@type":"Question","name":"결과를 친구에게 공유할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"결과 화면의 공유 복사 버튼을 누르면 결과 문구와 링크가 복사되어 카카오톡, 인스타그램 등에 붙여넣을 수 있습니다."}}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"동물상 테스트","url":"https://surfharu.github.io/tools/animal-face-test.html","applicationCategory":"EntertainmentApplication","operatingSystem":"Web","inLanguage":"ko-KR","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"description":"사진을 올리면 브라우저 안에서 얼굴 랜드마크를 분석해 눈·코·입·얼굴형 비율로 동물상을 알려주는 무료 테스트"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"동물상 테스트 사진은 서버로 전송되나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 얼굴 분석 모델이 브라우저 안에서 실행되며 사진은 서버로 전송·저장되지 않습니다. 페이지를 닫으면 사라집니다."}},{"@type":"Question","name":"동물상은 어떻게 분석되나요?","acceptedAnswer":{"@type":"Answer","text":"얼굴 랜드마크 68개 지점을 측정해 눈 크기와 간격, 눈꼬리 각도, 얼굴형 비율, 턱선, 코와 입 비율을 계산하고 동물상별 점수로 변환합니다."}},{"@type":"Question","name":"얼굴을 못 찾으면 어떻게 하나요?","acceptedAnswer":{"@type":"Answer","text":"얼굴이 정면으로 크게 나온 밝은 사진을 올려 주세요. 선글라스·마스크를 벗고, 한 명만 나온 사진이 가장 정확합니다."}},{"@type":"Question","name":"결과를 친구에게 공유할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"결과 화면의 공유 복사 버튼을 누르면 결과 문구와 링크가 복사되어 메신저에 붙여넣을 수 있습니다."}}]}]}
 </script>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic",sans-serif;background:linear-gradient(160deg,#fff7ed,#fdf2f8 45%,#eef2ff);color:#26202b;line-height:1.6}
-a{color:#7c3aed}header{text-align:center;padding:34px 16px 8px}.badge{display:inline-block;background:#fff;border:1px solid #f5d0fe;color:#a21caf;font-weight:700;font-size:13px;padding:4px 12px;border-radius:999px}h1{font-size:clamp(28px,6vw,44px);margin:12px 0 6px;letter-spacing:-.02em}.sub{color:#5b5266;max-width:640px;margin:0 auto}main{max-width:860px;margin:0 auto;padding:18px 14px 50px}.card{background:rgba(255,255,255,.92);border:1px solid #f3e8ff;border-radius:22px;box-shadow:0 12px 34px rgba(124,58,237,.10);padding:24px;margin:16px 0}h2{margin:0 0 10px;font-size:21px}.drop{border:2px dashed #d8b4fe;border-radius:18px;padding:26px 16px;text-align:center;background:#faf5ff;cursor:pointer;transition:.2s}.drop:hover,.drop.over{border-color:#a855f7;background:#f5f3ff}.drop .big{font-size:44px}.privacy{background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;border-radius:12px;padding:10px 14px;font-size:14px;margin-top:14px}#previewWrap{display:none;text-align:center}#preview{max-width:min(320px,80vw);max-height:380px;border-radius:18px;box-shadow:0 10px 26px rgba(0,0,0,.18);object-fit:cover}.btn{display:inline-block;border:0;cursor:pointer;font-weight:800;border-radius:14px;padding:13px 22px;font-size:16px;background:linear-gradient(135deg,#f59e0b,#ec4899,#8b5cf6);color:#fff;box-shadow:0 8px 20px rgba(236,72,153,.35)}.btn:hover{filter:brightness(1.06)}.btn.ghost{background:#fff;color:#7c3aed;border:1.5px solid #d8b4fe;box-shadow:none}.btn:disabled{opacity:.45;cursor:not-allowed}.progress{height:10px;background:#f3e8ff;border-radius:99px;overflow:hidden;margin:8px 0 4px}.bar{height:100%;width:0;background:linear-gradient(90deg,#f59e0b,#ec4899,#8b5cf6);transition:width .35s}.qmeta{display:flex;justify-content:space-between;font-size:13px;color:#7a6f88;font-weight:700}.qcat{color:#c026d3}.q{font-size:clamp(19px,4.5vw,24px);font-weight:800;margin:14px 0}.opts{display:grid;grid-template-columns:1fr 1fr;gap:11px}.opt{text-align:left;background:#fff;border:1.5px solid #e9d5ff;border-radius:15px;padding:15px;font-size:15.5px;cursor:pointer;transition:.15s;color:#26202b}.opt:hover{border-color:#c084fc;transform:translateY(-2px)}.opt.sel{background:#faf5ff;border-color:#a855f7;font-weight:800}.navrow{display:flex;justify-content:space-between;gap:10px;margin-top:18px}.animals{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}.animals span{background:#fff;border:1px solid #fde68a;border-radius:999px;padding:5px 12px;font-size:14px;font-weight:700}#result{display:none;text-align:center}.rface{font-size:96px;line-height:1.15;animation:pop .6s}@keyframes pop{0%{transform:scale(.4)}60%{transform:scale(1.15)}100%{transform:scale(1)}}.rname{font-size:clamp(30px,7vw,42px);font-weight:900;margin:4px 0}.rtag{color:#a21caf;font-weight:800}.rdesc{max-width:620px;margin:12px auto;color:#463d52}.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0}.chips span{background:#fdf2f8;border:1px solid #fbcfe8;color:#9d174d;border-radius:999px;padding:5px 13px;font-weight:700;font-size:14px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:left;margin:16px 0}.mini{background:#faf5ff;border:1px solid #e9d5ff;border-radius:16px;padding:16px}.mini h3{margin:0 0 6px;font-size:16px}.rank{text-align:left;max-width:520px;margin:8px auto}.rankrow{display:grid;grid-template-columns:86px 1fr 44px;align-items:center;gap:9px;margin:7px 0;font-size:14px;font-weight:700}.track{height:11px;background:#f3e8ff;border-radius:99px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#fbbf24,#ec4899);border-radius:99px}#rphoto{display:none;max-width:190px;border-radius:16px;margin:10px auto;box-shadow:0 8px 22px rgba(0,0,0,.16)}details{border-top:1px solid #f3e8ff;padding:13px 2px}summary{font-weight:800;cursor:pointer}.related{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:11px}.related a{background:#fff;border:1px solid #e9d5ff;border-radius:15px;padding:15px;text-decoration:none;color:#26202b;font-weight:800}.related small{display:block;color:#7a6f88;font-weight:400;margin-top:3px}footer{text-align:center;color:#8a7f99;font-size:13px;padding:10px 16px 36px}.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(80px);background:#26202b;color:#fff;padding:12px 20px;border-radius:99px;font-weight:700;transition:.3s;z-index:9;max-width:92vw;text-align:center}.toast.show{transform:translateX(-50%)}@media(max-width:600px){.opts,.grid{grid-template-columns:1fr}.card{padding:19px 15px}.btn{padding:13px 16px}}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic",sans-serif;background:linear-gradient(160deg,#fff7ed,#fdf2f8 45%,#eef2ff);color:#26202b;line-height:1.6}a{color:#7c3aed}header{text-align:center;padding:34px 16px 8px}.badge{display:inline-block;background:#fff;border:1px solid #f5d0fe;color:#a21caf;font-weight:700;font-size:13px;padding:4px 12px;border-radius:999px}h1{font-size:clamp(28px,6vw,44px);margin:12px 0 6px;letter-spacing:-.02em}.sub{color:#5b5266;max-width:650px;margin:0 auto}main{max-width:860px;margin:0 auto;padding:18px 14px 50px}.card{background:rgba(255,255,255,.94);border:1px solid #f3e8ff;border-radius:22px;box-shadow:0 12px 34px rgba(124,58,237,.10);padding:24px;margin:16px 0}h2{margin:0 0 10px;font-size:21px}.drop{border:2px dashed #d8b4fe;border-radius:18px;padding:34px 16px;text-align:center;background:#faf5ff;cursor:pointer;transition:.2s}.drop:hover,.drop.over{border-color:#a855f7;background:#f5f3ff;transform:translateY(-1px)}.drop .big{font-size:52px}.privacy{background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;border-radius:12px;padding:10px 14px;font-size:14px;margin-top:14px}.btn{display:inline-block;border:0;cursor:pointer;font-weight:800;border-radius:14px;padding:13px 22px;font-size:16px;background:linear-gradient(135deg,#f59e0b,#ec4899,#8b5cf6);color:#fff;box-shadow:0 8px 20px rgba(236,72,153,.35)}.btn:hover{filter:brightness(1.06)}.btn.ghost{background:#fff;color:#7c3aed;border:1.5px solid #d8b4fe;box-shadow:none}.btn:disabled{opacity:.5;cursor:wait}.center{text-align:center}.animals{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}.animals span{background:#fff;border:1px solid #fde68a;border-radius:999px;padding:5px 12px;font-size:14px;font-weight:700}#stage{display:none;text-align:center}.photowrap{position:relative;display:inline-block;max-width:min(420px,88vw);border-radius:20px;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.20);line-height:0;background:#111}#photo{width:100%;height:auto;display:block}#overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.scan{position:absolute;left:0;right:0;height:64px;top:-64px;background:linear-gradient(180deg,transparent,rgba(236,72,153,.45),rgba(168,85,247,.65));display:none;pointer-events:none}.scanning .scan{display:block;animation:scan 1.5s ease-in-out infinite alternate}@keyframes scan{from{top:-64px}to{top:calc(100% - 0px)}}.status{margin:16px auto 4px;font-weight:800;color:#7c3aed;min-height:26px}.spinner{width:34px;height:34px;border:4px solid #f3e8ff;border-top-color:#ec4899;border-radius:50%;margin:12px auto;animation:spin .8s linear infinite;display:none}@keyframes spin{to{transform:rotate(360deg)}}.steps{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;font-size:12.5px;color:#8a7f99;font-weight:700}.steps span{background:#faf5ff;border:1px solid #e9d5ff;border-radius:999px;padding:3px 10px}.steps span.on{background:#fdf2f8;border-color:#f9a8d4;color:#be185d}.error{display:none;background:#fff1f2;border:1px solid #fecdd3;color:#881337;border-radius:14px;padding:14px 16px;margin-top:16px;text-align:left}.error b{font-size:16px}#result{display:none;text-align:center}.rface{font-size:96px;line-height:1.15;animation:pop .6s}@keyframes pop{0%{transform:scale(.4)}60%{transform:scale(1.15)}100%{transform:scale(1)}}.rname{font-size:clamp(30px,7vw,42px);font-weight:900;margin:4px 0}.rtag{color:#a21caf;font-weight:800}.rdesc{max-width:620px;margin:12px auto;color:#463d52}.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0}.chips span{background:#fdf2f8;border:1px solid #fbcfe8;color:#9d174d;border-radius:999px;padding:5px 13px;font-weight:700;font-size:14px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:left;margin:16px 0}.mini{background:#faf5ff;border:1px solid #e9d5ff;border-radius:16px;padding:16px}.mini h3{margin:0 0 6px;font-size:16px}.rank{text-align:left;max-width:560px;margin:8px auto}.rankrow{display:grid;grid-template-columns:96px 1fr 48px;align-items:center;gap:9px;margin:7px 0;font-size:14px;font-weight:700}.track{height:11px;background:#f3e8ff;border-radius:99px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#fbbf24,#ec4899);border-radius:99px;transition:width .8s}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px 22px;max-width:640px;margin:10px auto;text-align:left}.metric{font-size:13.5px;font-weight:700;color:#463d52}.metric .track{margin-top:3px}.metric .fill{background:linear-gradient(90deg,#38bdf8,#a855f7)}details{border-top:1px solid #f3e8ff;padding:13px 2px}summary{font-weight:800;cursor:pointer}.related{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:11px}.related a{background:#fff;border:1px solid #e9d5ff;border-radius:15px;padding:15px;text-decoration:none;color:#26202b;font-weight:800}.related small{display:block;color:#7a6f88;font-weight:400;margin-top:3px}footer{text-align:center;color:#8a7f99;font-size:13px;padding:10px 16px 36px}.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(80px);background:#26202b;color:#fff;padding:12px 20px;border-radius:99px;font-weight:700;transition:.3s;z-index:9;max-width:92vw;text-align:center}.toast.show{transform:translateX(-50%)}@media(max-width:600px){.grid,.metrics{grid-template-columns:1fr}.card{padding:19px 15px}.btn{padding:13px 16px}}
 </style>
 </head>
 <body>
-<header><span class="badge">🐾 무료 · 1분 완성 · 사진 서버 전송 없음</span><h1>동물상 테스트</h1><p class="sub">나는 강아지상일까, 고양이상일까? 사진을 보며 눈·코·입·얼굴형·인상을 고르면 나의 동물상과 매력 포인트를 알려드려요.</p><div class="animals"><span>🐶 강아지상</span><span>🐱 고양이상</span><span>🐰 토끼상</span><span>🦊 여우상</span><span>🐻 곰상</span><span>🦌 사슴상</span><span>🐼 판다상</span><span>🐺 늑대상</span></div></header>
+<header><span class="badge">🐾 사진 한 장 · 브라우저 AI 분석 · 서버 전송 없음</span><h1>동물상 테스트</h1><p class="sub">사진만 올리면 끝! 얼굴 랜드마크 68개 지점을 내 기기 안에서 분석해 눈 크기·간격, 얼굴형, 코·입 비율로 나의 동물상을 찾아드려요.</p><div class="animals"><span>🐶 강아지상</span><span>🐱 고양이상</span><span>🐰 토끼상</span><span>🦊 여우상</span><span>🐻 곰상</span><span>🦌 사슴상</span><span>🐼 판다상</span><span>🐺 늑대상</span></div></header>
 <main>
-<section class="card" aria-label="사진 업로드">
-<h2>📸 1단계 · 내 사진 올려보기 <small style="color:#8a7f99;font-size:13px">(선택)</small></h2>
-<p style="margin-top:0;color:#5b5266">정면 셀카를 올리면 특징을 고르기 쉬워요. 사진 없이 바로 시작해도 됩니다.</p>
-<div class="drop" id="drop" role="button" tabindex="0" aria-label="사진 선택하기"><div class="big">🖼️</div><strong>사진을 눌러 선택하거나 끌어다 놓으세요</strong><br><small>JPG · PNG · WEBP 등 이미지 파일</small></div>
+<section class="card" aria-label="사진 업로드와 분석">
+<h2>📸 사진 올리고 바로 분석하기</h2>
+<div class="drop" id="drop" role="button" tabindex="0" aria-label="사진 선택하기"><div class="big">🖼️</div><strong>사진을 눌러 선택하거나 끌어다 놓으세요</strong><br><small>얼굴이 정면으로 크게 나온 셀카가 가장 정확해요 · JPG · PNG · WEBP</small></div>
 <input type="file" id="file" accept="image/*" hidden>
-<div id="previewWrap"><img id="preview" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="업로드한 내 사진 미리보기"><br><button class="btn ghost" id="removePhoto" type="button">사진 지우기</button></div>
-<div class="privacy">🔒 <strong>안심하세요.</strong> 사진은 <strong>서버로 전송·저장되지 않습니다.</strong> 내 기기의 브라우저 안에서만 미리보기로 표시되며, 페이지를 닫으면 사라집니다. 얼굴 인식·AI 분석도 하지 않아요.</div>
-</section>
-<section class="card" id="quiz" aria-label="동물상 문항">
-<h2>✨ 2단계 · 얼굴 특징 고르기</h2>
-<div class="qmeta"><span class="qcat" id="qcat"></span><span id="qcount"></span></div>
-<div class="progress"><div class="bar" id="bar"></div></div>
-<p class="q" id="qtext"></p><div class="opts" id="opts"></div>
-<div class="navrow"><button class="btn ghost" id="prev" type="button">← 이전</button><button class="btn" id="next" type="button" disabled>다음 →</button></div>
+<div id="stage">
+<div class="photowrap" id="photowrap"><img id="photo" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="분석할 내 사진"><canvas id="overlay"></canvas><div class="scan"></div></div>
+<div class="spinner" id="spinner"></div><p class="status" id="status" aria-live="polite"></p>
+<div class="steps"><span id="st1">① 모델 준비</span><span id="st2">② 얼굴 찾기</span><span id="st3">③ 랜드마크 측정</span><span id="st4">④ 동물상 계산</span></div>
+<div class="error" id="error"></div>
+<p style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px"><button class="btn ghost" id="again" type="button">다른 사진으로 하기</button></p>
+</div>
+<p class="center" style="margin:16px 0 0"><button class="btn ghost" id="sample" type="button">🐰 샘플 사진으로 체험해보기</button></p>
+<div class="privacy">🔒 <strong>안심하세요.</strong> 사진은 <strong>서버로 전송·저장되지 않습니다.</strong> 얼굴 분석 모델(face-api.js)이 내 기기의 브라우저 안에서만 실행되고, 페이지를 닫으면 사진은 사라집니다.</div>
 </section>
 <section class="card" id="result" aria-live="polite"></section>
-<section class="card"><h2>동물상, 어떻게 정해지나요?</h2><p>동물상은 눈매·코·입술·얼굴 윤곽·전체 인상이 주는 분위기를 동물에 빗대어 표현한 말이에요. 예를 들어 둥글고 순한 눈매는 강아지상, 살짝 올라간 눈꼬리와 도도한 인상은 고양이상으로 불리죠. 이 테스트는 10개 문항의 선택에 동물별 가중치를 매겨 가장 가까운 유형을 찾아줍니다. 한 가지로 딱 떨어지기보다 두 번째 유형과 섞인 경우도 많으니 순위도 함께 확인해 보세요.</p></section>
+<section class="card"><h2>동물상, 어떻게 분석하나요?</h2><p>사진을 올리면 얼굴 탐지 모델이 얼굴 위치를 찾고, 랜드마크 모델이 눈·눈썹·코·입·턱선을 따라 68개 지점을 찍습니다. 여기서 눈 크기와 눈 사이 간격, 눈꼬리가 올라간 정도, 얼굴 가로·세로 비율, 턱선의 좁아지는 정도, 코와 입의 비율을 계산해 동물상별 점수로 바꿔요. 예를 들어 눈꼬리가 올라가고 턱선이 날렵하면 고양이·여우상 점수가, 얼굴이 둥글고 눈매가 순하면 강아지·판다상 점수가 높아집니다. 모든 계산은 브라우저 안에서만 이뤄집니다.</p></section>
 <section class="card"><h2>자주 묻는 질문</h2>
-<details><summary>사진은 서버로 전송되나요?</summary><p>아니요. 사진은 브라우저 안에서만 미리보기로 표시되며 서버 전송·저장이 전혀 없습니다.</p></details>
-<details><summary>사진 없이도 테스트할 수 있나요?</summary><p>네. 거울이나 평소 인상만 떠올리며 특징을 골라도 결과를 볼 수 있습니다.</p></details>
-<details><summary>결과가 실제 얼굴 분석인가요?</summary><p>아니요. 선택한 특징을 점수화한 재미용 콘텐츠이며, AI 얼굴 인식이나 과학적 분석이 아닙니다.</p></details>
-<details><summary>친구와 결과를 비교하려면?</summary><p>결과 화면의 ‘결과 공유 복사’를 눌러 문구와 링크를 복사한 뒤 메신저에 붙여넣으세요.</p></details></section>
+<details><summary>사진은 서버로 전송되나요?</summary><p>아니요. 분석 모델이 브라우저 안에서 실행되며 사진 전송·저장이 전혀 없습니다.</p></details>
+<details><summary>얼굴을 못 찾았다고 나와요</summary><p>얼굴이 정면으로 크게 나온 밝은 사진을 올려 주세요. 선글라스·마스크를 벗고, 한 명만 나온 사진이 가장 정확합니다.</p></details>
+<details><summary>분석이 오래 걸려요</summary><p>처음 한 번은 분석 모델(약 1MB)을 내려받아 조금 걸릴 수 있어요. 이후에는 빠르게 분석됩니다.</p></details>
+<details><summary>결과가 실제 얼굴 분석인가요?</summary><p>랜드마크 비율을 측정한 재미용 콘텐츠입니다. 신원 확인이나 과학적 판정이 아니니 가볍게 즐겨 주세요.</p></details></section>
 <section class="card"><h2>다른 테스트도 해보기</h2><div class="related">
 <a href="/tools/mbti-test.html">🧠 MBTI 성격 테스트<small>12문항으로 알아보는 성격 유형</small></a>
 <a href="/tools/tarot.html">🔮 타로 카드<small>오늘의 운세를 카드로 뽑아보기</small></a>
@@ -61,48 +60,136 @@ a{color:#7c3aed}header{text-align:center;padding:34px 16px 8px}.badge{display:in
 <div class="toast" id="toast"></div>
 <script>
 const ANIMALS={
- dog:{e:"🐶",n:"강아지상",tag:"순둥순둥, 보는 사람까지 무장해제",d:"둥글고 맑은 눈매와 부드러운 인상이 매력인 타입. 친근하고 다정해 보여 처음 만난 사람도 금방 마음을 열어요. 웃을 때 특히 사랑스러움이 폭발합니다.",chips:["친근함","순한 눈매","다정함","호감형"],celeb:"맑고 순한 인상의 청순 아이돌·배우 유형",style:"내추럴 메이크업, 둥근 아이라인, 코랄·피치 립이 잘 어울려요.",match:"🐱 고양이상 · 🐰 토끼상"},
+ dog:{e:"🐶",n:"강아지상",tag:"순둥순둥, 보는 사람까지 무장해제",d:"둥글고 맑은 눈매와 부드러운 얼굴선이 매력인 타입. 친근하고 다정해 보여 처음 만난 사람도 금방 마음을 열어요. 웃을 때 특히 사랑스러움이 폭발합니다.",chips:["친근함","순한 눈매","다정함","호감형"],celeb:"맑고 순한 인상의 청순 아이돌·배우 유형",style:"내추럴 메이크업, 둥근 아이라인, 코랄·피치 립이 잘 어울려요.",match:"🐱 고양이상 · 🐰 토끼상"},
  cat:{e:"🐱",n:"고양이상",tag:"도도한데 자꾸 눈이 가는 매력",d:"살짝 올라간 눈꼬리와 또렷한 이목구비가 시크한 분위기를 만드는 타입. 무표정일 땐 차가워 보이지만 웃으면 반전 매력이 있어요.",chips:["시크함","또렷한 눈매","반전 매력","도도함"],celeb:"도도하고 세련된 걸크러시 아이돌·배우 유형",style:"캣 아이라인, 음영 메이크업, 레드·로즈 립으로 분위기를 살려보세요.",match:"🐶 강아지상 · 🐻 곰상"},
- rabbit:{e:"🐰",n:"토끼상",tag:"말랑말랑, 보호 본능을 자극하는 얼굴",d:"동그란 눈과 작은 입, 하얀 피부 인상이 귀여움을 완성하는 타입. 어려 보이고 사랑스러운 분위기로 어디서든 막내미가 넘쳐요.",chips:["귀여움","동안","동그란 눈","사랑스러움"],celeb:"귀엽고 청순한 막내미 아이돌 유형",style:"핑크 블러셔, 촉촉한 립, 애교살 메이크업이 찰떡이에요.",match:"🦌 사슴상 · 🐶 강아지상"},
+ rabbit:{e:"🐰",n:"토끼상",tag:"말랑말랑, 보호 본능을 자극하는 얼굴",d:"크고 동그란 눈과 작은 입이 귀여움을 완성하는 타입. 어려 보이고 사랑스러운 분위기로 어디서든 막내미가 넘쳐요.",chips:["귀여움","동안","동그란 눈","사랑스러움"],celeb:"귀엽고 청순한 막내미 아이돌 유형",style:"핑크 블러셔, 촉촉한 립, 애교살 메이크업이 찰떡이에요.",match:"🦌 사슴상 · 🐶 강아지상"},
  fox:{e:"🦊",n:"여우상",tag:"홀리는 눈빛, 어른스러운 섹시미",d:"길고 날렵한 눈매와 갸름한 얼굴형이 요염하고 세련된 인상을 주는 타입. 신비로운 분위기 덕분에 사진에서 특히 존재감이 강해요.",chips:["신비로움","날렵한 눈매","세련됨","어른미"],celeb:"요염하고 카리스마 있는 배우·모델 유형",style:"브라운 음영, 날렵한 아이라인, 누드·벽돌 립이 분위기를 완성해요.",match:"🐺 늑대상 · 🐻 곰상"},
  bear:{e:"🐻",n:"곰상",tag:"듬직하고 포근한, 믿음직한 인상",d:"부드러운 얼굴 윤곽과 편안한 인상이 안정감을 주는 타입. 과묵해 보여도 속은 다정해서 곁에 있으면 든든하다는 말을 자주 들어요.",chips:["듬직함","포근함","신뢰감","편안함"],celeb:"듬직하고 따뜻한 국민 배우·예능인 유형",style:"깔끔한 피부 표현과 자연스러운 눈썹만으로 매력이 살아나요.",match:"🐱 고양이상 · 🦊 여우상"},
  deer:{e:"🦌",n:"사슴상",tag:"맑고 우아한, 숲속 요정 같은 분위기",d:"크고 맑은 눈망울과 가녀린 얼굴선이 청순하고 우아한 인상을 만드는 타입. 조용히 있어도 시선이 머무는 맑은 분위기가 강점이에요.",chips:["청순함","맑은 눈망울","우아함","가녀림"],celeb:"청순하고 우아한 멜로 배우 유형",style:"투명한 베이스, 브라운 마스카라, MLBB 립으로 맑음을 강조하세요.",match:"🐰 토끼상 · 🐺 늑대상"},
- panda:{e:"🐼",n:"판다상",tag:"동글동글, 보기만 해도 기분 좋아지는 얼굴",d:"동그란 얼굴형과 순한 눈매, 통통한 볼이 친근하고 귀여운 인상을 주는 타입. 웃는 모습이 특히 매력적이라 주변을 편하게 만들어요.",chips:["동글동글","친근함","귀여움","힐링"],celeb:"푸근하고 사랑받는 예능·캐릭터상 유형",style:"생기 있는 블러셔와 밝은 립으로 통통 튀는 매력을 살려보세요.",match:"🐶 강아지상 · 🦊 여우상"},
- wolf:{e:"🐺",n:"늑대상",tag:"강렬한 눈빛, 카리스마 넘치는 인상",d:"깊고 강한 눈매와 각진 윤곽이 강렬한 존재감을 만드는 타입. 무심한 듯 시크한 분위기가 매력이라 한 번 보면 잊히지 않아요.",chips:["카리스마","강한 눈빛","시크함","존재감"],celeb:"강렬하고 카리스마 있는 액션 배우·래퍼 유형",style:"또렷한 눈썹과 음영, 매트한 립으로 강렬함을 극대화하세요.",match:"🦌 사슴상 · 🐰 토끼상"}};
-const Q=[
-["👀 눈","내 눈매와 가장 가까운 건?",[["둥글고 순하게 처진 눈매",{dog:3,panda:1}],["눈꼬리가 살짝 올라간 눈매",{cat:3,fox:1}],["크고 동그란 눈망울",{rabbit:2,deer:2}],["길고 날렵하며 깊은 눈매",{fox:2,wolf:2}]]],
-["👀 눈","눈 크기와 쌍꺼풀은?",[["크고 또렷한 쌍꺼풀",{deer:2,cat:1}],["자연스러운 속쌍꺼풀",{dog:2,bear:1}],["무쌍에 가깝고 시크한 눈",{wolf:3,fox:1}],["동그랗고 귀여운 눈",{rabbit:2,panda:2}]]],
-["👃 코","내 코 모양은?",[["오똑하고 날렵한 코",{fox:2,cat:2}],["둥글고 귀여운 코",{rabbit:2,panda:2}],["높고 곧게 뻗은 코",{deer:2,wolf:1}],["부드럽고 자연스러운 코",{dog:2,bear:2}]]],
-["👃 코","코가 주는 인상은?",[["세련되고 도시적인 느낌",{cat:2,fox:1}],["순하고 친근한 느낌",{dog:2,panda:1}],["청순하고 맑은 느낌",{deer:3,rabbit:1}],["듬직하고 남성적/강한 느낌",{bear:2,wolf:2}]]],
-["👄 입","내 입술 모양은?",[["작고 앙증맞은 입",{rabbit:3,deer:1}],["도톰하고 볼륨 있는 입술",{cat:2,fox:1}],["넓고 시원하게 웃는 입",{dog:2,panda:2}],["얇고 단정한 입술",{wolf:2,bear:1}]]],
-["👄 입","웃을 때 내 모습은?",[["눈이 반달이 되며 활짝",{dog:3,panda:1}],["한쪽 입꼬리가 살짝 올라가며",{cat:2,fox:2}],["수줍게 살짝 미소",{deer:2,rabbit:2}],["무표정이 더 익숙하다",{wolf:3,bear:1}]]],
-["🪞 얼굴형","내 얼굴형에 가까운 건?",[["둥글고 부드러운 얼굴형",{panda:3,dog:1}],["갸름하고 긴 얼굴형",{fox:2,deer:2}],["턱선이 또렷한 각진 얼굴형",{wolf:3,bear:1}],["작고 달걀형인 얼굴형",{cat:2,rabbit:1}]]],
-["🪞 얼굴형","볼과 턱의 느낌은?",[["볼이 통통하고 말랑하다",{panda:2,rabbit:2}],["광대와 턱선이 살아있다",{cat:2,wolf:1}],["가녀리고 선이 곱다",{deer:3,fox:1}],["부드럽고 푸근하다",{bear:3,dog:1}]]],
-["💫 인상","처음 본 사람들이 하는 말은?",[["순해 보인다, 착해 보인다",{dog:3,panda:1}],["차가워 보인다, 도도해 보인다",{cat:3,wolf:1}],["귀엽다, 어려 보인다",{rabbit:3,panda:1}],["분위기 있다, 신비롭다",{fox:2,deer:2}]]],
-["💫 인상","내가 추구하는 분위기는?",[["다정하고 편안한 사람",{bear:2,dog:2}],["시크하고 카리스마 있는 사람",{wolf:2,cat:2}],["맑고 청순한 사람",{deer:2,rabbit:2}],["세련되고 매력적인 사람",{fox:3,cat:1}]]]];
-let cur=0;const ans=Array(Q.length).fill(-1);
+ panda:{e:"🐼",n:"판다상",tag:"동글동글, 보기만 해도 기분 좋아지는 얼굴",d:"동그란 얼굴형과 순한 눈매가 친근하고 귀여운 인상을 주는 타입. 웃는 모습이 특히 매력적이라 주변을 편하게 만들어요.",chips:["동글동글","친근함","귀여움","힐링"],celeb:"푸근하고 사랑받는 예능·캐릭터상 유형",style:"생기 있는 블러셔와 밝은 립으로 통통 튀는 매력을 살려보세요.",match:"🐶 강아지상 · 🦊 여우상"},
+ wolf:{e:"🐺",n:"늑대상",tag:"강렬한 눈빛, 카리스마 넘치는 인상",d:"깊고 강한 눈매와 또렷한 윤곽이 강렬한 존재감을 만드는 타입. 무심한 듯 시크한 분위기가 매력이라 한 번 보면 잊히지 않아요.",chips:["카리스마","강한 눈빛","시크함","존재감"],celeb:"강렬하고 카리스마 있는 액션 배우·래퍼 유형",style:"또렷한 눈썹과 음영, 매트한 립으로 강렬함을 극대화하세요.",match:"🦌 사슴상 · 🐰 토끼상"}};
 const $=id=>document.getElementById(id);
-function render(){const[cat,q,opts]=Q[cur];$("qcat").textContent=cat;$("qcount").textContent=(cur+1)+" / "+Q.length;$("bar").style.width=((cur)/Q.length*100)+"%";$("qtext").textContent=q;$("opts").innerHTML="";opts.forEach((o,i)=>{const b=document.createElement("button");b.type="button";b.className="opt"+(ans[cur]===i?" sel":"");b.textContent=o[0];b.onclick=()=>{ans[cur]=i;render();setTimeout(()=>{if(cur<Q.length-1){cur++;render()}else show()},260)};$("opts").appendChild(b)});$("prev").disabled=cur===0;$("next").disabled=ans[cur]<0;$("next").textContent=cur===Q.length-1?"결과 보기 🎉":"다음 →"}
-$("prev").onclick=()=>{if(cur>0){cur--;render()}};
-$("next").onclick=()=>{if(cur<Q.length-1){cur++;render()}else show()};
-let lastText="";
-function show(){const score={};Object.keys(ANIMALS).forEach(k=>score[k]=0);ans.forEach((a,i)=>{if(a>=0)Object.entries(Q[i][2][a][1]).forEach(([k,v])=>score[k]+=v)});const rank=Object.entries(score).sort((a,b)=>b[1]-a[1]);const total=rank.reduce((s,r)=>s+r[1],0)||1;const[topKey,topScore]=rank[0];const A=ANIMALS[topKey];const pct=Math.round(topScore/total*100);const second=ANIMALS[rank[1][0]];$("bar").style.width="100%";
-lastText="🐾 내 동물상은 "+A.e+" "+A.n+" ("+pct+"%)! "+A.tag+"\n동물상 테스트 해보기 👉 https://surfharu.github.io/tools/animal-face-test.html";
-$("result").innerHTML="<h2>🎉 나의 동물상 결과</h2><img id='rphoto' alt='내 사진'><div class='rface'>"+A.e+"</div><div class='rname'>"+A.n+" <span style='color:#ec4899'>"+pct+"%</span></div><div class='rtag'>“"+A.tag+"”</div><p class='rdesc'>"+A.d+"</p><div class='chips'>"+A.chips.map(c=>"<span>#"+c+"</span>").join("")+"</div><div class='grid'><div class='mini'><h3>🌟 닮은 연예인 유형</h3>"+A.celeb+"</div><div class='mini'><h3>💄 어울리는 스타일</h3>"+A.style+"</div><div class='mini'><h3>🥈 두 번째로 닮은 상</h3>"+second.e+" "+second.n+" — "+second.tag+"</div><div class='mini'><h3>💘 잘 어울리는 동물상</h3>"+A.match+"</div></div><h3>📊 동물상 순위</h3><div class='rank'>"+rank.slice(0,4).map(([k,v])=>"<div class='rankrow'><span>"+ANIMALS[k].e+" "+ANIMALS[k].n+"</span><div class='track'><div class='fill' style='width:"+Math.round(v/total*100)+"%'></div></div><span>"+Math.round(v/total*100)+"%</span></div>").join("")+"</div><p style='display:flex;gap:10px;justify-content:center;flex-wrap:wrap'><button class='btn' id='shareBtn' type='button'>📋 결과 공유 복사</button><button class='btn ghost' id='retryBtn' type='button'>🔄 다시 하기</button></p><p><small style='color:#8a7f99'>재미로 즐기는 테스트예요. 사진은 서버로 전송되지 않았습니다.</small></p>";
-const src=$("preview").src;if($("previewWrap").style.display==="block"&&src){const rp=$("rphoto");rp.src=src;rp.style.display="block"}
-$("result").style.display="block";$("result").scrollIntoView({behavior:"smooth"});
-$("shareBtn").onclick=share;$("retryBtn").onclick=()=>{ans.fill(-1);cur=0;$("result").style.display="none";render();$("quiz").scrollIntoView({behavior:"smooth"})}}
+const MODEL_URL="https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.15/model";
+let modelsReady=null,objUrl="",lastText="",busy=false;
+function setStep(n,msg){[1,2,3,4].forEach(i=>$( "st"+i).className=i<=n?"on":"");if(msg)$("status").textContent=msg}
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3400)}
+function loadModels(){
+ if(modelsReady)return modelsReady;
+ modelsReady=(async()=>{
+  for(let i=0;i<60&&typeof faceapi==="undefined";i++)await new Promise(r=>setTimeout(r,200));
+  if(typeof faceapi==="undefined")throw new Error("모델 스크립트를 불러오지 못했어요");
+  await Promise.all([faceapi.nets.tinyFaceDetector.loadFromUri(MODEL_URL),faceapi.nets.faceLandmark68TinyNet.loadFromUri(MODEL_URL)]);
+ })();
+ modelsReady.catch(()=>{modelsReady=null});
+ return modelsReady;
+}
+window.addEventListener("load",()=>{setTimeout(()=>loadModels().catch(()=>{}),600)});
+const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+const clamp01=v=>Math.max(0,Math.min(1,v));
+const norm=(v,lo,hi)=>clamp01((v-lo)/(hi-lo));
+function analyzePoints(p,box){
+ const faceW=dist(p[0],p[16]),faceH=box.height;
+ const eyeWL=dist(p[36],p[39]),eyeWR=dist(p[42],p[45]),eyeW=(eyeWL+eyeWR)/2;
+ const eyeHL=(dist(p[37],p[41])+dist(p[38],p[40]))/2,eyeHR=(dist(p[43],p[47])+dist(p[44],p[46]))/2,eyeH=(eyeHL+eyeHR)/2;
+ const tilt=((p[39].y-p[36].y)/eyeWL+(p[42].y-p[45].y)/eyeWR)/2;
+ const m={
+  eyeSize:norm(eyeW/faceW,0.15,0.25),
+  eyeOpen:norm(eyeH/eyeW,0.22,0.48),
+  eyeGap:norm(dist(p[39],p[42])/faceW,0.16,0.32),
+  tilt:norm(tilt,-0.06,0.22),
+  round:norm(faceW/faceH,0.68,0.98),
+  jawNarrow:1-norm(dist(p[5],p[11])/faceW,0.52,0.82),
+  noseW:norm(dist(p[31],p[35])/faceW,0.16,0.30),
+  noseLen:norm(dist(p[27],p[33])/faceH,0.22,0.40),
+  mouthW:norm(dist(p[48],p[54])/faceW,0.30,0.52),
+  lip:norm(dist(p[51],p[57])/dist(p[48],p[54]),0.18,0.42)};
+ const s={
+  dog:m.round*1.6+(1-m.tilt)*1.6+m.eyeOpen*1.1+m.mouthW*0.8+m.eyeSize*0.6,
+  cat:m.tilt*2.6+m.jawNarrow*1.4+m.eyeSize*0.9+(1-m.eyeOpen)*0.5,
+  rabbit:m.eyeSize*2.2+m.eyeOpen*1.8+m.round*0.9+(1-m.mouthW)*1.2+(1-m.noseW)*0.8,
+  fox:m.tilt*1.9+(1-m.round)*1.7+m.jawNarrow*1.9+(1-m.eyeOpen)*0.8+m.noseLen*0.6,
+  bear:m.round*1.5+(1-m.jawNarrow)*1.9+m.noseW*1.0+(1-m.eyeSize)*0.9+m.mouthW*0.5,
+  deer:m.eyeSize*1.9+m.eyeOpen*1.4+(1-m.round)*1.0+(1-m.mouthW)*0.9+(1-m.noseW)*0.9,
+  panda:m.round*2.6+m.eyeOpen*0.9+m.mouthW*0.9+(1-m.jawNarrow)*0.8,
+  wolf:(1-m.round)*1.2+(1-m.jawNarrow)*1.3+m.tilt*1.2+(1-m.eyeOpen)*1.2+m.noseLen*0.9};
+ const exps=Object.entries(s).map(([k,v])=>[k,Math.exp(v)]);
+ const total=exps.reduce((a,e)=>a+e[1],0);
+ const rank=exps.map(([k,v])=>[k,v/total]).sort((a,b)=>b[1]-a[1]);
+ return{m,rank};
+}
+function drawLandmarks(p,img){
+ const c=$("overlay");c.width=img.naturalWidth;c.height=img.naturalHeight;
+ const ctx=c.getContext("2d");const r=Math.max(2,img.naturalWidth/220);
+ ctx.strokeStyle="rgba(236,72,153,.85)";ctx.lineWidth=r*0.9;ctx.beginPath();
+ for(let i=0;i<=16;i++){const pt=p[i];i===0?ctx.moveTo(pt.x,pt.y):ctx.lineTo(pt.x,pt.y)}ctx.stroke();
+ ctx.fillStyle="rgba(168,85,247,.95)";
+ p.forEach(pt=>{ctx.beginPath();ctx.arc(pt.x,pt.y,r,0,Math.PI*2);ctx.fill()});
+}
+async function analyze(img){
+ setStep(1,"🧠 분석 모델 준비 중… (처음 한 번만 조금 걸려요)");
+ await loadModels();
+ setStep(2,"🔍 사진에서 얼굴을 찾는 중…");
+ let det=await faceapi.detectSingleFace(img,new faceapi.TinyFaceDetectorOptions({inputSize:512,scoreThreshold:0.4})).withFaceLandmarks(true);
+ if(!det)det=await faceapi.detectSingleFace(img,new faceapi.TinyFaceDetectorOptions({inputSize:320,scoreThreshold:0.25})).withFaceLandmarks(true);
+ if(!det)return null;
+ setStep(3,"📐 눈·코·입·얼굴형 비율 측정 중…");
+ await new Promise(r=>setTimeout(r,250));
+ const pts=det.landmarks.positions;
+ drawLandmarks(pts,img);
+ setStep(4,"🐾 동물상 계산 중…");
+ await new Promise(r=>setTimeout(r,250));
+ return analyzePoints(pts,det.detection.box);
+}
+function showResult(res){
+ const[topKey,topP]=res.rank[0],A=ANIMALS[topKey],second=ANIMALS[res.rank[1][0]];
+ const pct=Math.round(topP*100);
+ lastText="🐾 사진 분석 결과, 내 동물상은 "+A.e+" "+A.n+" ("+pct+"%)! "+A.tag+"\n동물상 테스트 해보기 👉 https://surfharu.github.io/tools/animal-face-test.html";
+ const labels={eyeSize:"👀 눈 크기",eyeOpen:"👁️ 눈이 동그란 정도",eyeGap:"↔️ 눈 사이 간격",tilt:"📈 눈꼬리 올라간 정도",round:"⭕ 얼굴 둥글기",jawNarrow:"✂️ 턱선 날렵함",noseW:"👃 코 너비",noseLen:"📏 코 길이",mouthW:"👄 입 너비",lip:"💋 입술 도톰함"};
+ $("result").innerHTML="<h2>🎉 나의 동물상 결과</h2><div class='rface'>"+A.e+"</div><div class='rname'>"+A.n+" <span style='color:#ec4899'>"+pct+"%</span></div><div class='rtag'>“"+A.tag+"”</div><p class='rdesc'>"+A.d+"</p><div class='chips'>"+A.chips.map(c=>"<span>#"+c+"</span>").join("")+"</div><div class='grid'><div class='mini'><h3>🌟 닮은 연예인 유형</h3>"+A.celeb+"</div><div class='mini'><h3>💄 어울리는 스타일</h3>"+A.style+"</div><div class='mini'><h3>🥈 두 번째로 닮은 상</h3>"+second.e+" "+second.n+" ("+Math.round(res.rank[1][1]*100)+"%) — "+second.tag+"</div><div class='mini'><h3>💘 잘 어울리는 동물상</h3>"+A.match+"</div></div><h3>📊 동물상 순위</h3><div class='rank'>"+res.rank.slice(0,4).map(([k,v])=>"<div class='rankrow'><span>"+ANIMALS[k].e+" "+ANIMALS[k].n+"</span><div class='track'><div class='fill' style='width:"+Math.round(v*100)+"%'></div></div><span>"+Math.round(v*100)+"%</span></div>").join("")+"</div><h3 style='margin-top:22px'>📐 내 얼굴 비율 분석</h3><div class='metrics'>"+Object.entries(labels).map(([k,label])=>"<div class='metric'>"+label+"<div class='track'><div class='fill' style='width:"+Math.round(res.m[k]*100)+"%'></div></div></div>").join("")+"</div><p style='display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px'><button class='btn' id='shareBtn' type='button'>📋 결과 공유 복사</button><button class='btn ghost' id='retryBtn' type='button'>🔄 다른 사진으로 하기</button></p><p><small style='color:#8a7f99'>재미로 즐기는 테스트예요. 사진은 서버로 전송되지 않았습니다.</small></p>";
+ $("result").style.display="block";
+ $("shareBtn").onclick=share;
+ $("retryBtn").onclick=reset;
+ setTimeout(()=>$("result").scrollIntoView({behavior:"smooth"}),350);
+}
 async function share(){try{if(navigator.share){await navigator.share({title:"동물상 테스트",text:lastText,url:"https://surfharu.github.io/tools/animal-face-test.html"});return}throw 0}catch(e){try{await navigator.clipboard.writeText(lastText);toast("✅ 결과가 복사됐어요! 메신저에 붙여넣어 보세요")}catch(_){toast(lastText)}}}
-function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3200)}
-const drop=$("drop"),file=$("file");let objUrl="";
-drop.onclick=()=>file.click();drop.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();file.click()}};
+function showError(title,body){const e=$("error");e.innerHTML="<b>"+title+"</b><br>"+body;e.style.display="block";$("status").textContent=""}
+async function startWithBlob(blob){
+ if(busy)return;busy=true;
+ $("error").style.display="none";$("result").style.display="none";
+ $("drop").style.display="none";$("stage").style.display="block";
+ $("spinner").style.display="block";$("photowrap").classList.add("scanning");
+ const ctx=$("overlay").getContext("2d");ctx.clearRect(0,0,$("overlay").width,$("overlay").height);
+ if(objUrl)URL.revokeObjectURL(objUrl);
+ objUrl=URL.createObjectURL(blob);
+ const img=$("photo");
+ try{
+  await new Promise((res,rej)=>{img.onload=res;img.onerror=rej;img.src=objUrl});
+  const res=await analyze(img);
+  $("spinner").style.display="none";$("photowrap").classList.remove("scanning");
+  if(!res){setStep(0);showError("😢 얼굴을 찾지 못했어요","얼굴이 정면으로 크게 나온 밝은 사진을 올려 주세요.<br>· 선글라스·마스크를 벗어 주세요<br>· 한 명만 나온 사진이 가장 정확해요<br>· 얼굴이 너무 작거나 옆모습이면 인식이 어려워요");return}
+  setStep(4,"✅ 분석 완료! 사진 위 점이 측정된 얼굴 랜드마크예요");
+  showResult(res);
+ }catch(err){
+  $("spinner").style.display="none";$("photowrap").classList.remove("scanning");setStep(0);
+  showError("⚠️ 분석 중 문제가 생겼어요","네트워크 상태를 확인하고 다시 시도해 주세요. 모델 파일을 불러오지 못하면 분석할 수 없어요. ("+(err&&err.message?err.message:err)+")");
+ }finally{busy=false}
+}
+function reset(){$("stage").style.display="none";$("result").style.display="none";$("drop").style.display="block";$("file").value="";window.scrollTo({top:0,behavior:"smooth"})}
+const drop=$("drop"),file=$("file");
+drop.onclick=()=>file.click();
+drop.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();file.click()}};
 ["dragover","dragenter"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add("over")}));
 ["dragleave","drop"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove("over")}));
-drop.addEventListener("drop",e=>{const f=e.dataTransfer.files[0];if(f)loadPhoto(f)});
-file.onchange=()=>{if(file.files[0])loadPhoto(file.files[0])};
-function loadPhoto(f){if(!f.type.startsWith("image/")){toast("이미지 파일만 올릴 수 있어요");return}if(objUrl)URL.revokeObjectURL(objUrl);objUrl=URL.createObjectURL(f);$("preview").src=objUrl;$("previewWrap").style.display="block";drop.style.display="none";toast("📸 사진 미리보기 완료! 서버로 전송되지 않아요")}
-$("removePhoto").onclick=()=>{if(objUrl)URL.revokeObjectURL(objUrl);objUrl="";$("preview").removeAttribute("src");file.value="";$("previewWrap").style.display="none";drop.style.display="block"};
-render();
+drop.addEventListener("drop",e=>{const f=e.dataTransfer.files[0];if(f)handleFile(f)});
+file.onchange=()=>{if(file.files[0])handleFile(file.files[0])};
+function handleFile(f){if(!f.type.startsWith("image/")){toast("이미지 파일만 올릴 수 있어요");return}startWithBlob(f)}
+$("again").onclick=reset;
+$("sample").onclick=async()=>{
+ const b=$("sample");b.disabled=true;b.textContent="샘플 사진 불러오는 중…";
+ try{const r=await fetch("https://randomuser.me/api/portraits/women/44.jpg");if(!r.ok)throw new Error(r.status);startWithBlob(await r.blob())}
+ catch(e){toast("샘플 사진을 불러오지 못했어요. 직접 사진을 올려 주세요")}
+ finally{b.disabled=false;b.textContent="🐰 샘플 사진으로 체험해보기"}
+};
 </script>
 </body>
 </html>
