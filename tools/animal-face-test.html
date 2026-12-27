@@ -186,7 +186,7 @@ function handleFile(f){if(!f.type.startsWith("image/")){toast("이미지 파일�
 $("again").onclick=reset;
 $("sample").onclick=async()=>{
  const b=$("sample");b.disabled=true;b.textContent="샘플 사진 불러오는 중…";
- try{const r=await fetch("https://randomuser.me/api/portraits/women/44.jpg");if(!r.ok)throw new Error(r.status);startWithBlob(await r.blob())}
+ try{const urls=["https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&cs=tinysrgb&w=640","https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/President_Barack_Obama.jpg/500px-President_Barack_Obama.jpg"];let done=false;for(const u of urls){try{const r=await fetch(u);if(r.ok){startWithBlob(await r.blob());done=true;break}}catch(_){}}if(!done)throw new Error("sample")}
  catch(e){toast("샘플 사진을 불러오지 못했어요. 직접 사진을 올려 주세요")}
  finally{b.disabled=false;b.textContent="🐰 샘플 사진으로 체험해보기"}
 };
