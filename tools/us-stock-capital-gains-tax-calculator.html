@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>미국주식 양도세 계산기 - 250만원 공제·22% 세금 바로 계산</title>
+<meta name="description" content="미국주식 양도세 계산기: 올해 실현한 이익과 손실을 넣으면 기본공제 250만원을 빼고 양도소득세 20%+지방소득세 2%, 합계 22% 기준으로 낼 세금을 바로 계산합니다. 손익통산과 5월 신고 일정 포함.">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7494909557646229" crossorigin="anonymous"></script>
+<link rel="canonical" href="https://surfharu.github.io/tools/us-stock-capital-gains-tax-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="미국주식 양도세 계산기 - 250만원 공제·22% 세금 바로 계산">
+<meta property="og:description" content="올해 미국주식 실현 이익·손실을 넣으면 250만원 기본공제 후 22% 양도세를 바로 계산해요.">
+<meta property="og:url" content="https://surfharu.github.io/tools/us-stock-capital-gains-tax-calculator.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"미국주식 양도세 계산기","description":"미국주식 등 해외주식 실현손익에 기본공제 250만원과 세율 22%를 적용해 양도소득세를 계산하는 무료 계산기","url":"https://surfharu.github.io/tools/us-stock-capital-gains-tax-calculator.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"미국주식 양도세는 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"한 해(1월 1일~12월 31일) 동안 판 해외주식의 이익과 손실을 모두 합쳐 순손익을 구하고, 기본공제 250만원을 뺀 금액에 양도소득세 20%와 지방소득세 2%를 더한 22%를 곱합니다."}},{"@type":"Question","name":"미국주식 양도세 250만원 공제는 계좌마다 받나요?","acceptedAnswer":{"@type":"Answer","text":"아닙니다. 기본공제 250만원은 증권사·계좌 수와 관계없이 1인당 연 1회이며, 과세 대상 국내주식과 해외주식을 합쳐 한 번만 적용됩니다. 쓰지 못한 공제는 다음 해로 넘어가지 않습니다."}},{"@type":"Question","name":"미국주식 손실도 이익과 합칠 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"같은 해에 판 해외주식의 손실은 이익과 통산할 수 있습니다. 다만 손실이 이익보다 커도 남은 손실은 다음 해로 이월되지 않으므로, 연말에 손실 종목을 확정해 이익을 줄이는 전략이 쓰입니다."}},{"@type":"Question","name":"미국주식 양도세는 언제 신고하나요?","acceptedAnswer":{"@type":"Answer","text":"2026년에 판 해외주식은 2027년 5월 1일부터 5월 31일까지 홈택스·손택스로 확정신고하고 납부합니다. 순이익이 250만원 이하라 낼 세금이 없어도, 판 주식이 있으면 신고 대상인지 확인해야 합니다."}}]}</script>
+<style>
+body{font-family:-apple-system,'Malgun Gothic',sans-serif;max-width:680px;margin:0 auto;padding:24px 16px;line-height:1.65;color:#222}
+h1{font-size:25px;line-height:1.35}h2{font-size:19px;margin-top:34px}
+label{display:block;margin:14px 0 5px;font-weight:600;font-size:15px}
+input{width:100%;padding:11px;font-size:16px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}@media(max-width:520px){.grid{grid-template-columns:1fr}}
+button{width:100%;padding:14px;margin-top:22px;font-size:17px;background:#2563eb;color:#fff;border:0;border-radius:8px;cursor:pointer}
+table{width:100%;border-collapse:collapse;margin-top:16px;font-size:15px}td,th{padding:9px 8px;border-bottom:1px solid #eee;text-align:left}
+td:last-child,th:last-child{text-align:right;font-weight:600}
+.total{font-size:21px;color:#2563eb}
+.note{font-size:13px;color:#777;margin-top:16px}
+.box{background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:14px 18px;margin:18px 0}
+a{color:#2563eb}
+</style>
+</head>
+<body>
+<h1>미국주식 양도세 계산기 <span style="font-size:16px;color:#666">250만원 공제 · 22%</span></h1>
+<p>미국주식은 팔아서 남긴 이익에 세금이 붙어요. 한 해 이익과 손실을 모두 합친 뒤 <b>기본공제 250만원</b>을 빼고, 남은 금액에 <b>22%</b>(양도소득세 20% + 지방소득세 2%)를 곱하면 낼 세금이 나옵니다. 아래 예시 숫자를 내 실현손익으로 바꿔보세요.</p>
+
+<div class="grid">
+<div><label>올해 실현 이익 합계 (만원)</label><input id="gain" type="number" value="1000" inputmode="numeric"></div>
+<div><label>올해 실현 손실 합계 (만원, 양수로 입력)</label><input id="loss" type="number" value="200" inputmode="numeric"></div>
+<div><label>매매 수수료 등 필요경비 (만원)</label><input id="fee" type="number" value="0" inputmode="numeric"></div>
+<div><label>기본공제 사용 가능액 (만원)</label><input id="deduct" type="number" value="250" inputmode="numeric"></div>
+</div>
+<button onclick="calc()">미국주식 양도세 계산하기</button>
+<div id="result"></div>
+
+<div class="box"><b>연말 전에 확인할 것</b><br>
+· 손실 종목이 있으면 올해 안에 팔아 이익과 통산하면 세금이 줄어요 (손실은 다음 해로 이월 안 됨)<br>
+· 순이익이 250만원 근처라면, 공제 한도만큼만 이익을 확정하는 것도 방법<br>
+· 연말 매도는 체결일이 아니라 <b>결제일</b> 기준이라 증권사의 올해 최종 매매일을 꼭 확인하세요</div>
+
+<h2>순이익별 미국주식 양도세</h2>
+<table>
+<tr><th>연간 순이익</th><th>과세표준 (250만원 공제 후)</th><th>세금 합계 (22%)</th></tr>
+<tr><td>250만원</td><td>0원</td><td>0원</td></tr>
+<tr><td>500만원</td><td>250만원</td><td>55만원</td></tr>
+<tr><td>1,000만원</td><td>750만원</td><td>165만원</td></tr>
+<tr><td>3,000만원</td><td>2,750만원</td><td>605만원</td></tr>
+<tr><td>5,000만원</td><td>4,750만원</td><td>1,045만원</td></tr>
+<tr><td>1억원</td><td>9,750만원</td><td>2,145만원</td></tr>
+</table>
+<p class="note">기본공제 250만원은 국내 과세 대상 주식과 해외주식을 합쳐 1인당 연 1회입니다. 국내주식을 팔아 공제를 이미 썼다면 위 입력칸의 기본공제 사용 가능액을 줄여서 계산하세요. 환율 변동분도 양도차익에 포함되며, 실제 신고 금액은 증권사가 원화로 계산한 실현손익 자료를 기준으로 합니다.</p>
+
+<h2>자주 묻는 질문</h2>
+<h3>미국주식 양도세는 어떻게 계산하나요?</h3>
+<p>1월 1일부터 12월 31일까지 판 해외주식의 이익과 손실을 모두 합쳐 순손익을 구하고, 기본공제 250만원을 뺀 금액에 22%를 곱합니다. 보유 기간이 길어도 세율은 같아요. 배당금은 양도세가 아니라 배당소득으로 따로 과세됩니다.</p>
+<h3>250만원 공제는 계좌마다 받나요?</h3>
+<p>아니에요. 증권사를 여러 곳 써도, 계좌가 여러 개여도 1인당 연 250만원 한 번입니다. 과세 대상 국내주식(대주주·비상장 등)과 해외주식을 합쳐 적용되고, 쓰지 못한 공제는 다음 해로 넘어가지 않아요.</p>
+<h3>손실 종목은 어떻게 활용하나요?</h3>
+<p>같은 해에 판 손실은 이익과 통산됩니다. 예를 들어 이익 1,000만원, 손실 200만원이면 순이익 800만원에서 공제를 빼 세금을 냅니다. 다만 순손실이 나도 다음 해 이익에서 빼주지 않으니, 손실 확정은 이익이 있는 해에 하는 게 유리해요. 팔았다가 바로 다시 사는 경우에도 손실 확정 자체는 인정되지만, 재매수 가격과 환율에 따라 실제 손익이 달라질 수 있습니다.</p>
+<h3>신고는 언제, 어디서 하나요?</h3>
+<p>2026년에 판 주식은 2027년 5월 1일부터 5월 31일까지 <a href="https://www.hometax.go.kr" rel="noopener">홈택스</a>나 손택스에서 확정신고하고 납부합니다. 증권사에서 주는 해외주식 양도소득금액 계산 보조자료를 받아 입력하면 수월해요. 낼 세금이 0원이어도 판 주식이 있으면 신고 대상인지 확인하세요.</p>
+<h3>국내 상장 해외 ETF도 같은가요?</h3>
+<p>다릅니다. 국내에 상장된 해외 ETF는 양도세가 아니라 매매차익에 배당소득세 15.4%가 원천징수되는 구조라 이 계산기와 맞지 않아요. 이 계산기는 미국 등 해외 거래소에 상장된 주식을 직접 판 경우 기준입니다.</p>
+
+<nav><h2>함께 보면 좋은 계산기</h2>
+<p><a href="year-end-tax-refund-calculator.html">연말정산 환급금 계산기</a> · <a href="salary-calculator.html">연봉 실수령액 계산기</a> · <a href="compound-interest-calculator.html">복리 계산기 (영어)</a> · <a href="stock-timing-game.html">주식 타이밍 게임</a> · <a href="index.html">무료 도구 전체 보기</a></p></nav>
+<p class="note">이 계산기는 일반적인 경우를 단순화한 참고용입니다. 중소기업 주식 특례, 감면·과세특례, 증여 후 양도 등 예외가 있을 수 있으니 실제 신고 전에는 홈택스 안내나 세무 전문가 확인을 권합니다.</p>
+
+<script>
+function v(id){var n=parseFloat(document.getElementById(id).value);return isNaN(n)?0:n*10000;}
+function won(n){return Math.round(n).toLocaleString('ko-KR')+'원';}
+function calc(){
+  var gain=v('gain'),loss=Math.abs(v('loss')),fee=Math.abs(v('fee'));
+  var deduct=Math.min(Math.max(0,v('deduct')),2500000);
+  var net=gain-loss-fee;
+  var base=Math.max(0,net-deduct);
+  var incomeTax=base*0.20, localTax=base*0.02, total=incomeTax+localTax;
+  var rows=[
+    ['실현 이익 합계',won(gain)],
+    ['실현 손실 합계','-'+won(loss)],
+    ['필요경비','-'+won(fee)],
+    ['연간 순손익',won(net)],
+    ['기본공제','-'+won(Math.min(deduct,Math.max(0,net)))],
+    ['과세표준',won(base)],
+    ['양도소득세 (20%)',won(incomeTax)],
+    ['지방소득세 (2%)',won(localTax)]
+  ];
+  var html='<table>'+rows.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>';}).join('');
+  html+='<tr><td class="total">낼 세금 합계 (22%)</td><td class="total">'+won(total)+'</td></tr></table>';
+  if(net>0&&base===0){
+    html+='<p class="note">순이익이 기본공제 안에 들어와 낼 세금이 없어요. 공제 여유는 '+won(deduct-net)+' 남았습니다. 다만 판 주식이 있으면 내년 5월 신고 대상인지 확인하세요.</p>';
+  }else if(base>0){
+    html+='<p class="note">올해 안에 손실 '+won(Math.min(base,net))+'를 추가로 확정하면 세금이 최대 '+won(Math.min(base,net)*0.22)+'까지 줄어요. 반대로 이익을 더 확정하면 확정액의 22%가 세금으로 붙습니다.</p>';
+  }else if(net<0){
+    html+='<p class="note">올해는 순손실이라 낼 세금이 없습니다. 남은 손실 '+won(-net)+'은 다음 해로 이월되지 않으니, 이익이 있는 해에 손실 확정을 맞추는 게 유리해요.</p>';
+  }
+  document.getElementById('result').innerHTML=html;
+}
+calc();
+</script>
+</body>
+</html>
