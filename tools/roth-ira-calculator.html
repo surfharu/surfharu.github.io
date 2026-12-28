@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roth IRA Calculator — How Much Will My Roth IRA Be Worth at Retirement?</title>
+<meta name="description" content="Free Roth IRA calculator: how much will your Roth IRA be worth at retirement? Enter age, balance, yearly contribution (2026 limit $7,500, $8,600 at 50+) and return to project tax-free growth.">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7494909557646229" crossorigin="anonymous"></script>
+<link rel="canonical" href="https://surfharu.github.io/tools/roth-ira-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Roth IRA Calculator — How Much Will My Roth IRA Be Worth at Retirement?">
+<meta property="og:description" content="Project your Roth IRA balance from age, current balance, yearly contribution and return — with the 2026 contribution limit and what starting earlier is worth.">
+<meta property="og:url" content="https://surfharu.github.io/tools/roth-ira-calculator.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Roth IRA Calculator","description":"Calculate how much your Roth IRA will be worth at retirement from your age, current balance, yearly contribution and expected return, using the 2026 contribution limit.","url":"https://surfharu.github.io/tools/roth-ira-calculator.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much will my Roth IRA be worth at retirement?","acceptedAnswer":{"@type":"Answer","text":"Example: age 30, $10,000 already in the Roth IRA, contributing the 2026 maximum of $7,500 a year until 65 at a 7% average annual return, the balance projects to about $1,240,721. You would have put in $262,500 of contributions, so roughly $968,000 of the total is tax-free growth. Starting the same plan at 40 instead of 30 projects to about $563,549. Use the calculator above with your own numbers."}},{"@type":"Question","name":"What is the Roth IRA contribution limit for 2026?","acceptedAnswer":{"@type":"Answer","text":"For 2026 you can contribute up to $7,500 across all your traditional and Roth IRAs combined, or $8,600 if you are 50 or older (the catch-up is $1,100 in 2026), and never more than your earned income. Direct Roth contributions phase out at modified AGI of $153,000-$168,000 for single filers and $242,000-$252,000 for married couples filing jointly in 2026. Contributions for 2026 can be made until April 15, 2027."}},{"@type":"Question","name":"How much should I contribute to my Roth IRA each month?","acceptedAnswer":{"@type":"Answer","text":"Maxing out the 2026 limit takes $625 a month ($7,500 a year), or about $717 a month at 50 or older. In the example above (age 30, $10,000 saved, 7% return to 65), $250 a month projects to about $565,325, $500 a month to about $1,053,111, and reaching $1,000,000 takes roughly $491 a month."}},{"@type":"Question","name":"Is a Roth IRA better than a 401(k)?","acceptedAnswer":{"@type":"Answer","text":"They do different jobs. Contribute to a 401(k) first up to the full employer match, since that is an immediate 50-100% return. A Roth IRA then adds tax-free withdrawals in retirement, no required minimum distributions for the owner, and access to your contributions. Many savers use both: 401(k) for the match and higher limits, Roth IRA for tax-free growth."}}]}</script>
+<style>
+body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:680px;margin:0 auto;padding:24px 16px;line-height:1.6;color:#222}
+h1{font-size:25px;line-height:1.3}h2{margin-top:32px}label{display:block;margin:14px 0 6px;font-weight:600}
+input,select{width:100%;padding:12px;font-size:16px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box;background:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}@media(max-width:520px){.grid{grid-template-columns:1fr}}
+button{width:100%;padding:14px;margin-top:20px;font-size:17px;background:#2563eb;color:#fff;border:0;border-radius:8px;cursor:pointer}
+table{width:100%;border-collapse:collapse;margin-top:16px}th,td{padding:10px 8px;border-bottom:1px solid #eee;text-align:right}
+th:first-child,td:first-child{text-align:left}.big{font-size:21px;font-weight:700;color:#2563eb}
+.note{font-size:13px;color:#666;margin-top:16px}.answer{background:#eff6ff;border-radius:12px;padding:14px 16px}
+</style>
+</head>
+<body>
+<h1>Roth IRA Calculator: How Much Will It Be Worth?</h1>
+<p class="answer"><b>Short answer:</b> at <b>30</b> with <b>$10,000</b> already in a Roth IRA, contributing the 2026 maximum of <b>$7,500 a year</b> until <b>65</b> at a <b>7%</b> average return, your Roth IRA projects to about <b>$1,240,721</b> — of which roughly <b>$968,000</b> is growth you can withdraw <b>tax-free</b> in retirement. Start the same plan at 40 and it projects to about <b>$563,549</b>. Enter your own age, balance and contribution below.</p>
+
+<div class="grid">
+<div><label for="age">Your current age</label><input id="age" type="number" value="30" min="16" max="90"></div>
+<div><label for="retire">Retirement age</label><input id="retire" type="number" value="65" min="30" max="100"></div>
+<div><label for="balance">Current Roth IRA balance ($)</label><input id="balance" type="number" value="10000" min="0" inputmode="decimal"></div>
+<div><label for="contrib">Yearly contribution ($)</label><input id="contrib" type="number" value="7500" min="0" inputmode="decimal"></div>
+<div><label for="ret">Expected average annual return (%)</label><input id="ret" type="number" value="7" min="0" max="20" step="0.1" inputmode="decimal"></div>
+<div><label for="goal">Savings goal ($) — optional</label><input id="goal" type="number" value="1000000" min="0" inputmode="decimal"></div>
+</div>
+<button onclick="calc()">Calculate my Roth IRA</button>
+<div id="result"></div>
+
+<h2>2026 Roth IRA contribution limit: $7,500 ($8,600 at 50+)</h2>
+<p>For 2026 the IRS limit is <b>$7,500</b> across all your traditional and Roth IRAs combined — not per account — rising to <b>$8,600</b> if you are 50 or older, thanks to a $1,100 catch-up. You also cannot contribute more than your earned income for the year. Direct Roth contributions phase out at modified AGI of <b>$153,000–$168,000</b> for single filers and <b>$242,000–$252,000</b> for married couples filing jointly. You have until <b>April 15, 2027</b> to make a contribution for 2026 — designate the year when you deposit in January–April. Maxing out takes <b>$625 a month</b> under 50, about $717 a month at 50+.</p>
+<p>The calculator warns you if your yearly contribution is above the 2026 limit for your age, but it assumes the limit stays flat. In practice the IRS raises it with inflation, so a maxed-out Roth IRA usually ends up larger than a flat-limit projection.</p>
+
+<h2>What your monthly contribution gets you (age 30, $10,000 saved, 7% return, to 65)</h2>
+<table>
+<tr><th>You contribute</th><th>Per year</th><th>Projected at 65</th></tr>
+<tr><td>$250/month</td><td>$3,000</td><td>$565,325</td></tr>
+<tr><td>$417/month</td><td>$5,000</td><td>$865,501</td></tr>
+<tr><td>$500/month</td><td>$6,000</td><td>$1,015,589</td></tr>
+<tr><td>$625/month (2026 max)</td><td>$7,500</td><td>$1,240,721</td></tr>
+</table>
+<p>Starting age matters as much as the amount. Maxing out from 25 (with nothing saved yet) projects to about $1,640,508 at 65; the same $7,500 a year starting at 40, even with $10,000 already saved, reaches about $563,549. A decade of delay costs more than the contributions you skipped, because the early dollars compound longest.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>How much should I contribute to my Roth IRA each month?</h3>
+<p>As much as you can up to the limit, after capturing any employer 401(k) match. $625 a month maxes out the 2026 limit under 50. In the example above, reaching $1,000,000 by 65 takes roughly $491 a month from age 30 with $10,000 saved at 7% — the calculator works out the monthly amount for your own goal. For a goal-based view across all accounts, see the <a href="retirement-savings-calculator.html">retirement savings calculator</a>.</p>
+<h3>Roth IRA or 401(k) first?</h3>
+<p>401(k) up to the full employer match first — that match is an immediate 50–100% return. Then a Roth IRA for tax-free withdrawals and flexibility, then back to the 401(k) if you can save more. See what the match is worth in the <a href="401k-calculator.html">401(k) calculator</a>.</p>
+<h3>When can I withdraw from a Roth IRA tax-free?</h3>
+<p>Your contributions (not earnings) can come out any time without tax or penalty. Earnings are tax-free once you are 59½ and the account has been open at least five years. Withdrawals before that can trigger tax and a 10% penalty on the earnings portion, with some exceptions. Unlike a traditional IRA or 401(k), a Roth IRA has no required minimum distributions for the original owner.</p>
+<h3>What return should I assume?</h3>
+<p>Try 5% as a cautious case and 7% as an optimistic one; returns arrive unevenly and are never guaranteed, and your result depends on fund choices and fees. For pure growth maths, see the <a href="compound-interest-calculator.html">compound interest calculator</a>.</p>
+
+<p class="note">Assumptions: contributions at the end of each month, a constant average annual return compounded monthly, the 2026 limit held flat, and no taxes, fees or withdrawals. 2026 limits and phase-out ranges are the IRS figures for tax year 2026; check current IRS guidance before contributing, especially near the income phase-out. Results are estimates for general information only, not personal financial or tax advice.</p>
+
+<nav><h2>Related money tools</h2><p><a href="401k-calculator.html">401(k) Calculator — how much will it be worth, with employer match?</a> · <a href="retirement-savings-calculator.html">Retirement Calculator — how much to save per month?</a> · <a href="compound-interest-calculator.html">Compound Interest Calculator — how much will your money grow?</a> · <a href="debt-payoff-calculator.html">Debt Payoff Calculator — snowball vs avalanche</a> · <a href="how-much-house-can-i-afford-calculator.html">How Much House Can I Afford Calculator</a> · <a href="index.html">All free tools</a></p>
+<h2>More free tools</h2><p><a href="credit-card-payoff-calculator.html">Credit Card Payoff Calculator</a> · <a href="mortgage-extra-payment-calculator.html">Mortgage Extra Payment Calculator</a> · <a href="unit-converter.html">Unit Converter</a> · <a href="password-generator.html">Password Generator</a> · <a href="timezone-converter.html">Time Zone Converter</a> · <a href="qr-code-generator.html">QR Code Generator</a> · <a href="json-formatter.html">JSON Formatter</a> · <a href="age-calculator.html">Age Calculator</a> · <a href="salary-calculator.html">연봉 실수령액 계산기</a></p></nav>
+
+<script>
+function money(n){return '$'+Math.round(n).toLocaleString('en-US');}
+function fv(pv,pmt,annual,years){
+  var r=annual/12,n=Math.round(years*12);
+  if(n<=0)return pv;
+  if(r===0)return pv+pmt*n;
+  var f=Math.pow(1+r,n);
+  return pv*f+pmt*((f-1)/r);
+}
+function calc(){
+  function v(id){return parseFloat(document.getElementById(id).value)||0;}
+  var age=v('age'),retire=v('retire'),balance=v('balance'),contrib=v('contrib');
+  var annual=v('ret')/100,goal=v('goal');
+  var out=document.getElementById('result');
+  var years=retire-age;
+  if(years<=0){out.innerHTML='<p>Retirement age needs to be higher than your current age.</p>';return;}
+  var projected=fv(balance,contrib/12,annual,years);
+  var paidIn=balance+contrib*years;
+  var limit=age>=50?8600:7500;
+  var html='<p class="big">Projected Roth IRA at '+retire+': '+money(projected)+'</p>';
+  html+='<p>Contributing <b>'+money(contrib)+' a year</b> ('+money(contrib/12)+' a month) on top of <b>'+money(balance)+'</b> today, for <b>'+years+' years</b> at a <b>'+(annual*100).toFixed(1)+'%</b> average return.</p>';
+  html+='<table><tr><th>Breakdown</th><th>Amount</th></tr>';
+  html+='<tr><td>Projected balance at '+retire+'</td><td>'+money(projected)+'</td></tr>';
+  html+='<tr><td>Total you put in (balance + contributions)</td><td>'+money(paidIn)+'</td></tr>';
+  html+='<tr><td>Tax-free growth</td><td>'+money(projected-paidIn)+'</td></tr>';
+  html+='<tr><td>Current balance only, no new contributions</td><td>'+money(fv(balance,0,annual,years))+'</td></tr>';
+  html+='</table>';
+  if(contrib>limit){
+    html+='<p>Note: '+money(contrib)+' a year is above the 2026 IRA limit of <b>'+money(limit)+'</b> for your age — excess contributions can draw a 6% excise tax for each year they stay in the account.</p>';
+  }else if(contrib<limit){
+    html+='<p>You have <b>'+money(limit-contrib)+' a year</b> of unused 2026 contribution room (limit '+money(limit)+' at your age). Maxing out would project to about <b>'+money(fv(balance,limit/12,annual,years))+'</b>.</p>';
+  }else{
+    html+='<p>You are contributing the full 2026 maximum for your age ('+money(limit)+' a year).</p>';
+  }
+  if(goal>0){
+    var r=annual/12,n=Math.round(years*12),need;
+    if(r===0){need=(goal-balance)/n;}
+    else{var f=Math.pow(1+r,n);need=(goal-balance*f)/((f-1)/r);}
+    if(need<=0){html+='<p>Your current balance alone is on track to pass your '+money(goal)+' goal at this return.</p>';}
+    else{html+='<p>To reach <b>'+money(goal)+'</b> by '+retire+' you would need about <b>'+money(need)+' a month</b> ('+money(need*12)+' a year)'+(need*12>limit?' — above the 2026 IRA limit, so the rest would need a 401(k) or taxable account':'')+'.</p>';}
+  }
+  html+='<p>At a rough 4% first-year withdrawal, '+money(projected)+' corresponds to about <b>'+money(projected*0.04)+' a year</b> ('+money(projected*0.04/12)+' a month), tax-free if qualified — a rule of thumb, not a guarantee.</p>';
+  out.innerHTML=html;
+}
+calc();
+</script>
+</body>
+</html>
