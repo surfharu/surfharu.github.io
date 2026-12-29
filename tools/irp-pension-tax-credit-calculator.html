@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IRP 세액공제 계산기 - 연금저축 600만원·합산 900만원 환급액 계산</title>
+<meta name="description" content="IRP 세액공제 계산기: 총급여와 올해 연금저축·IRP 납입액을 넣으면 연금저축 600만원, 합산 900만원 한도와 공제율 15%/12%(지방세 포함 16.5%/13.2%)를 적용해 연말정산 환급액과 12월 31일 전 남은 한도를 바로 계산합니다.">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7494909557646229" crossorigin="anonymous"></script>
+<link rel="canonical" href="https://surfharu.github.io/tools/irp-pension-tax-credit-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="IRP 세액공제 계산기 - 연금저축·IRP 환급액 바로 계산">
+<meta property="og:description" content="총급여와 연금저축·IRP 납입액을 넣으면 600만원·900만원 한도 적용 후 세액공제 환급액을 바로 계산해요.">
+<meta property="og:url" content="https://surfharu.github.io/tools/irp-pension-tax-credit-calculator.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"IRP 세액공제 계산기","description":"연금저축 연 600만원, IRP 합산 연 900만원 한도와 총급여별 공제율 15%/12%를 적용해 연금계좌 세액공제 환급액을 계산하는 무료 계산기","url":"https://surfharu.github.io/tools/irp-pension-tax-credit-calculator.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"IRP 세액공제 한도는 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"연금저축계좌는 연 600만원까지, 연금저축과 IRP 등 퇴직연금계좌를 합쳐서는 연 900만원까지 세액공제 대상입니다. IRP에만 900만원을 넣어도 전액 공제 대상이 됩니다."}},{"@type":"Question","name":"연금저축·IRP 세액공제율은 몇 %인가요?","acceptedAnswer":{"@type":"Answer","text":"근로소득만 있으면 총급여 5,500만원 이하일 때 15%, 초과하면 12%입니다. 지방소득세까지 더하면 실질 공제율은 16.5%와 13.2%입니다. 다른 소득이 있으면 종합소득금액 4,500만원이 기준입니다."}},{"@type":"Question","name":"IRP 세액공제는 언제까지 납입해야 하나요?","acceptedAnswer":{"@type":"Answer","text":"해당 연도 12월 31일까지 연금계좌에 납입이 완료된 금액만 그해 귀속으로 공제됩니다. 12월 31일은 증권사·은행 이체 마감이 몰리니 하루 이틀 여유를 두고 입금하는 게 안전합니다."}},{"@type":"Question","name":"연금저축 600만원을 넘게 넣으면 어떻게 되나요?","acceptedAnswer":{"@type":"Answer","text":"연금저축계좌에 600만원을 초과해 넣은 금액은 그해 공제 대상에서 제외됩니다. 한도를 채우려면 연금저축 600만원에 IRP 300만원을 더하거나, IRP에만 900만원을 넣는 방식이 됩니다."}}]}</script>
+<style>
+body{font-family:-apple-system,'Malgun Gothic',sans-serif;max-width:680px;margin:0 auto;padding:24px 16px;line-height:1.65;color:#222}
+h1{font-size:25px;line-height:1.35}h2{font-size:19px;margin-top:34px}
+label{display:block;margin:14px 0 5px;font-weight:600;font-size:15px}
+input{width:100%;padding:11px;font-size:16px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}@media(max-width:520px){.grid{grid-template-columns:1fr}}
+button{width:100%;padding:14px;margin-top:22px;font-size:17px;background:#2563eb;color:#fff;border:0;border-radius:8px;cursor:pointer}
+table{width:100%;border-collapse:collapse;margin-top:16px;font-size:15px}td,th{padding:9px 8px;border-bottom:1px solid #eee;text-align:left}
+td:last-child,th:last-child{text-align:right;font-weight:600}
+.total{font-size:21px;color:#2563eb}
+.note{font-size:13px;color:#777;margin-top:16px}
+.box{background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:14px 18px;margin:18px 0}
+a{color:#2563eb}
+</style>
+</head>
+<body>
+<h1>IRP 세액공제 계산기 <span style="font-size:16px;color:#666">연금저축 600만원 · 합산 900만원</span></h1>
+<p>연금저축과 IRP에 넣은 돈은 연말정산에서 세금을 그대로 깎아줘요. 한도는 <b>연금저축 연 600만원</b>, IRP까지 합쳐 <b>연 900만원</b>이고, 공제율은 총급여 5,500만원 이하면 <b>15%</b>(지방세 포함 16.5%), 넘으면 <b>12%</b>(13.2%)입니다. 아래 숫자를 내 상황으로 바꿔보세요.</p>
+
+<div class="grid">
+<div><label>총급여 (만원, 근로소득만 있는 경우)</label><input id="salary" type="number" value="5000" inputmode="numeric"></div>
+<div><label>올해 연금저축 납입액 (만원)</label><input id="pension" type="number" value="600" inputmode="numeric"></div>
+<div><label>올해 IRP 납입액 (만원)</label><input id="irp" type="number" value="300" inputmode="numeric"></div>
+</div>
+<button onclick="calc()">IRP 세액공제 환급액 계산하기</button>
+<div id="result"></div>
+
+<div class="box"><b>12월 31일 전에 확인할 것</b><br>
+· 올해 공제는 <b>12월 31일까지 납입 완료</b>된 금액만 인정돼요. 마지막 날은 이체가 몰리니 여유 있게 입금하세요<br>
+· 연금저축은 600만원까지만 공제 대상이라, 더 넣을 거면 IRP로 채우는 게 유리해요<br>
+· 세액공제받은 돈을 연금 수령 전에 해지하면 기타소득세 16.5%가 붙을 수 있어요</div>
+
+<h2>납입액별 세액공제 환급액</h2>
+<table>
+<tr><th>공제 대상 납입액</th><th>총급여 5,500만원 이하 (16.5%)</th><th>총급여 5,500만원 초과 (13.2%)</th></tr>
+<tr><td>300만원</td><td>49만 5,000원</td><td>39만 6,000원</td></tr>
+<tr><td>600만원 (연금저축 한도)</td><td>99만원</td><td>79만 2,000원</td></tr>
+<tr><td>900만원 (합산 한도)</td><td>148만 5,000원</td><td>118만 8,000원</td></tr>
+</table>
+<p class="note">지방소득세 포함 기준입니다. 소득세만으로는 900만원 납입 시 15% 구간 135만원, 12% 구간 108만원이 공제됩니다. 공제액은 산출세액 범위 안에서만 적용되므로, 낼 세금이 적은 해에는 환급액이 위 금액보다 작을 수 있어요.</p>
+
+<h2>자주 묻는 질문</h2>
+<h3>IRP 세액공제 한도는 얼마인가요?</h3>
+<p>연금저축계좌는 연 600만원까지, 연금저축과 IRP 등 퇴직연금계좌를 합쳐서는 연 900만원까지입니다(소득세법 제59조의3). 그래서 한도를 꽉 채우는 조합은 연금저축 600만원 + IRP 300만원, 또는 IRP 단독 900만원이에요. DC형 퇴직연금에 본인이 추가로 넣은 금액도 퇴직연금계좌 납입액에 포함됩니다.</p>
+<h3>공제율 15%와 12%는 어떻게 갈리나요?</h3>
+<p>근로소득만 있으면 총급여 5,500만원 이하일 때 15%, 초과하면 12%예요. 사업소득이나 임대소득 등이 함께 있으면 총급여 대신 종합소득금액 4,500만원이 기준선이 됩니다. 지방소득세 10%를 더한 실질 공제율은 각각 16.5%, 13.2%입니다.</p>
+<h3>언제까지 넣어야 올해 공제를 받나요?</h3>
+<p>12월 31일까지 계좌에 돈이 들어가 있어야 합니다. 1월에 넣은 돈은 다음 해 귀속이라, 한도가 남았다면 연말 전에 채우는 게 이득이에요. 증권사·은행마다 이체 마감 시간이 다르니 31일 오후에 몰아서 처리하지 않는 게 안전합니다.</p>
+<h3>연금저축에 600만원 넘게 넣었어요</h3>
+<p>초과분은 그해 공제 대상에서 빠집니다. 다만 초과 납입액은 다음 해 이후에 공제 대상 납입액으로 전환 신청할 수 있는 경우가 있으니, 가입한 금융사에 확인해보세요. 앞으로는 연금저축 600만원까지만 넣고 나머지는 IRP로 돌리는 편이 낫습니다.</p>
+<h3>ISA 만기 자금을 연금계좌로 옮기면요?</h3>
+<p>ISA 만기 자금을 연금계좌로 전환하면 전환금액의 10%(최대 300만원)를 기존 900만원 한도와 별도로 추가 세액공제받을 수 있어요. ISA 만기가 다가왔다면 전환 기한(만기 후 60일 이내)을 놓치지 마세요.</p>
+<h3>중간에 해지하면 어떻게 되나요?</h3>
+<p>55세 이후 연금으로 받는 게 원칙이라, 세액공제받은 납입액과 운용수익을 연금 외로 인출하면 기타소득세 16.5%가 원천징수될 수 있습니다. 공제율이 13.2% 구간이었다면 해지 세금이 공제받은 금액보다 커질 수도 있으니, 오래 묶어둘 수 있는 돈으로 넣는 게 좋아요.</p>
+
+<nav><h2>함께 보면 좋은 계산기</h2>
+<p><a href="year-end-tax-refund-calculator.html">연말정산 환급금 계산기</a> · <a href="salary-calculator.html">연봉 실수령액 계산기</a> · <a href="us-stock-capital-gains-tax-calculator.html">미국주식 양도세 계산기</a> · <a href="retirement-savings-calculator.html">Retirement Calculator (영어)</a> · <a href="index.html">무료 도구 전체 보기</a></p></nav>
+<p class="note">이 계산기는 근로소득만 있는 일반적인 경우를 단순화한 참고용입니다. 종합소득이 있거나 ISA 전환·초과 납입 전환 등 예외가 있으면 실제 공제액이 달라질 수 있으니, 신고 전에는 국세청 안내나 세무 전문가 확인을 권합니다.</p>
+
+<script>
+function v(id){var n=parseFloat(document.getElementById(id).value);return isNaN(n)?0:Math.max(0,n)*10000;}
+function won(n){return Math.round(n).toLocaleString('ko-KR')+'원';}
+function calc(){
+  var salary=v('salary'),pension=v('pension'),irp=v('irp');
+  var pensionEligible=Math.min(pension,6000000);
+  var eligible=Math.min(pensionEligible+irp,9000000);
+  var rate=salary<=55000000?0.15:0.12;
+  var incomeCredit=eligible*rate, localCredit=incomeCredit*0.10, total=incomeCredit+localCredit;
+  var remaining=9000000-eligible;
+  var rows=[
+    ['연금저축 공제 대상 (600만원 한도)',won(pensionEligible)],
+    ['IRP 등 퇴직연금 납입액',won(irp)],
+    ['합산 공제 대상 (900만원 한도)',won(eligible)],
+    ['적용 공제율 (총급여 기준)',(rate*100)+'%'],
+    ['소득세 세액공제',won(incomeCredit)],
+    ['지방소득세 세액공제 (10%)',won(localCredit)]
+  ];
+  var html='<table>'+rows.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>';}).join('');
+  html+='<tr><td class="total">세액공제 합계 (환급 예상)</td><td class="total">'+won(total)+'</td></tr></table>';
+  if(remaining>0){
+    var where=pension<6000000?'연금저축(600만원까지)이나 IRP':'IRP';
+    html+='<p class="note">올해 한도가 '+won(remaining)+' 남았어요. 12월 31일 전에 '+where+'에 추가로 넣으면 세금이 최대 '+won(remaining*rate*1.1)+' 더 줄어듭니다.</p>';
+  }else{
+    html+='<p class="note">올해 한도 900만원을 다 채웠어요. 추가로 넣는 금액은 올해 공제 대상이 아니니, 내년 1월 이후 납입으로 돌리는 게 낫습니다.</p>';
+  }
+  if(pension>6000000){
+    html+='<p class="note">연금저축 납입액 중 600만원을 넘는 '+won(pension-6000000)+'은 올해 공제 대상에서 제외됐어요.</p>';
+  }
+  document.getElementById('result').innerHTML=html;
+}
+calc();
+</script>
+</body>
+</html>
