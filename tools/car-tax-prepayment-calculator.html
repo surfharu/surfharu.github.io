@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027 자동차세 연납 계산기 - 할인율 4.58% 공제액·납부액 계산</title>
+<meta name="description" content="2027 자동차세 연납 계산기: 연세액을 넣으면 1월 연납 공제액(약 4.58%)과 실제 납부액, 3월·6월·9월 연납과 비교해 바로 계산합니다. 신청 2027년 1월 16일~2월 1일.">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7494909557646229" crossorigin="anonymous"></script>
+<link rel="canonical" href="https://surfharu.github.io/tools/car-tax-prepayment-calculator.html">
+<meta property="og:type" content="website"><meta property="og:title" content="2027 자동차세 연납 계산기"><meta property="og:description" content="연세액 입력하면 연납 할인액과 납부액 바로 계산"><meta property="og:url" content="https://surfharu.github.io/tools/car-tax-prepayment-calculator.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"2027 자동차세 연납 계산기","url":"https://surfharu.github.io/tools/car-tax-prepayment-calculator.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"2027 자동차세 연납 신청 기간은 언제인가요?","acceptedAnswer":{"@type":"Answer","text":"2027년 1월 16일부터 1월 31일까지이며, 31일이 일요일이라 기한 특례로 2월 1일까지 신청·납부할 수 있습니다. 실제 기한은 관할 지자체 공고와 위택스·이택스 화면이 최종 기준입니다."}},{"@type":"Question","name":"자동차세 연납 할인율은 몇 %인가요?","acceptedAnswer":{"@type":"Answer","text":"공제 이자율 연 5%를 2월 1일부터 12월 31일까지 334일분에 적용해 실효 할인율은 약 4.58%입니다."}},{"@type":"Question","name":"자동차세 연납은 어디서 신청하나요?","acceptedAnswer":{"@type":"Answer","text":"서울 외 지역은 위택스·스마트위택스, 서울 등록 차량은 서울시 이택스·STAX에서 신청합니다. 신청만 하고 납부하지 않으면 효력이 없습니다."}}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0;background:linear-gradient(160deg,#eef6ff,#fff);color:#14213d}main{max-width:760px;margin:auto;padding:28px 18px}h1{font-size:32px}.card{background:#fff;border-radius:18px;padding:22px;box-shadow:0 8px 30px #0001}label{font-weight:700}input{width:100%;box-sizing:border-box;font-size:22px;padding:14px;margin:10px 0;border:2px solid #cbd5e1;border-radius:12px}.big{font-size:30px;font-weight:800;color:#00796b}table{width:100%;border-collapse:collapse;background:#fff}th{background:#008080;color:#fff;padding:12px}td{padding:12px;border-bottom:1px solid #eee;text-align:center}tr:nth-child(even) td{background:#f0fdfa}a{color:#00695c}</style></head>
+<body><main><h1>2027 자동차세 연납 계산기</h1><p>1월에 한 번에 내면 약 <b>4.58%</b> 할인돼요. 연세액만 넣으면 공제액과 납부액이 바로 나와요.</p>
+<div class="card"><label>자동차세 연세액 (원)</label><input id="tax" type="number" value="520000" min="0" step="1000">
+<p>공제액 <span class="big" id="disc"></span></p><p>실제 납부액 <span class="big" id="pay"></span></p><p id="note"></p></div>
+<h2>언제 연납하느냐에 따라 달라요</h2><table><tr><th>신청 시기</th><th>공제율(대략)</th><th>공제액</th><th>납부액</th></tr><tbody id="rows"></tbody></table>
+<h2>신청은 이렇게 해요</h2><p><b>2027년 1월 16일~2월 1일</b> 신청·납부. 서울 외 지역은 <a href="https://www.wetax.go.kr">위택스</a>, 서울 등록 차량은 <a href="https://etax.seoul.go.kr">서울시 이택스</a>에서 해요. 신청만 하고 안 내면 효력이 없고, 자동이체도 안 돼요.</p>
+<p>공제 이자율 연 5%를 2/1~12/31 334일분에 적용한 값이라 실효 할인율이 약 4.58%예요. 실제 공제액·기한은 신청 화면과 관할 지자체 공고가 최종 기준이에요.</p>
+<h2>자주 묻는 질문</h2><h3>연세액 52만원이면 얼마 아껴요?</h3><p>약 23,792원 공제돼서 약 496,208원 내요.</p><h3>차를 중간에 팔면요?</h3><p>소유 기간만큼 정산해 돌려받을 수 있어요. 관할 지자체에 확인하세요.</p>
+<p><a href="salary-calculator.html">연봉 실수령액 계산기</a> · <a href="year-end-tax-refund-calculator.html">연말정산 환급금 계산기</a> · <a href="index.html">도구 목록</a></p>
+</main><script>
+const f=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+function calc(){let t=+document.getElementById('tax').value||0;let rate=0.05*334/365;let d=t*rate;
+document.getElementById('disc').textContent=f(d);document.getElementById('pay').textContent=f(t-d);
+document.getElementById('note').textContent='실효 할인율 약 '+(rate*100).toFixed(2)+'% 적용';
+let periods=[['1월 (1/16~2/1)',334],['3월',275],['6월',184],['9월',92]];
+document.getElementById('rows').innerHTML=periods.map(p=>{let r=0.05*p[1]/365;return `<tr><td>${p[0]}</td><td>${(r*100).toFixed(2)}%</td><td>${f(t*r)}</td><td>${f(t-t*r)}</td></tr>`}).join('');}
+document.getElementById('tax').addEventListener('input',calc);calc();
+</script></body></html>
