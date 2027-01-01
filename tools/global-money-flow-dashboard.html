@@ -66,6 +66,15 @@ h2{letter-spacing:-.3px}
 
 .bigmap{background:linear-gradient(180deg,#0a2c52,#061c36);border:1px solid #1f4d7a;border-radius:22px;padding:12px;margin:16px 0;box-shadow:0 14px 34px rgba(0,0,0,.35)}
 .bigmap svg{width:100%;height:auto;display:block}
+
+@media(max-width:640px){
+.wrap{padding:10px 10px 20px}h1{font-size:21px;margin:2px 0 4px}.sub{display:none}
+.bigmap{padding:6px;margin:8px 0}.gauge{padding:10px;margin-bottom:10px}.score{font-size:38px;display:inline-block}.label{display:inline-block;font-size:15px;margin-left:8px}
+.bar{margin:10px 4px 4px}.scale{font-size:11px}.note{font-size:11px}
+.grid{gap:8px;margin:10px 0}.card{padding:10px}.val{font-size:17px}.card h3{font-size:12px;margin-bottom:2px}.chg{font-size:12px}
+h2{font-size:16px;margin:16px 0 8px}.row{padding:8px 10px}
+details{background:#0c2340;border:1px solid #1a4066;border-radius:14px;padding:12px;margin:10px 0}summary{font-weight:800;cursor:pointer}
+}
 </style>
 </head>
 <body>
@@ -119,7 +128,7 @@ h2{letter-spacing:-.3px}
 <h2>돈이 어디로 흐르는지, 한눈에</h2>
 <div class="flow" id="flow"></div>
 
-<h2>이 지표들을 어떻게 읽을까요?</h2>
+<details><summary>이 지표들을 어떻게 읽을까요?</summary>
 <table>
 <tr><th>지표</th><th>오르면</th><th>내리면</th></tr>
 <tr><td>비트코인</td><td>위험 선호 강함, 유동성 풍부</td><td>위험 회피, 현금 선호</td></tr>
@@ -128,10 +137,10 @@ h2{letter-spacing:-.3px}
 <tr><td>달러 인덱스 방향(유로·엔)</td><td>달러 강세 = 전세계 유동성 긴축</td><td>달러 약세 = 신흥국·위험자산 우호적</td></tr>
 </table>
 
-<h2>자주 묻는 질문</h2>
+</details><details><summary>자주 묻는 질문</summary>
 <p><b>위험 선호 점수는 어떻게 계산하나요?</b><br>비트코인 24시간 등락, 금 가격 수준, 달러/원 환율 수준을 합산한 간이 지표입니다. 투자 판단의 참고용이며 확정 신호가 아닙니다.</p>
 <p><b>데이터는 실시간인가요?</b><br>비트코인·이더리움은 CoinGecko, 금·은은 Gold API, 환율은 ExchangeRate-API의 공개 데이터를 불러옵니다. 지연이 있을 수 있습니다.</p>
-<p class="foot">정보 제공 목적의 페이지이며 투자 권유가 아닙니다. 투자 판단과 책임은 본인에게 있습니다.<br>
+</details><p class="foot">정보 제공 목적의 페이지이며 투자 권유가 아닙니다. 투자 판단과 책임은 본인에게 있습니다.<br>
 관련 도구: <a href="us-stock-capital-gains-tax-calculator.html">미국주식 양도세 계산기</a> · <a href="irp-pension-tax-credit-calculator.html">IRP 세액공제 계산기</a> · <a href="index.html">도구 모음</a></p>
 </div>
 <script>
