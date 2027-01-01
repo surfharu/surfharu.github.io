@@ -125,4 +125,5 @@ layout: null
 <url><loc>https://surfharu.github.io/tools/social-security-break-even-calculator.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://surfharu.github.io/tools/car-tax-prepayment-calculator.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://surfharu.github.io/tools/required-minimum-distribution-calculator.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://surfharu.github.io/tools/global-money-flow-dashboard.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
 </urlset>
