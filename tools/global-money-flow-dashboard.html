@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>전세계 돈의 흐름 대시보드 — 지금 돈은 어디로 가고 있을까?</title>
+<meta name="description" content="비트코인·금·달러·환율 실시간 지표로 전세계 돈의 흐름과 위험 선호를 한눈에 판단하는 대시보드.">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7494909557646229" crossorigin="anonymous"></script>
+<link rel="canonical" href="https://surfharu.github.io/tools/global-money-flow-dashboard.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="전세계 돈의 흐름 대시보드">
+<meta property="og:description" content="지금 돈은 어디로 가고 있을까? 비트코인·금·달러·환율로 보는 위험 선호 게이지.">
+<meta property="og:url" content="https://surfharu.github.io/tools/global-money-flow-dashboard.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"전세계 돈의 흐름 대시보드","url":"https://surfharu.github.io/tools/global-money-flow-dashboard.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}</script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'Segoe UI','Malgun Gothic',sans-serif;background:#071426;color:#e8f1fb}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:34px;margin:6px 0 8px}.sub{color:#9fc0e0;margin-bottom:22px;line-height:1.6}
+.gauge{background:linear-gradient(135deg,#0d2a4d,#123a66);border:1px solid #1f4d7a;border-radius:20px;padding:26px;text-align:center;margin-bottom:20px}
+.score{font-size:72px;font-weight:800;line-height:1}.label{font-size:20px;font-weight:700;margin-top:8px}
+.bar{height:16px;border-radius:99px;background:linear-gradient(90deg,#2f7de1,#38b2a8,#f5c542,#e5533d);position:relative;margin:22px 6px 8px}
+.needle{position:absolute;top:-7px;width:6px;height:30px;background:#fff;border-radius:3px;box-shadow:0 0 10px #000;transition:left 1s}
+.scale{display:flex;justify-content:space-between;color:#9fc0e0;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:20px 0}
+.card{background:#0c2340;border:1px solid #1a4066;border-radius:16px;padding:18px}
+.card h3{margin:0 0 6px;font-size:15px;color:#9fc0e0}.val{font-size:28px;font-weight:800}
+.chg{font-weight:700;margin-top:4px}.up{color:#ff6b5e}.down{color:#4da3ff}.note{color:#8fb0d0;font-size:13px;line-height:1.55;margin-top:8px}
+h2{margin:34px 0 12px;font-size:23px}
+.flow{display:flex;flex-direction:column;gap:10px}
+.row{display:grid;grid-template-columns:120px 1fr 90px;align-items:center;gap:12px;background:#0c2340;border:1px solid #1a4066;border-radius:12px;padding:12px 16px}
+.track{height:12px;background:#122f52;border-radius:99px;overflow:hidden}.fill{height:100%;border-radius:99px;transition:width 1s}
+table{width:100%;border-collapse:collapse;background:#0c2340;border-radius:14px;overflow:hidden}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid #1a4066}th{color:#9fc0e0}
+a{color:#7db9f5}.foot{color:#7d9bbd;font-size:13px;line-height:1.7;margin-top:34px}
+.updated{color:#7d9bbd;font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>🌍 전세계 돈의 흐름 대시보드</h1>
+<p class="sub">지금 돈은 위험자산으로 가고 있을까요, 안전자산으로 숨고 있을까요? 비트코인·금·달러·환율 실시간 지표로 판단해봅니다.</p>
+<div class="gauge">
+<div class="score" id="score">–</div>
+<div class="label" id="scoreLabel">지표 불러오는 중…</div>
+<div class="bar"><div class="needle" id="needle" style="left:50%"></div></div>
+<div class="scale"><span>공포 · 안전자산 선호</span><span>중립</span><span>탐욕 · 위험자산 선호</span></div>
+<p class="note" id="scoreWhy"></p>
+</div>
+<div class="grid" id="cards"></div>
+<p class="updated" id="updated"></p>
+
+<h2>돈이 어디로 흐르는지, 한눈에</h2>
+<div class="flow" id="flow"></div>
+
+<h2>이 지표들을 어떻게 읽을까요?</h2>
+<table>
+<tr><th>지표</th><th>오르면</th><th>내리면</th></tr>
+<tr><td>비트코인</td><td>위험 선호 강함, 유동성 풍부</td><td>위험 회피, 현금 선호</td></tr>
+<tr><td>금</td><td>불안·인플레이션 헤지 수요</td><td>안정 국면, 주식 선호</td></tr>
+<tr><td>달러/원 환율</td><td>원화 약세, 외국인 자금 이탈 압력</td><td>원화 강세, 자금 유입 우호적</td></tr>
+<tr><td>달러 인덱스 방향(유로·엔)</td><td>달러 강세 = 전세계 유동성 긴축</td><td>달러 약세 = 신흥국·위험자산 우호적</td></tr>
+</table>
+
+<h2>자주 묻는 질문</h2>
+<p><b>위험 선호 점수는 어떻게 계산하나요?</b><br>비트코인 24시간 등락, 금 가격 수준, 달러/원 환율 수준을 합산한 간이 지표입니다. 투자 판단의 참고용이며 확정 신호가 아닙니다.</p>
+<p><b>데이터는 실시간인가요?</b><br>비트코인·이더리움은 CoinGecko, 금·은은 Gold API, 환율은 ExchangeRate-API의 공개 데이터를 불러옵니다. 지연이 있을 수 있습니다.</p>
+<p class="foot">정보 제공 목적의 페이지이며 투자 권유가 아닙니다. 투자 판단과 책임은 본인에게 있습니다.<br>
+관련 도구: <a href="us-stock-capital-gains-tax-calculator.html">미국주식 양도세 계산기</a> · <a href="irp-pension-tax-credit-calculator.html">IRP 세액공제 계산기</a> · <a href="index.html">도구 모음</a></p>
+</div>
+<script>
+const fmt=(n,d=0)=>n==null?'–':n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const chgHtml=c=>c==null?'':`<div class="chg ${c>=0?'up':'down'}">${c>=0?'▲':'▼'} ${Math.abs(c).toFixed(2)}% (24시간)</div>`;
+async function load(){
+  let btc=null,eth=null,btcChg=null,ethChg=null,gold=null,silver=null,fx=null;
+  try{const r=await(await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=usd&include_24hr_change=true')).json();
+    btc=r.bitcoin.usd;btcChg=r.bitcoin.usd_24h_change;eth=r.ethereum.usd;ethChg=r.ethereum.usd_24h_change;}catch(e){}
+  try{gold=(await(await fetch('https://api.gold-api.com/price/XAU')).json()).price;}catch(e){}
+  try{silver=(await(await fetch('https://api.gold-api.com/price/XAG')).json()).price;}catch(e){}
+  try{fx=(await(await fetch('https://open.er-api.com/v6/latest/USD')).json()).rates;}catch(e){}
+  const cards=[
+    ['₿ 비트코인','$'+fmt(btc),chgHtml(btcChg),'위험 선호의 온도계'],
+    ['Ξ 이더리움','$'+fmt(eth),chgHtml(ethChg),'알트코인 시장 심리'],
+    ['🥇 금 (온스)','$'+fmt(gold,0),'','안전자산·인플레이션 헤지'],
+    ['🥈 은 (온스)','$'+fmt(silver,2),'','산업 수요 + 안전자산'],
+    ['💵 달러/원',fx?fmt(fx.KRW,1)+'원':'–','','높을수록 원화 약세'],
+    ['💴 달러/엔',fx?fmt(fx.JPY,1)+'엔':'–','','엔 약세는 위험 선호 신호'],
+    ['💶 유로/달러',fx?'$'+fmt(1/fx.EUR,3):'–','','달러 강약 판단'],
+    ['🇨🇳 달러/위안',fx?fmt(fx.CNY,3)+'위안':'–','','중국 경기·무역 압력'],
+  ];
+  document.getElementById('cards').innerHTML=cards.map(c=>`<div class="card"><h3>${c[0]}</h3><div class="val">${c[1]}</div>${c[2]}<p class="note">${c[3]}</p></div>`).join('');
+  // risk score 0-100
+  let score=50,why=[];
+  if(btcChg!=null){const s=Math.max(-25,Math.min(25,btcChg*4));score+=s;why.push(`비트코인 24시간 ${btcChg>=0?'+':''}${btcChg.toFixed(1)}%`);}
+  if(fx&&fx.KRW){const s=fx.KRW>1450?-12:fx.KRW>1400?-7:fx.KRW>1350?-3:fx.KRW<1300?7:3;score+=s;why.push(`달러/원 ${fmt(fx.KRW,0)}원`);}
+  if(gold){const s=gold>3500?-8:gold>3000?-4:gold<2500?5:0;score+=s;why.push(`금 $${fmt(gold,0)}`);}
+  score=Math.max(2,Math.min(98,Math.round(score)));
+  document.getElementById('score').textContent=score;
+  document.getElementById('needle').style.left=`calc(${score}% - 3px)`;
+  document.getElementById('scoreLabel').textContent=score>=65?'탐욕 — 돈이 위험자산으로 흐르는 중':score>=55?'위험 선호 우세':score>45?'중립 — 방향을 재는 중':score>35?'위험 회피 우세':'공포 — 돈이 안전자산으로 숨는 중';
+  document.getElementById('scoreWhy').textContent='근거: '+why.join(' · ');
+  const flows=[
+    ['위험자산 (코인·주식)',score,'#e5533d'],
+    ['안전자산 (금·달러)',100-score,'#f5c542'],
+    ['현금·대기 자금',Math.max(10,60-Math.abs(score-50)*1.2),'#38b2a8'],
+  ];
+  document.getElementById('flow').innerHTML=flows.map(f=>`<div class="row"><b>${f[0]}</b><div class="track"><div class="fill" style="width:${f[1]}%;background:${f[2]}"></div></div><span>${Math.round(f[1])}%</span></div>`).join('');
+  document.getElementById('updated').textContent='마지막 갱신: '+new Date().toLocaleString('ko-KR')+' · 5분마다 자동 갱신';
+}
+load();setInterval(load,300000);
+</script>
+</body>
+</html>
