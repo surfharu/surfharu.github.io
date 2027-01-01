@@ -33,12 +33,31 @@ table{width:100%;border-collapse:collapse;background:#0c2340;border-radius:14px;
 th,td{padding:12px 14px;text-align:left;border-bottom:1px solid #1a4066}th{color:#9fc0e0}
 a{color:#7db9f5}.foot{color:#7d9bbd;font-size:13px;line-height:1.7;margin-top:34px}
 .updated{color:#7d9bbd;font-size:13px}
+
+.ship{background:linear-gradient(180deg,#0a2c52 0%,#0d3a66 55%,#082544 56%,#061c36 100%);border:1px solid #1f4d7a;border-radius:20px;padding:14px 10px 8px;margin-bottom:16px;overflow:hidden;position:relative}
+.sea{position:relative;height:190px}
+.island{position:absolute;bottom:52px;font-size:34px;text-align:center;line-height:1.1}
+.island small{display:block;font-size:11px;color:#cfe6ff;font-weight:700}
+#ship{position:absolute;bottom:44px;font-size:64px;transition:left 1.4s ease,transform 1.4s ease;filter:drop-shadow(0 8px 10px rgba(0,0,0,.5))}
+.waves{position:absolute;bottom:18px;left:0;right:0;text-align:center;font-size:22px;letter-spacing:6px;color:#3f8fd2;opacity:.8}
+.caption{text-align:center;font-weight:700;padding:4px 8px 10px;line-height:1.5}
+@media(max-width:640px){.wrap{padding:16px 12px 44px}h1{font-size:25px}.sub{font-size:14px;margin-bottom:14px}.score{font-size:54px}.gauge{padding:18px 14px}.grid{grid-template-columns:1fr 1fr;gap:10px}.card{padding:13px}.val{font-size:21px}.card h3{font-size:13px}.note{font-size:12px}.row{grid-template-columns:96px 1fr 52px;padding:10px 12px;font-size:13px}h2{font-size:19px}table{font-size:13px}th,td{padding:9px}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <h1>🌍 전세계 돈의 흐름 대시보드</h1>
 <p class="sub">지금 돈은 위험자산으로 가고 있을까요, 안전자산으로 숨고 있을까요? 비트코인·금·달러·환율 실시간 지표로 판단해봅니다.</p>
+
+<div class="ship">
+<div class="sea">
+<div class="island" style="left:2%">🏝️<small>안전항구<br>금·달러</small></div>
+<div class="island" style="right:2%">🌋<small>탐욕섬<br>코인·주식</small></div>
+<div id="ship">⛵</div>
+<div class="waves">〰〰〰〰〰〰〰〰</div>
+</div>
+<div class="caption" id="shipCaption">배가 출항 준비 중…</div>
+</div>
 <div class="gauge">
 <div class="score" id="score">–</div>
 <div class="label" id="scoreLabel">지표 불러오는 중…</div>
@@ -104,6 +123,11 @@ async function load(){
     ['현금·대기 자금',Math.max(10,60-Math.abs(score-50)*1.2),'#38b2a8'],
   ];
   document.getElementById('flow').innerHTML=flows.map(f=>`<div class="row"><b>${f[0]}</b><div class="track"><div class="fill" style="width:${f[1]}%;background:${f[2]}"></div></div><span>${Math.round(f[1])}%</span></div>`).join('');
+  
+  const ship=document.getElementById('ship');
+  ship.style.left=`calc(${8+score*0.78}% - 32px)`;
+  ship.style.transform=score>=50?'scaleX(1) rotate(2deg)':'scaleX(-1) rotate(2deg)';
+  document.getElementById('shipCaption').textContent=score>=65?'🚀 배가 탐욕섬을 향해 전속력 항해 중!':score>=55?'⛵ 배가 탐욕섬 쪽으로 순풍을 타고 있어요':score>45?'🧭 배가 바다 한가운데서 방향을 재고 있어요':score>35?'🌊 파도가 거세져 배가 안전항구 쪽으로 틀고 있어요':'⚓ 배가 안전항구에 닻을 내리고 폭풍을 피하는 중';
   document.getElementById('updated').textContent='마지막 갱신: '+new Date().toLocaleString('ko-KR')+' · 5분마다 자동 갱신';
 }
 load();setInterval(load,300000);
