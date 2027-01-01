@@ -42,6 +42,19 @@ a{color:#7db9f5}.foot{color:#7d9bbd;font-size:13px;line-height:1.7;margin-top:34
 .waves{position:absolute;bottom:18px;left:0;right:0;text-align:center;font-size:22px;letter-spacing:6px;color:#3f8fd2;opacity:.8}
 .caption{text-align:center;font-weight:700;padding:4px 8px 10px;line-height:1.5}
 @media(max-width:640px){.wrap{padding:16px 12px 44px}h1{font-size:25px}.sub{font-size:14px;margin-bottom:14px}.score{font-size:54px}.gauge{padding:18px 14px}.grid{grid-template-columns:1fr 1fr;gap:10px}.card{padding:13px}.val{font-size:21px}.card h3{font-size:13px}.note{font-size:12px}.row{grid-template-columns:96px 1fr 52px;padding:10px 12px;font-size:13px}h2{font-size:19px}table{font-size:13px}th,td{padding:9px}}
+
+body{background:radial-gradient(1000px 500px at 20% -5%,#174a7d 0,transparent 60%),radial-gradient(900px 500px at 90% 0,#3b2a6d 0,transparent 55%),linear-gradient(180deg,#071426,#050e1d)}
+h1{background:linear-gradient(90deg,#fff,#9fd0ff,#ffd97a);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-.5px}
+.ship,.gauge,.card,.row,table{box-shadow:0 14px 34px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08);border-radius:22px}
+.card{background:linear-gradient(160deg,rgba(28,66,110,.95),rgba(11,32,58,.95));transition:transform .25s}
+.card:hover{transform:translateY(-3px)}
+.gauge{background:linear-gradient(135deg,#123a66,#1b2f63)}
+.score{background:linear-gradient(180deg,#fff,#ffd97a);-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes bob{0%,100%{margin-bottom:0}50%{margin-bottom:10px}}
+#ship{animation:bob 2.6s ease-in-out infinite}
+@keyframes drift{0%{transform:translateX(0)}100%{transform:translateX(-28px)}}
+.waves{animation:drift 3s linear infinite alternate}
+h2{letter-spacing:-.3px}
 </style>
 </head>
 <body>
