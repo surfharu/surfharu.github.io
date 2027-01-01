@@ -72,7 +72,7 @@ a{color:#7db9f5}.foot{color:#7d9bbd;font-size:13px;line-height:1.7;margin-top:34
 <h2>📈 세계 증시 현황</h2>
 <div class="grid" id="stocks"></div>
 <script>
-const symbols=[["S&P 500","FOREXCOM:SPXUSD"],["나스닥 100","FOREXCOM:NSXUSD"],["코스피","TVC:KOSPI"],["닛케이 225","TVC:NI225"],["다우존스","FOREXCOM:DJI"],["항셍","TVC:HSI"]];
+const symbols=[["S&P 500","FOREXCOM:SPXUSD"],["나스닥 100","FOREXCOM:NSXUSD"],["한국 (EWY ETF)","AMEX:EWY"],["일본 (EWJ ETF)","AMEX:EWJ"],["다우존스","FOREXCOM:DJI"],["홍콩 (EWH ETF)","AMEX:EWH"]];
 document.getElementById('stocks').innerHTML=symbols.map(([n,sy],i)=>`<div class="card" style="padding:8px"><div id="tv${i}" style="height:190px"></div></div>`).join('');
 symbols.forEach(([n,sy],i)=>{
  const sc=document.createElement('script');sc.src='https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js';sc.async=true;
