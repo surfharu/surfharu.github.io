@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Required Minimum Distribution Calculator — How Much RMD at 73 or 75?</title>
+<meta name="description" content="Free required minimum distribution (RMD) calculator: enter your December 31 balance and age to see how much you must withdraw from a traditional IRA or 401(k), using the IRS Uniform Lifetime Table. RMDs start at 73 or 75.">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7494909557646229" crossorigin="anonymous"></script>
+<link rel="canonical" href="https://surfharu.github.io/tools/required-minimum-distribution-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Required Minimum Distribution Calculator — How Much RMD at 73 or 75?">
+<meta property="og:description" content="How much RMD do you have to take? Prior December 31 balance divided by the IRS Uniform Lifetime Table divisor for your age — about 3.77% at 73, 4.07% at 75.">
+<meta property="og:url" content="https://surfharu.github.io/tools/required-minimum-distribution-calculator.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Required Minimum Distribution Calculator","description":"Calculate how much you must withdraw from a traditional IRA or 401(k) using the IRS Uniform Lifetime Table divisor for your age.","url":"https://surfharu.github.io/tools/required-minimum-distribution-calculator.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much RMD do I have to take at age 73?", "acceptedAnswer": {"@type": "Answer", "text": "Divide your account balance on December 31 of the prior year by 26.5, the IRS Uniform Lifetime Table divisor for age 73. That is about 3.77% of the balance: a $500,000 prior year-end balance means an RMD of about $18,868. At 75 the divisor is 24.6 (about 4.07%, or $20,325 on $500,000), and at 80 it is 20.2 (about 4.95%)."}}, {"@type": "Question", "name": "At what age do required minimum distributions start?", "acceptedAnswer": {"@type": "Answer", "text": "Under SECURE 2.0, RMDs start at age 73 if you were born from 1951 through 1959, and at age 75 if you were born in 1960 or later. Your first RMD is for the year you reach that age, and you may delay taking it until April 1 of the following year \u2014 but then two taxable distributions land in that second year. Every later RMD is due by December 31."}}, {"@type": "Question", "name": "Do Roth IRA and Roth 401(k) accounts have RMDs?", "acceptedAnswer": {"@type": "Answer", "text": "Not during the owner's lifetime. Roth IRAs have never had lifetime RMDs, and since 2024 designated Roth accounts in workplace plans (Roth 401(k), Roth 403(b)) are also exempt while the owner is alive. Traditional IRAs, SEP and SIMPLE IRAs, and pre-tax 401(k), 403(b) and 457(b) balances do have RMDs."}}, {"@type": "Question", "name": "What happens if I miss an RMD or take too little?", "acceptedAnswer": {"@type": "Answer", "text": "The shortfall is hit with a 25% excise tax, reduced to 10% if you correct it promptly (broadly within two years) and file the required return. On a missed $20,000 RMD that is $5,000, or $2,000 if corrected in time. Taking extra in a later year does not retroactively satisfy an earlier year, so set a reminder well before December 31."}}, {"@type": "Question", "name": "Can I take my whole RMD from one IRA?", "acceptedAnswer": {"@type": "Answer", "text": "For IRAs, yes: calculate the RMD for each IRA separately, then you may withdraw the combined total from one or several of your own IRAs. Workplace plans are different \u2014 each 401(k) or 403(b) plan's RMD generally must come out of that plan. Inherited accounts follow separate rules and are not covered by this calculator."}}]}</script>
+<style>
+body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:680px;margin:0 auto;padding:24px 16px;line-height:1.6;color:#222}
+h1{font-size:25px;line-height:1.3}h2{margin-top:32px}label{display:block;margin:14px 0 6px;font-weight:600}
+input,select{width:100%;padding:12px;font-size:16px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box;background:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}@media(max-width:520px){.grid{grid-template-columns:1fr}}
+button{width:100%;padding:14px;margin-top:20px;font-size:17px;background:#2563eb;color:#fff;border:0;border-radius:8px;cursor:pointer}
+table{width:100%;border-collapse:collapse;margin-top:16px}th,td{padding:8px;border-bottom:1px solid #eee;text-align:right}
+th:first-child,td:first-child{text-align:left}.big{font-size:21px;font-weight:700;color:#2563eb}
+.note{font-size:13px;color:#666;margin-top:16px}.answer{background:#eff6ff;border-radius:12px;padding:14px 16px}
+tr.best td{font-weight:700;background:#eff6ff}
+</style>
+</head>
+<body>
+<h1>Required Minimum Distribution Calculator: How Much RMD at 73 or 75?</h1>
+<p class="answer"><b>Short answer:</b> your RMD is your <b>December 31 balance from last year divided by an IRS divisor</b> for the age you reach this year. At <b>73</b> the divisor is <b>26.5</b>, so you must take about <b>3.77%</b> — <b>$18,868</b> on a $500,000 balance. At <b>75</b> it is 24.6 (about 4.07%, $20,325), and by <b>85</b> the divisor falls to 16.0 (6.25%). RMDs start at <b>73</b> if you were born 1951–1959 and at <b>75</b> if born in 1960 or later. Enter your own balance and birth year below.</p>
+
+<div class="grid">
+<div><label for="bal">Balance on Dec 31 last year ($)</label><input id="bal" type="number" value="500000" min="0" inputmode="decimal"></div>
+<div><label for="birth">Your birth year</label><input id="birth" type="number" value="1953" min="1920" max="2010"></div>
+<div><label for="year">Distribution year</label><input id="year" type="number" value="2027" min="2024" max="2080"></div>
+<div><label for="growth">Assumed yearly growth for projection (%)</label><input id="growth" type="number" value="5" min="-10" max="20" step="0.5" inputmode="decimal"></div>
+</div>
+<button onclick="calc()">Calculate my RMD</button>
+<div id="result"></div>
+
+<h2>How the RMD amount is worked out</h2>
+<p>Three things decide the number, and none of them is this year's market. First, the <b>balance</b>: the fair market value on <b>December 31 of the year before</b> the distribution year, worked out account by account. Second, the <b>age</b>: the age you reach <i>during</i> the distribution year, not your age on the day you withdraw. Third, the <b>divisor</b>: the IRS <b>Uniform Lifetime Table</b> (Table III in Publication 590-B), which most account owners use. Divide the balance by the divisor and that is the minimum you must take out by <b>December 31</b> — April 1 of the next year for your very first RMD only, at the cost of two taxable distributions in that second year. You may always take more, but extra taken one year never counts toward a later year.</p>
+<p>Which accounts? Traditional, SEP and SIMPLE IRAs and pre-tax 401(k), 403(b) and 457(b) money. <b>Roth IRAs and Roth 401(k) accounts have no lifetime RMDs</b> for the owner. If you are still working, a workplace plan may let you delay that plan's RMDs until you retire (unless you own more than 5% of the business) — that exception never applies to an IRA. One exception to the table itself: if your sole beneficiary is a spouse more than 10 years younger, a joint-life table gives a smaller RMD than this calculator shows. Inherited accounts use different tables again.</p>
+
+<h2>RMD by age: divisor and amount on $500,000</h2>
+<table>
+<tr><th>Age reached this year</th><th>IRS divisor</th><th>% of balance</th><th>RMD on $500,000</th></tr>
+<tr><td>72</td><td>27.4</td><td>3.65%</td><td>$18,248</td></tr>
+<tr><td>73</td><td>26.5</td><td>3.77%</td><td>$18,868</td></tr>
+<tr><td>74</td><td>25.5</td><td>3.92%</td><td>$19,608</td></tr>
+<tr><td>75</td><td>24.6</td><td>4.07%</td><td>$20,325</td></tr>
+<tr><td>76</td><td>23.7</td><td>4.22%</td><td>$21,097</td></tr>
+<tr><td>77</td><td>22.9</td><td>4.37%</td><td>$21,834</td></tr>
+<tr><td>78</td><td>22.0</td><td>4.55%</td><td>$22,727</td></tr>
+<tr><td>79</td><td>21.1</td><td>4.74%</td><td>$23,697</td></tr>
+<tr><td>80</td><td>20.2</td><td>4.95%</td><td>$24,752</td></tr>
+<tr><td>81</td><td>19.4</td><td>5.15%</td><td>$25,773</td></tr>
+<tr><td>82</td><td>18.5</td><td>5.41%</td><td>$27,027</td></tr>
+<tr><td>83</td><td>17.7</td><td>5.65%</td><td>$28,249</td></tr>
+<tr><td>84</td><td>16.8</td><td>5.95%</td><td>$29,762</td></tr>
+<tr><td>85</td><td>16.0</td><td>6.25%</td><td>$31,250</td></tr>
+<tr><td>86</td><td>15.2</td><td>6.58%</td><td>$32,895</td></tr>
+<tr><td>87</td><td>14.4</td><td>6.94%</td><td>$34,722</td></tr>
+<tr><td>88</td><td>13.7</td><td>7.30%</td><td>$36,496</td></tr>
+<tr><td>89</td><td>12.9</td><td>7.75%</td><td>$38,760</td></tr>
+<tr><td>90</td><td>12.2</td><td>8.20%</td><td>$40,984</td></tr>
+<tr><td>91</td><td>11.5</td><td>8.70%</td><td>$43,478</td></tr>
+<tr><td>92</td><td>10.8</td><td>9.26%</td><td>$46,296</td></tr>
+<tr><td>93</td><td>10.1</td><td>9.90%</td><td>$49,505</td></tr>
+<tr><td>94</td><td>9.5</td><td>10.53%</td><td>$52,632</td></tr>
+<tr><td>95</td><td>8.9</td><td>11.24%</td><td>$56,180</td></tr>
+</table>
+<p>Notice how the required share climbs: under 4% in your early 70s, about 5% at 80, over 6% at 85 and more than 8% at 90. That rising percentage is why delaying Social Security and doing Roth conversions in your 60s — before RMDs and Social Security stack up in the same tax return — gets so much attention. See the <a href="social-security-break-even-calculator.html">Social Security break-even calculator</a> and the <a href="roth-ira-calculator.html">Roth IRA calculator</a> for the other sides of that plan.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>How much RMD do I have to take at age 73?</h3>
+<p>Divide your account balance on December 31 of the prior year by 26.5, the IRS Uniform Lifetime Table divisor for age 73. That is about 3.77% of the balance: a $500,000 prior year-end balance means an RMD of about $18,868. At 75 the divisor is 24.6 (about 4.07%, or $20,325 on $500,000), and at 80 it is 20.2 (about 4.95%).</p>
+<h3>At what age do required minimum distributions start?</h3>
+<p>Under SECURE 2.0, RMDs start at age 73 if you were born from 1951 through 1959, and at age 75 if you were born in 1960 or later. Your first RMD is for the year you reach that age, and you may delay taking it until April 1 of the following year — but then two taxable distributions land in that second year. Every later RMD is due by December 31.</p>
+<h3>Do Roth IRA and Roth 401(k) accounts have RMDs?</h3>
+<p>Not during the owner's lifetime. Roth IRAs have never had lifetime RMDs, and since 2024 designated Roth accounts in workplace plans (Roth 401(k), Roth 403(b)) are also exempt while the owner is alive. Traditional IRAs, SEP and SIMPLE IRAs, and pre-tax 401(k), 403(b) and 457(b) balances do have RMDs.</p>
+<h3>What happens if I miss an RMD or take too little?</h3>
+<p>The shortfall is hit with a 25% excise tax, reduced to 10% if you correct it promptly (broadly within two years) and file the required return. On a missed $20,000 RMD that is $5,000, or $2,000 if corrected in time. Taking extra in a later year does not retroactively satisfy an earlier year, so set a reminder well before December 31.</p>
+<h3>Can I take my whole RMD from one IRA?</h3>
+<p>For IRAs, yes: calculate the RMD for each IRA separately, then you may withdraw the combined total from one or several of your own IRAs. Workplace plans are different — each 401(k) or 403(b) plan's RMD generally must come out of that plan. Inherited accounts follow separate rules and are not covered by this calculator.</p>
+
+<p class="note">Assumptions: original account owner using the IRS Uniform Lifetime Table (Publication 590-B, Table III, in effect since 2022), balance as of the prior December 31, RMD start age 73 for birth years 1951–1959 and 75 for 1960 or later under SECURE 2.0. The projection grows the balance at the rate you enter and subtracts each year's RMD; it is an illustration, not a forecast. Inherited accounts, a much-younger sole-beneficiary spouse, annuity payments and taxes on the distribution are not modelled. General information only, not tax advice — confirm your amount with your custodian's year-end statement and IRS rules before the deadline.</p>
+
+<nav><h2>Related money tools</h2><p><a href="social-security-break-even-calculator.html">Social Security Break-Even Calculator — claim at 62, 67 or 70?</a> · <a href="retirement-savings-calculator.html">Retirement Calculator — how much to save per month?</a> · <a href="401k-calculator.html">401(k) Calculator — how much will it be worth, with employer match?</a> · <a href="roth-ira-calculator.html">Roth IRA Calculator — how much will it be worth at retirement?</a> · <a href="compound-interest-calculator.html">Compound Interest Calculator — how much will your money grow?</a> · <a href="index.html">All free tools</a></p>
+<h2>More free tools</h2><p><a href="credit-card-payoff-calculator.html">Credit Card Payoff Calculator</a> · <a href="debt-payoff-calculator.html">Debt Payoff Calculator</a> · <a href="mortgage-extra-payment-calculator.html">Mortgage Extra Payment Calculator</a> · <a href="how-much-house-can-i-afford-calculator.html">How Much House Can I Afford Calculator</a> · <a href="unit-converter.html">Unit Converter</a> · <a href="password-generator.html">Password Generator</a> · <a href="timezone-converter.html">Time Zone Converter</a> · <a href="qr-code-generator.html">QR Code Generator</a> · <a href="json-formatter.html">JSON Formatter</a> · <a href="age-calculator.html">Age Calculator</a> · <a href="salary-calculator.html">연봉 실수령액 계산기</a></p></nav>
+
+<script>
+var DIV={"72": 27.4, "73": 26.5, "74": 25.5, "75": 24.6, "76": 23.7, "77": 22.9, "78": 22.0, "79": 21.1, "80": 20.2, "81": 19.4, "82": 18.5, "83": 17.7, "84": 16.8, "85": 16.0, "86": 15.2, "87": 14.4, "88": 13.7, "89": 12.9, "90": 12.2, "91": 11.5, "92": 10.8, "93": 10.1, "94": 9.5, "95": 8.9, "96": 8.4, "97": 7.8, "98": 7.3, "99": 6.8, "100": 6.4, "101": 6.0, "102": 5.6, "103": 5.2, "104": 4.9, "105": 4.6, "106": 4.3, "107": 4.1, "108": 3.9, "109": 3.7, "110": 3.5, "111": 3.4, "112": 3.3, "113": 3.1, "114": 3.0, "115": 2.9, "116": 2.8, "117": 2.7, "118": 2.5, "119": 2.3, "120": 2.0};
+function money(n){return '$'+Math.round(n).toLocaleString('en-US');}
+function startAge(birth){return birth>=1960?75:(birth>=1951?73:72);}
+function calc(){
+  function v(id){return parseFloat(document.getElementById(id).value)||0;}
+  var bal=v('bal'),birth=Math.round(v('birth')),year=Math.round(v('year')),g=v('growth')/100;
+  var out=document.getElementById('result');
+  if(bal<=0){out.innerHTML='<p>Enter your account balance on December 31 of last year.</p>';return;}
+  var age=year-birth,sa=startAge(birth);
+  var html='';
+  if(age<sa){
+    html+='<p class="big">No RMD due in '+year+' — yours start at age '+sa+'</p>';
+    html+='<p>Born in '+birth+', your first required minimum distribution is for <b>'+(birth+sa)+'</b>, the year you reach '+sa+', based on your balance on December 31, '+(birth+sa-1)+'. You may delay that first one to April 1, '+(birth+sa+1)+', but two taxable distributions would then land in '+(birth+sa+1)+'.</p>';
+  }else{
+    var d=DIV[Math.min(age,120)],rmd=bal/d;
+    html+='<p class="big">Your '+year+' RMD: '+money(rmd)+'</p>';
+    html+='<p>You reach age <b>'+age+'</b> in '+year+', so the IRS divisor is <b>'+d+'</b>: '+money(bal)+' ÷ '+d+' = <b>'+money(rmd)+'</b>, about <b>'+(100/d).toFixed(2)+'%</b> of the balance. '+(age===sa?'This is your first RMD year — it is due by December 31, '+year+', or you may delay it to April 1, '+(year+1)+' at the cost of two taxable distributions in '+(year+1)+'.':'It is due by <b>December 31, '+year+'</b>.')+' Missing it costs a 25% excise tax on the shortfall (10% if corrected promptly) — '+money(rmd*0.25)+' on this amount.</p>';
+  }
+  // 10-year projection from max(year, first RMD year)
+  var startYear=Math.max(year,birth+sa),b=bal,rows='';
+  // grow balance forward to startYear if needed
+  for(var y=year;y<startYear;y++) b=b*(1+g);
+  for(var i=0;i<10;i++){
+    var yy=startYear+i,aa=yy-birth,dd=DIV[Math.min(aa,120)],rr=b/dd;
+    rows+='<tr'+(yy===year?' class="best"':'')+'><td>'+yy+' (age '+aa+')</td><td>'+money(b)+'</td><td>'+dd+'</td><td>'+money(rr)+'</td></tr>';
+    b=(b-rr)*(1+g);
+  }
+  html+='<h3>Next 10 years at '+(g*100).toFixed(1)+'% growth</h3><table><tr><th>Year</th><th>Prior Dec 31 balance</th><th>Divisor</th><th>RMD</th></tr>'+rows+'</table>';
+  html+='<p>Each year\'s RMD is based on the prior December 31 balance, so a strong market year raises next year\'s required withdrawal even if the market then falls.</p>';
+  out.innerHTML=html;
+}
+calc();
+</script>
+</body>
+</html>
