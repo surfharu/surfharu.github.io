@@ -63,6 +63,9 @@ h2{letter-spacing:-.3px}
 .coin{position:absolute;top:5px;font-size:20px;animation:move 2.4s linear infinite}
 .coin.rev{animation-direction:reverse}
 @keyframes move{from{left:-8%}to{left:104%}}
+
+.bigmap{background:linear-gradient(180deg,#0a2c52,#061c36);border:1px solid #1f4d7a;border-radius:22px;padding:12px;margin:16px 0;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.bigmap svg{width:100%;height:auto;display:block}
 </style>
 </head>
 <body>
@@ -70,39 +73,36 @@ h2{letter-spacing:-.3px}
 <h1>🌍 전세계 돈의 흐름 대시보드</h1>
 <p class="sub">지금 돈은 위험자산으로 가고 있을까요, 안전자산으로 숨고 있을까요? 비트코인·금·달러·환율 실시간 지표로 판단해봅니다.</p>
 
-<div class="ship">
-<div class="sea">
-<div class="island" style="left:2%">🏝️<small>안전항구<br>금·달러</small></div>
-<div class="island" style="right:2%">🌋<small>탐욕섬<br>코인·주식</small></div>
-<div id="ship">⛵</div>
-<div class="waves">〰〰〰〰〰〰〰〰</div>
-</div>
-<div class="caption" id="shipCaption">배가 출항 준비 중…</div>
-</div>
-<h2>🗺️ 세계 지도에서 한눈에</h2>
-<div class="ship" style="padding:10px">
-<svg viewBox="0 0 1000 460" style="width:100%;height:auto;display:block">
-<rect width="1000" height="460" fill="#0a2c52" rx="14"/>
+
+
+<div class="bigmap">
+<svg viewBox="0 0 1000 520">
+<defs>
+<marker id="ah" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 Z" fill="#ffd97a"/></marker>
+<marker id="ab" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 Z" fill="#4da3ff"/></marker>
+</defs>
+<rect width="1000" height="520" fill="#0a2c52" rx="16"/>
 <g fill="#17507f" stroke="#2f7de1" stroke-width="2">
-<path d="M70 120 L220 70 L300 110 L270 190 L190 230 L150 300 L110 240 L60 180 Z"/>
-<path d="M210 280 L270 270 L300 350 L250 430 L215 360 Z"/>
-<path d="M440 90 L560 70 L600 130 L540 180 L460 170 L430 130 Z"/>
-<path d="M470 200 L580 190 L620 280 L560 390 L500 330 L460 260 Z"/>
-<path d="M600 80 L820 60 L900 120 L850 210 L720 230 L640 180 L590 130 Z"/>
-<path d="M760 300 L880 290 L920 360 L820 400 L750 360 Z"/>
+<path d="M70 140 L220 90 L300 130 L270 215 L190 255 L150 330 L110 265 L60 200 Z"/>
+<path d="M210 310 L270 300 L300 385 L250 470 L215 395 Z"/>
+<path d="M440 110 L560 90 L600 150 L540 200 L460 190 L430 150 Z"/>
+<path d="M470 225 L580 215 L620 310 L560 425 L500 360 L460 285 Z"/>
+<path d="M600 100 L820 80 L900 140 L850 235 L720 255 L640 200 L590 150 Z"/>
+<path d="M760 330 L880 320 L920 395 L820 435 L750 395 Z"/>
 </g>
-<g font-family="sans-serif" font-size="26" font-weight="700" text-anchor="middle">
-<circle cx="180" cy="150" r="34" fill="#123a66" stroke="#4da3ff" stroke-width="3"/><text x="180" y="145" fill="#fff">미국</text><text x="180" y="170" fill="#4da3ff">▼0.9%</text>
-<circle cx="800" cy="170" r="34" fill="#123a66" stroke="#4da3ff" stroke-width="3"/><text x="800" y="165" fill="#fff">한국</text><text x="800" y="190" fill="#4da3ff">▼1.2%</text>
-<circle cx="875" cy="150" r="34" fill="#123a66" stroke="#ff6b5e" stroke-width="3"/><text x="875" y="145" fill="#fff">일본</text><text x="875" y="170" fill="#ff6b5e">▲0.5%</text>
-<circle cx="735" cy="225" r="34" fill="#123a66" stroke="#ff6b5e" stroke-width="3"/><text x="735" y="220" fill="#fff">홍콩</text><text x="735" y="245" fill="#ff6b5e">▲0.2%</text>
+<path id="flowRisk" d="M250 210 Q 500 90 760 190" fill="none" stroke="#ffd97a" stroke-width="5" stroke-dasharray="14 12" marker-end="url(#ah)"><animate attributeName="stroke-dashoffset" from="52" to="0" dur="1.2s" repeatCount="indefinite"/></path>
+<path id="flowSafe" d="M760 255 Q 500 380 260 300" fill="none" stroke="#4da3ff" stroke-width="5" stroke-dasharray="14 12" marker-end="url(#ab)"><animate attributeName="stroke-dashoffset" from="52" to="0" dur="1.2s" repeatCount="indefinite"/></path>
+<g font-family="sans-serif" font-weight="700" text-anchor="middle">
+<circle cx="185" cy="180" r="42" fill="#123a66" stroke="#4da3ff" stroke-width="3"/><text x="185" y="175" fill="#fff" font-size="24">미국</text><text x="185" y="202" fill="#4da3ff" font-size="22">▼0.9%</text>
+<circle cx="795" cy="195" r="42" fill="#123a66" stroke="#4da3ff" stroke-width="3"/><text x="795" y="190" fill="#fff" font-size="24">한국</text><text x="795" y="217" fill="#4da3ff" font-size="22">▼1.2%</text>
+<circle cx="880" cy="170" r="42" fill="#123a66" stroke="#ff6b5e" stroke-width="3"/><text x="880" y="165" fill="#fff" font-size="24">일본</text><text x="880" y="192" fill="#ff6b5e" font-size="22">▲0.5%</text>
+<circle cx="725" cy="265" r="42" fill="#123a66" stroke="#ff6b5e" stroke-width="3"/><text x="725" y="260" fill="#fff" font-size="24">홍콩</text><text x="725" y="287" fill="#ff6b5e" font-size="22">▲0.2%</text>
+<circle cx="500" cy="150" r="42" fill="#123a66" stroke="#ffd97a" stroke-width="3"/><text x="500" y="145" fill="#fff" font-size="24">🥇 금</text><text x="500" y="172" fill="#ffd97a" font-size="20">안전자산</text>
 </g>
-<text x="500" y="440" fill="#9fc0e0" font-size="17" text-anchor="middle" font-family="sans-serif">빨강 = 상승 · 파랑 = 하락 (12월 31일 종가)</text>
+<text id="shipOnMap" x="500" y="330" font-size="58" text-anchor="middle">⛵</text>
+<text x="500" y="495" fill="#cfe6ff" font-size="21" text-anchor="middle" font-family="sans-serif" font-weight="700" id="mapCaption">돈의 흐름을 불러오는 중…</text>
 </svg>
 </div>
-
-<h2>💸 돈이 흐르는 방향</h2>
-<div class="flowviz" id="flowviz"></div>
 <div class="gauge">
 <div class="score" id="score">–</div>
 <div class="label" id="scoreLabel">지표 불러오는 중…</div>
@@ -173,16 +173,21 @@ async function load(){
   document.getElementById('flow').innerHTML=flows.map(f=>`<div class="row"><b>${f[0]}</b><div class="track"><div class="fill" style="width:${f[1]}%;background:${f[2]}"></div></div><span>${Math.round(f[1])}%</span></div>`).join('');
   
   const ship=document.getElementById('ship');
-  ship.style.left=`calc(${8+score*0.78}% - 32px)`;
-  ship.style.transform=score>=50?'scaleX(1) rotate(2deg)':'scaleX(-1) rotate(2deg)';
-  document.getElementById('shipCaption').textContent=score>=65?'🚀 배가 탐욕섬을 향해 전속력 항해 중!':score>=55?'⛵ 배가 탐욕섬 쪽으로 순풍을 타고 있어요':score>45?'🧭 배가 바다 한가운데서 방향을 재고 있어요':score>35?'🌊 파도가 거세져 배가 안전항구 쪽으로 틀고 있어요':'⚓ 배가 안전항구에 닻을 내리고 폭풍을 피하는 중';
+  if(ship) ship.style.left=`calc(${8+score*0.78}% - 32px)`;
+  if(ship) ship.style.transform=score>=50?'scaleX(1) rotate(2deg)':'scaleX(-1) rotate(2deg)';
+  var _sc=document.getElementById('shipCaption'); if(_sc) _sc.textContent=score>=65?'🚀 배가 탐욕섬을 향해 전속력 항해 중!':score>=55?'⛵ 배가 탐욕섬 쪽으로 순풍을 타고 있어요':score>45?'🧭 배가 바다 한가운데서 방향을 재고 있어요':score>35?'🌊 파도가 거세져 배가 안전항구 쪽으로 틀고 있어요':'⚓ 배가 안전항구에 닻을 내리고 폭풍을 피하는 중';
   
   const mk=(from,to,icon,n,rev)=>`<div class="lane"><div class="node">${from}</div><div class="pipe">${Array.from({length:n},(_,i)=>`<span class="coin ${rev?'rev':''}" style="animation-delay:${i*0.45}s">${icon}</span>`).join('')}</div><div class="node">${to}</div></div>`;
   const riskN=Math.max(1,Math.round(score/18)), safeN=Math.max(1,Math.round((100-score)/18));
-  document.getElementById('flowviz').innerHTML=
+  var _fv=document.getElementById('flowviz'); if(_fv) _fv.innerHTML=
     mk('🏦 현금<br>대기 자금','🚀 위험자산<br>코인·주식','💵',riskN,false)+
     mk('🚀 위험자산<br>코인·주식','🥇 안전자산<br>금·달러','🪙',safeN,false)+
     `<p class="note" style="text-align:center">${score>=50?'동전 흐름이 위험자산 쪽으로 더 굵어요':'동전 흐름이 안전자산 쪽으로 더 굵어요'} (점수 ${score})</p>`;
+  
+  const fr=document.getElementById('flowRisk'),fs=document.getElementById('flowSafe');
+  if(fr){fr.setAttribute('stroke-width',2+score/9);fs.setAttribute('stroke-width',2+(100-score)/9);}
+  const sm=document.getElementById('shipOnMap'); if(sm) sm.setAttribute('x',180+score*6.2);
+  const mc=document.getElementById('mapCaption'); if(mc) mc.textContent=score>=50?'💵 돈이 위험자산 쪽으로 흐르는 중 (점수 '+score+')':'🪙 돈이 안전자산 쪽으로 숨는 중 (점수 '+score+')';
   document.getElementById('updated').textContent='마지막 갱신: '+new Date().toLocaleString('ko-KR')+' · 5분마다 자동 갱신';
 }
 load();setInterval(load,300000);
