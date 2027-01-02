@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027 최저임금 월급 계산기 - 시급 10,700원 주휴수당 포함 월급</title>
+<meta name="description" content="2027 최저임금 월급 계산기: 시급 10,700원 기준 주 소정근로시간을 넣으면 주휴수당 포함 주급·월급(주 40시간 2,236,300원)과 수습 90% 금액을 바로 계산합니다.">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7494909557646229" crossorigin="anonymous"></script>
+<link rel="canonical" href="https://surfharu.github.io/tools/minimum-wage-calculator.html">
+<meta property="og:type" content="website"><meta property="og:title" content="2027 최저임금 월급 계산기"><meta property="og:description" content="시급 10,700원, 주휴수당 포함 주급·월급 바로 계산"><meta property="og:url" content="https://surfharu.github.io/tools/minimum-wage-calculator.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"2027 최저임금 월급 계산기","url":"https://surfharu.github.io/tools/minimum-wage-calculator.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"2027년 최저임금 시급은 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"2027년 최저임금은 시간급 10,700원입니다. 2026년 10,320원보다 380원(3.7%) 올랐고 2027년 1월 1일부터 12월 31일까지 적용됩니다."}},{"@type":"Question","name":"2027 최저임금 월급은 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"주 40시간 근무 기준 월 209시간(유급 주휴 포함)으로 계산하면 10,700원 곱하기 209시간, 월 2,236,300원입니다."}},{"@type":"Question","name":"주휴수당은 언제 받을 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"주 소정근로시간이 15시간 이상이고 소정근로일을 개근하면 주휴수당이 발생합니다. 주 40시간이면 주 8시간분, 그보다 적으면 근무시간에 비례해 계산합니다."}},{"@type":"Question","name":"수습 기간에는 최저임금보다 적게 받을 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"1년 이상 근로계약을 맺고 수습 시작 후 3개월 이내인 경우 등 요건을 갖추면 최저임금의 90%인 시급 9,630원까지 감액할 수 있습니다. 단순노무직 등 감액이 안 되는 경우도 있어 근로계약서 확인이 필요합니다."}}]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0;background:linear-gradient(160deg,#fff7ed,#fff);color:#14213d}main{max-width:760px;margin:auto;padding:28px 18px;line-height:1.65}h1{font-size:32px;line-height:1.3}.card{background:#fff;border-radius:18px;padding:22px;box-shadow:0 8px 30px #0001}label{font-weight:700;display:block;margin-top:14px}input[type=number]{width:100%;box-sizing:border-box;font-size:22px;padding:14px;margin:8px 0;border:2px solid #cbd5e1;border-radius:12px}.big{font-size:30px;font-weight:800;color:#c2410c}table{width:100%;border-collapse:collapse;background:#fff}th{background:#ea580c;color:#fff;padding:12px}td{padding:12px;border-bottom:1px solid #eee;text-align:center}tr:nth-child(even) td{background:#fff7ed}a{color:#9a3412}@media(max-width:640px){h1{font-size:26px}.big{font-size:24px}th,td{padding:9px 6px;font-size:14px}}</style></head>
+<body><main><h1>2027 최저임금 월급 계산기</h1>
+<p>2027년 최저시급은 <b>10,700원</b>이에요. 주 40시간 일하면 주휴수당 포함 월 <b>2,236,300원</b>이 최소선이고, 아래에서 내 근무시간으로 바로 계산해볼 수 있어요.</p>
+<div class="card">
+<label>시급 (원)</label><input id="wage" type="number" value="10700" min="0" step="10">
+<label>주 소정근로시간 (시간)</label><input id="hours" type="number" value="40" min="0" max="52" step="0.5">
+<label style="font-weight:400"><input id="prob" type="checkbox"> 수습 감액 90% 적용 (요건 충족 시, 최대 3개월)</label>
+<p>적용 시급 <span class="big" id="applied"></span></p>
+<p>주급 (주휴 포함) <span class="big" id="weekly"></span></p>
+<p>월급 환산 <span class="big" id="monthly"></span></p>
+<p id="note"></p></div>
+<h2>근무시간별 2027 최저임금 월급표</h2>
+<table><tr><th>주 근무시간</th><th>주휴시간</th><th>월 기준시간</th><th>월급(세전)</th></tr><tbody id="rows"></tbody></table>
+<p>월 기준시간은 (주 근무시간+주휴시간)을 월 평균으로 환산해 반올림한 값이에요. 주 40시간이면 209시간이라 10,700원×209시간=2,236,300원이 됩니다. 세전 금액이라 4대보험·소득세를 떼면 실수령액은 이보다 적어요.</p>
+<h2>2026년과 비교하면</h2>
+<table><tr><th>구분</th><th>2026년</th><th>2027년</th></tr>
+<tr><td>시급</td><td>10,320원</td><td><b>10,700원</b> (+380원, 3.7%)</td></tr>
+<tr><td>일급 (8시간)</td><td>82,560원</td><td>85,600원</td></tr>
+<tr><td>월 환산 (209시간)</td><td>2,156,880원</td><td><b>2,236,300원</b> (+79,420원)</td></tr>
+<tr><td>수습 90% 시급</td><td>9,288원</td><td>9,630원</td></tr></table>
+<h2>내 월급이 최저임금 이상인지 확인하는 법</h2>
+<p>월급제라면 <b>세전 월급 ÷ 월 기준시간</b>이 10,700원 이상이어야 해요. 주 40시간이면 월급 2,236,300원이 기준선입니다. 다만 상여금·복리후생비 등 일부 수당은 산입 범위가 따로 정해져 있어, 애매하면 <a href="https://www.minimumwage.go.kr">최저임금위원회</a>나 <a href="https://www.moel.go.kr">고용노동부</a> 안내로 확인하는 게 정확해요. 이 계산기는 참고용이며 실제 지급액은 근로계약서와 급여명세서가 기준입니다.</p>
+<h2>자주 묻는 질문</h2>
+<h3>주 15시간 미만 알바도 주휴수당이 나오나요?</h3><p>아니요. 주 소정근로시간 15시간 미만이면 주휴수당이 발생하지 않아요. 위 계산기에서도 15시간 미만이면 주휴시간을 0으로 계산합니다.</p>
+<h3>주휴 포함 시급 12,840원은 뭔가요?</h3><p>법정 시급이 아니라 환산 예시예요. 주 40시간·개근 조건에서 주휴 8시간을 나눠 넣으면 시간당 실질이 10,700원×1.2=12,840원이 된다는 뜻입니다.</p>
+<h3>2027 최저임금은 언제부터 적용되나요?</h3><p>2027년 1월 1일부터 12월 31일까지, 업종·사업장 규모 구분 없이 모든 사업장에 적용돼요.</p>
+<p><a href="salary-calculator.html">연봉 실수령액 계산기</a> · <a href="year-end-tax-refund-calculator.html">연말정산 환급금 계산기</a> · <a href="irp-pension-tax-credit-calculator.html">IRP 세액공제 계산기</a> · <a href="index.html">도구 목록</a></p>
+</main><script>
+const f=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+function hol(h){return h>=15?Math.min(8,h/40*8):0}
+function monthlyHours(h){return Math.round((h+hol(h))*365/84)}
+function calc(){
+ let w=+document.getElementById('wage').value||0;
+ let h=Math.min(52,Math.max(0,+document.getElementById('hours').value||0));
+ let applied=document.getElementById('prob').checked?w*0.9:w;
+ document.getElementById('applied').textContent=f(applied);
+ document.getElementById('weekly').textContent=f(applied*(h+hol(h)));
+ document.getElementById('monthly').textContent=f(applied*monthlyHours(h));
+ document.getElementById('note').textContent='주휴시간 '+hol(h).toFixed(1)+'시간 · 월 기준시간 '+monthlyHours(h)+'시간 적용'+(h<15?' (주 15시간 미만이라 주휴수당 없음)':'');
+ document.getElementById('rows').innerHTML=[15,20,25,30,35,40].map(x=>`<tr><td>주 ${x}시간</td><td>${hol(x).toFixed(1)}시간</td><td>${monthlyHours(x)}시간</td><td><b>${f(applied*monthlyHours(x))}</b></td></tr>`).join('');
+}
+['wage','hours','prob'].forEach(id=>document.getElementById(id).addEventListener('input',calc));calc();
+</script></body></html>
